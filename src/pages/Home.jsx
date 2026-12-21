@@ -266,6 +266,14 @@ export function Home({ data }) {
             >
               Jalur SSW: Pertanian &amp; Makanan →
             </Link>
+            <a
+              href="https://zuna-hirakata.vercel.app/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="px-3.5 py-2 rounded-xl bg-vermilion-500 hover:bg-vermilion-600 text-white text-xs font-bold transition-colors"
+            >
+              Ulang Kana di zuna HiraKata ↗
+            </a>
           </div>
         </div>
       </section>

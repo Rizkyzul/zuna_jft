@@ -129,7 +129,16 @@ export function Bekal({ data, tts, onSaveKatakanaBest }) {
                   Rekor terbaikmu: <strong>{data.katakanaBest?.score || 0}/46</strong> (Target Kamis malam ≥ 42/46).
                 </p>
               </div>
-              <div className="flex gap-2">
+              <div className="flex flex-wrap gap-2">
+                <a
+                  href="https://zuna-hirakata.vercel.app/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-vermilion-500 hover:bg-vermilion-600 text-white text-xs font-bold transition-colors"
+                >
+                  <ExternalLink className="w-3.5 h-3.5" />
+                  zuna HiraKata
+                </a>
                 <button
                   type="button"
                   onClick={() => setHideHira((h) => !h)}

@@ -128,7 +128,15 @@ export default function App() {
         </main>
 
         <footer className="py-4 px-4 text-center text-[11px] font-medium text-slate-400 dark:text-slate-500 border-t border-slate-200/70 dark:border-slate-800/70">
-          zuna JFT · Kurikulum 13 Pekan (65 Hari) A1 → JFT-Basic A2 · Pendamping IRODORI The Japan Foundation
+          zuna JFT · Kurikulum 13 Pekan (65 Hari) A1 → JFT-Basic A2 ·{' '}
+          <a
+            href="https://zuna-hirakata.vercel.app/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-bold text-vermilion-500 hover:underline"
+          >
+            zuna HiraKata ↗
+          </a>
         </footer>
 
         <SettingsPanel
