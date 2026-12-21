@@ -1,0 +1,134 @@
+import { Volume2, X } from 'lucide-react';
+
+export function SettingsPanel({ open, settings, onUpdate, onClose, onTestSpeak }) {
+  if (!open) return null;
+
+  return (
+    <div
+      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-slate-900/50 backdrop-blur-xs p-0 sm:p-4"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="settings-title"
+      onClick={(e) => {
+        if (e.target === e.currentTarget) onClose();
+      }}
+    >
+      <div className="w-full sm:max-w-md rounded-t-3xl sm:rounded-2xl bg-white dark:bg-paper-darkCard border border-slate-200 dark:border-slate-800 shadow-2xl p-5 space-y-5 animate-slide-up">
+        <div className="flex items-center justify-between">
+          <h2 id="settings-title" className="text-lg font-extrabold text-sumi dark:text-slate-50">
+            Pengaturan Belajar
+          </h2>
+          <button
+            type="button"
+            onClick={onClose}
+            className="h-9 w-9 inline-flex items-center justify-center rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500"
+            aria-label="Tutup pengaturan"
+          >
+            <X className="w-5 h-5" />
+          </button>
+        </div>
+
+        {/* Tema */}
+        <div className="space-y-2">
+          <span className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+            Tampilan Tema
+          </span>
+          <div className="grid grid-cols-3 gap-2">
+            {[
+              { id: 'light', label: 'Terang' },
+              { id: 'dark', label: 'Gelap' },
+              { id: 'system', label: 'Sistem' },
+            ].map((t) => (
+              <button
+                key={t.id}
+                type="button"
+                onClick={() => onUpdate({ theme: t.id })}
+                className={`py-2.5 px-3 rounded-xl text-xs font-bold border transition-colors ${
+                  settings.theme === t.id
+                    ? 'bg-pine-600 text-white border-pine-600'
+                    : 'bg-slate-50 dark:bg-paper-darkElev text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700'
+                }`}
+              >
+                {t.label}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        {/* Kecepatan Audio Jepang */}
+        <div className="space-y-2">
+          <div className="flex items-center justify-between">
+            <span className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+              Kecepatan Suara Jepang (TTS)
+            </span>
+            <span className="text-xs font-extrabold text-pine-700 dark:text-pine-300">
+              {(settings.speechRate || 0.9).toFixed(2)}×
+            </span>
+          </div>
+          <input
+            type="range"
+            min="0.6"
+            max="1.2"
+            step="0.05"
+            value={settings.speechRate || 0.9}
+            onChange={(e) => onUpdate({ speechRate: Number(e.target.value) })}
+            className="w-full accent-pine-600"
+          />
+          <button
+            type="button"
+            onClick={() => onTestSpeak?.('おはようございます。よろしくおねがいします。')}
+            className="inline-flex items-center gap-1.5 text-xs font-bold text-pine-700 dark:text-pine-300 hover:underline"
+          >
+            <Volume2 className="w-3.5 h-3.5" />
+            Tes Pelafalan Jepang
+          </button>
+        </div>
+
+        {/* Toggle Furigana / Bacaan & Efek Suara */}
+        <div className="space-y-2.5 pt-1">
+          <label className="flex items-center justify-between p-3 rounded-xl bg-slate-50 dark:bg-paper-darkElev cursor-pointer">
+            <span>
+              <span className="block text-sm font-bold text-sumi dark:text-slate-100">
+                Tampilkan Bacaan Kana
+              </span>
+              <span className="block text-xs text-slate-500 dark:text-slate-400">
+                Tampilkan hiragana di samping kanji secara bawaan
+              </span>
+            </span>
+            <input
+              type="checkbox"
+              checked={settings.showReading !== false}
+              onChange={(e) => onUpdate({ showReading: e.target.checked })}
+              className="w-5 h-5 accent-pine-600"
+            />
+          </label>
+
+          <label className="flex items-center justify-between p-3 rounded-xl bg-slate-50 dark:bg-paper-darkElev cursor-pointer">
+            <span>
+              <span className="block text-sm font-bold text-sumi dark:text-slate-100">
+                Efek Suara Benar / Salah
+              </span>
+              <span className="block text-xs text-slate-500 dark:text-slate-400">
+                Bunyi halus saat menjawab kuis &amp; tes singkat
+              </span>
+            </span>
+            <input
+              type="checkbox"
+              checked={settings.soundEnabled !== false}
+              onChange={(e) => onUpdate({ soundEnabled: e.target.checked })}
+              className="w-5 h-5 accent-pine-600"
+            />
+          </label>
+        </div>
+
+        <button
+          type="button"
+          onClick={onClose}
+          className="w-full py-3 rounded-xl bg-pine-600 hover:bg-pine-700 text-white font-bold text-sm transition-colors"
+        >
+          Selesai
+        </button>
+      </div>
+    </div>
+  );
+}

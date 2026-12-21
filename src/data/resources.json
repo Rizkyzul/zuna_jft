@@ -1,0 +1,44 @@
+[
+  {
+    "label": "IRODORI Indonesia",
+    "description": "Buku PDF versi Bahasa Indonesia, kunci jawaban, dan panduan resmi.",
+    "url": "https://sites.google.com/view/jf-irodori/halaman-pemelajar?pli=1",
+    "category": "utama"
+  },
+  {
+    "label": "Kursus IRODORI Daring",
+    "description": "Kursus interaktif mandiri resmi dari The Japan Foundation.",
+    "url": "https://www.irodori-online.jpf.go.jp/",
+    "category": "utama"
+  },
+  {
+    "label": "Pemula (A1) • PDF & MP3",
+    "description": "Semua bab dan rekaman audio tingkat Pemula / Starter.",
+    "url": "https://www.irodori.jpf.go.jp/en/starter/pdf.html",
+    "category": "materi"
+  },
+  {
+    "label": "Dasar 1 (A2) • PDF & MP3",
+    "description": "Semua bab dan rekaman audio tingkat Dasar 1 / Elementary 1.",
+    "url": "https://www.irodori.jpf.go.jp/en/elementary01/pdf.html",
+    "category": "materi"
+  },
+  {
+    "label": "Dasar 2 (A2) • PDF & MP3",
+    "description": "Semua bab dan rekaman audio tingkat Dasar 2 / Elementary 2.",
+    "url": "https://www.irodori.jpf.go.jp/en/elementary02/pdf.html",
+    "category": "materi"
+  },
+  {
+    "label": "Lembar Kerja Tata Bahasa & Kunci",
+    "description": "Grammar Worksheets tambahan beserta kunci jawaban resmi.",
+    "url": "https://www.irodori.jpf.go.jp/en/resources.html",
+    "category": "latihan"
+  },
+  {
+    "label": "Contoh Resmi JFT-Basic",
+    "description": "Kenali tampilan soal CBT resmi dan tombol pemutar audio JFT-Basic.",
+    "url": "https://www.jpf.go.jp/jft-basic/sample/q01.html",
+    "category": "latihan"
+  }
+]

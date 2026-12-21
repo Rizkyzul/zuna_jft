@@ -1,0 +1,144 @@
+import { useState } from 'react';
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import { useAppStore } from './hooks/useLocalStorage.js';
+import { useSpeechSynthesis } from './hooks/useSpeechSynthesis.js';
+import { getNextIncompleteDay } from './data/curriculum.js';
+import { Header } from './components/Header.jsx';
+import { SettingsPanel } from './components/SettingsPanel.jsx';
+import { Home } from './pages/Home.jsx';
+import { LessonDay } from './pages/LessonDay.jsx';
+import { VocabTrainer } from './pages/VocabTrainer.jsx';
+import { TestsHub } from './pages/TestsHub.jsx';
+import { TestRunner } from './pages/TestRunner.jsx';
+import { Bekal } from './pages/Bekal.jsx';
+import { Evaluasi } from './pages/Evaluasi.jsx';
+import { SswReadiness } from './pages/SswReadiness.jsx';
+
+export default function App() {
+  const store = useAppStore();
+  const [settingsOpen, setSettingsOpen] = useState(false);
+  const tts = useSpeechSynthesis({ rate: store.settings?.speechRate || 0.9 });
+  const nextDay = getNextIncompleteDay(store.data.completedDays);
+
+  const handleToggleTheme = () => {
+    const isDark = document.documentElement.classList.contains('dark');
+    store.updateSettings({ theme: isDark ? 'light' : 'dark' });
+  };
+
+  return (
+    <BrowserRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
+      <div className="min-h-[100dvh] flex flex-col bg-paper-light dark:bg-paper-dark text-sumi dark:text-slate-100">
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:px-4 focus:py-2 focus:rounded-xl focus:bg-pine-600 focus:text-white focus:font-bold"
+        >
+          Lewati ke konten utama
+        </a>
+
+        <Header
+          theme={store.settings.theme}
+          onToggleTheme={handleToggleTheme}
+          onOpenSettings={() => setSettingsOpen(true)}
+          nextDay={nextDay}
+        />
+
+        {store.storageWarning && (
+          <div role="alert" className="mx-auto max-w-6xl w-full px-4 pt-3">
+            <div className="rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 px-3.5 py-2 text-xs font-semibold text-amber-800 dark:text-amber-200">
+              {store.storageWarning}
+            </div>
+          </div>
+        )}
+
+        <main id="main-content" className="flex-1 w-full px-3 sm:px-5 py-5 sm:py-7 safe-bottom">
+          <Routes>
+            <Route path="/" element={<Home data={store.data} />} />
+            <Route
+              path="/hari/:day"
+              element={
+                <LessonDay
+                  data={store.data}
+                  tts={tts}
+                  onToggleCheck={store.toggleDayCheck}
+                  onSetDraft={store.setDayDraft}
+                  onCompleteDay={store.completeDay}
+                  onReviewVocab={store.reviewVocab}
+                  onRecordVoice={store.recordVoicePractice}
+                />
+              }
+            />
+            <Route
+              path="/kosakata"
+              element={
+                <VocabTrainer
+                  data={store.data}
+                  tts={tts}
+                  onReviewVocab={store.reviewVocab}
+                  onRecordVoice={store.recordVoicePractice}
+                />
+              }
+            />
+            <Route path="/tes" element={<TestsHub data={store.data} />} />
+            <Route
+              path="/tes/:testId"
+              element={
+                <TestRunner
+                  data={store.data}
+                  onRecordAttempt={store.recordTestAttempt}
+                  onSaveWeak={store.saveWeakReview}
+                />
+              }
+            />
+            <Route
+              path="/bekal"
+              element={
+                <Bekal
+                  data={store.data}
+                  tts={tts}
+                  onSaveKatakanaBest={store.saveKatakanaBest}
+                />
+              }
+            />
+            <Route
+              path="/evaluasi"
+              element={
+                <Evaluasi
+                  data={store.data}
+                  onSaveManualScore={store.saveManualScore}
+                  onExportJson={store.exportJson}
+                  onImportJson={store.importJson}
+                  onResetAll={store.resetAll}
+                />
+              }
+            />
+            <Route
+              path="/ssw"
+              element={
+                <SswReadiness
+                  data={store.data}
+                  tts={tts}
+                  onUpdateSsw={store.updateSsw}
+                  onToggleSswCheck={store.toggleSswCheck}
+                  onRecordVoice={store.recordVoicePractice}
+                />
+              }
+            />
+            <Route path="*" element={<Navigate to="/" replace />} />
+          </Routes>
+        </main>
+
+        <footer className="py-4 px-4 text-center text-[11px] font-medium text-slate-400 dark:text-slate-500 border-t border-slate-200/70 dark:border-slate-800/70">
+          zuna JFT · Kurikulum 13 Pekan (65 Hari) A1 → JFT-Basic A2 · Pendamping IRODORI The Japan Foundation
+        </footer>
+
+        <SettingsPanel
+          open={settingsOpen}
+          settings={store.settings}
+          onUpdate={store.updateSettings}
+          onClose={() => setSettingsOpen(false)}
+          onTestSpeak={tts.speak}
+        />
+      </div>
+    </BrowserRouter>
+  );
+}

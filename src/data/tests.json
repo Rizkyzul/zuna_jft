@@ -1,0 +1,4602 @@
+[
+  {
+    "id": "tes-1",
+    "title": "Tes 1",
+    "day": 5,
+    "week": 1,
+    "dateLabel": "25 Des 2026",
+    "durationMin": 30,
+    "totalQuestions": 16,
+    "isSimulation": false,
+    "pdfPages": [
+      18,
+      19,
+      20,
+      21
+    ],
+    "questions": [
+      {
+        "num": 1,
+        "section": "A",
+        "sectionTitle": "Huruf dan kosakata",
+        "audioCode": "",
+        "audioUrl": "",
+        "passage": "",
+        "prompt": "Pilih bacaan yang benar untuk シ.",
+        "choices": {
+          "A": "し",
+          "B": "そ",
+          "C": "つ"
+        },
+        "answer": "A",
+        "explanation": "し Bedakan dari ツ. シ berbunyi shi."
+      },
+      {
+        "num": 2,
+        "section": "A",
+        "sectionTitle": "Huruf dan kosakata",
+        "audioCode": "",
+        "audioUrl": "",
+        "passage": "",
+        "prompt": "Pilih bacaan yang benar untuk ン.",
+        "choices": {
+          "A": "し",
+          "B": "そ",
+          "C": "ん"
+        },
+        "answer": "C",
+        "explanation": "ん ン mewakili bunyi ん. ソ berbunyi so."
+      },
+      {
+        "num": 3,
+        "section": "A",
+        "sectionTitle": "Huruf dan kosakata",
+        "audioCode": "",
+        "audioUrl": "",
+        "passage": "",
+        "prompt": "Bagaimana membaca アイス?",
+        "choices": {
+          "A": "あしす",
+          "B": "あいつ",
+          "C": "あいす"
+        },
+        "answer": "C",
+        "explanation": "あいす アイス dibaca あいす."
+      },
+      {
+        "num": 4,
+        "section": "A",
+        "sectionTitle": "Huruf dan kosakata",
+        "audioCode": "",
+        "audioUrl": "",
+        "passage": "",
+        "prompt": "Apa arti 名前?",
+        "choices": {
+          "A": "Keluarga",
+          "B": "Nama",
+          "C": "Negara"
+        },
+        "answer": "B",
+        "explanation": "Nama 名前 dibaca なまえ."
+      },
+      {
+        "num": 5,
+        "section": "B",
+        "sectionTitle": "Percakapan dan ungkapan",
+        "audioCode": "",
+        "audioUrl": "",
+        "passage": "",
+        "prompt": "Bertemu atasan pukul 08.00. Salam mana yang sesuai?",
+        "choices": {
+          "A": "おやすみなさい",
+          "B": "こんばんは",
+          "C": "おはようございます"
+        },
+        "answer": "C",
+        "explanation": "おはようございます Pilih salam pagi yang sopan."
+      },
+      {
+        "num": 6,
+        "section": "B",
+        "sectionTitle": "Percakapan dan ungkapan",
+        "audioCode": "",
+        "audioUrl": "",
+        "passage": "",
+        "prompt": "Lawan bicara terlalu cepat. 「すみません、＿＿ おねがいしま す。」",
+        "choices": {
+          "A": "ゆっくり",
+          "B": "わたし",
+          "C": "どこ"
+        },
+        "answer": "A",
+        "explanation": "ゆっくり ゆっくり meminta tempo lebih pelan."
+      },
+      {
+        "num": 7,
+        "section": "B",
+        "sectionTitle": "Percakapan dan ungkapan",
+        "audioCode": "",
+        "audioUrl": "",
+        "passage": "",
+        "prompt": "わたしは インドネシア＿＿ きました。",
+        "choices": {
+          "A": "から",
+          "B": "を",
+          "C": "も"
+        },
+        "answer": "A",
+        "explanation": "から から menandai asal."
+      },
+      {
+        "num": 8,
+        "section": "B",
+        "sectionTitle": "Percakapan dan ungkapan",
+        "audioCode": "",
+        "audioUrl": "",
+        "passage": "",
+        "prompt": "いま、とうきょう＿＿ すんでいます。",
+        "choices": {
+          "A": "を",
+          "B": "に",
+          "C": "から JFT-Basic A2 / Belajar mandiri 19 / 226"
+        },
+        "answer": "B",
+        "explanation": "に Tempat tinggal memakai に."
+      },
+      {
+        "num": 9,
+        "section": "C",
+        "sectionTitle": "Menyimak",
+        "audioCode": "X 03-01",
+        "audioUrl": "https://www.irodori.jpf.go.jp/en/starter/audio/lesson03.html",
+        "passage": "",
+        "prompt": "Dari mana orang ini berasal?",
+        "choices": {
+          "A": "Indonesia",
+          "B": "Brasil",
+          "C": "Thailand"
+        },
+        "answer": "C",
+        "explanation": "Thailand Usai nama terdengar タイ."
+      },
+      {
+        "num": 10,
+        "section": "C",
+        "sectionTitle": "Menyimak",
+        "audioCode": "X 03-02",
+        "audioUrl": "https://www.irodori.jpf.go.jp/en/starter/audio/lesson03.html",
+        "passage": "",
+        "prompt": "Siapa nama orang yang memperkenalkan diri?",
+        "choices": {
+          "A": "ヤミン",
+          "B": "トン",
+          "C": "マルシア"
+        },
+        "answer": "A",
+        "explanation": "ヤミン Tangkap nama sebelum です."
+      },
+      {
+        "num": 11,
+        "section": "C",
+        "sectionTitle": "Menyimak",
+        "audioCode": "X 03-03",
+        "audioUrl": "https://www.irodori.jpf.go.jp/en/starter/audio/lesson03.html",
+        "passage": "",
+        "prompt": "Negara mana yang disebut?",
+        "choices": {
+          "A": "Korea Selatan",
+          "B": "Myanmar",
+          "C": "Brasil"
+        },
+        "answer": "C",
+        "explanation": "Brasil ブラジル ialah Brasil."
+      },
+      {
+        "num": 12,
+        "section": "C",
+        "sectionTitle": "Menyimak",
+        "audioCode": "X 03-04",
+        "audioUrl": "https://www.irodori.jpf.go.jp/en/starter/audio/lesson03.html",
+        "passage": "",
+        "prompt": "Apa nama keluarga pembicara yang diulang?",
+        "choices": {
+          "A": "パク",
+          "B": "ヤミン",
+          "C": "トン"
+        },
+        "answer": "A",
+        "explanation": "パク Nama pendek terdengar lagi di awal nama lengkap."
+      },
+      {
+        "num": 13,
+        "section": "D",
+        "sectionTitle": "Pemahaman bacaan",
+        "audioCode": "",
+        "audioUrl": "",
+        "passage": "はじめまして。アリです。インドネシアから きました。いま、おおさかに すんでいます。",
+        "prompt": "Siapa yang menulis?",
+        "choices": {
+          "A": "アリ",
+          "B": "リナ",
+          "C": "アン"
+        },
+        "answer": "A",
+        "explanation": "アリ Nama disebut tepat sebelum です."
+      },
+      {
+        "num": 14,
+        "section": "D",
+        "sectionTitle": "Pemahaman bacaan",
+        "audioCode": "",
+        "audioUrl": "",
+        "passage": "はじめまして。アリです。インドネシアから きました。いま、おおさかに すんでいます。",
+        "prompt": "Ia tinggal di mana sekarang?",
+        "choices": {
+          "A": "Indonesia",
+          "B": "Tokyo",
+          "C": "Osaka"
+        },
+        "answer": "C",
+        "explanation": "Osaka いま mengalihkan informasi ke tempat tinggal saat ini."
+      },
+      {
+        "num": 15,
+        "section": "D",
+        "sectionTitle": "Pemahaman bacaan",
+        "audioCode": "",
+        "audioUrl": "",
+        "passage": "わたしは ミラです。がくせいです。あには タイに すんでいます。",
+        "prompt": "Apa status Mira?",
+        "choices": {
+          "A": "Pegawai toko",
+          "B": "Mahasiswa atau pelajar",
+          "C": "Guru"
+        },
+        "answer": "B",
+        "explanation": "Mahasiswa atau pelajar がくせい berarti pelajar atau mahasiswa."
+      },
+      {
+        "num": 16,
+        "section": "D",
+        "sectionTitle": "Pemahaman bacaan",
+        "audioCode": "",
+        "audioUrl": "",
+        "passage": "わたしは ミラです。がくせいです。あには タイに すんでいます。",
+        "prompt": "Siapa yang tinggal di Thailand?",
+        "choices": {
+          "A": "Ibu Mira",
+          "B": "Mira",
+          "C": "Kakak laki-laki Mira JFT-Basic A2 / Belajar mandiri 20 / 226"
+        },
+        "answer": "C",
+        "explanation": "Kakak laki-laki Mira あに menjadi topik pada kalimat terakhir. JFT-Basic A2 / Belajar mandiri 21 / 226"
+      }
+    ]
+  },
+  {
+    "id": "tes-2",
+    "title": "Tes 2",
+    "day": 10,
+    "week": 2,
+    "dateLabel": "1 Jan 2027",
+    "durationMin": 30,
+    "totalQuestions": 16,
+    "isSimulation": false,
+    "pdfPages": [
+      34,
+      35,
+      36,
+      37
+    ],
+    "questions": [
+      {
+        "num": 1,
+        "section": "A",
+        "sectionTitle": "Huruf dan kosakata",
+        "audioCode": "",
+        "audioUrl": "",
+        "passage": "",
+        "prompt": "Pilih bacaan yang benar untuk 魚.",
+        "choices": {
+          "A": "にく",
+          "B": "さかな",
+          "C": "やさい"
+        },
+        "answer": "B",
+        "explanation": "さかな 魚 berarti ikan."
+      },
+      {
+        "num": 2,
+        "section": "A",
+        "sectionTitle": "Huruf dan kosakata",
+        "audioCode": "",
+        "audioUrl": "",
+        "passage": "",
+        "prompt": "Pilih bacaan yang benar untuk 部屋.",
+        "choices": {
+          "A": "はこ",
+          "B": "いえ",
+          "C": "へや"
+        },
+        "answer": "C",
+        "explanation": "へや 部屋 adalah kamar."
+      },
+      {
+        "num": 3,
+        "section": "A",
+        "sectionTitle": "Huruf dan kosakata",
+        "audioCode": "",
+        "audioUrl": "",
+        "passage": "",
+        "prompt": "Pilih kata yang berarti kantin.",
+        "choices": {
+          "A": "食堂",
+          "B": "会議室",
+          "C": "事務室"
+        },
+        "answer": "A",
+        "explanation": "食堂 食堂 dibaca しょくどう."
+      },
+      {
+        "num": 4,
+        "section": "A",
+        "sectionTitle": "Huruf dan kosakata",
+        "audioCode": "",
+        "audioUrl": "",
+        "passage": "",
+        "prompt": "Pilih pasangan untuk kopi.",
+        "choices": {
+          "A": "ジュース",
+          "B": "コーヒー",
+          "C": "パン"
+        },
+        "answer": "B",
+        "explanation": "コーヒー ー memperpanjang vokal pada コーヒー."
+      },
+      {
+        "num": 5,
+        "section": "B",
+        "sectionTitle": "Percakapan dan ungkapan",
+        "audioCode": "",
+        "audioUrl": "",
+        "passage": "",
+        "prompt": "わたしは さかな＿＿ すきです。",
+        "choices": {
+          "A": "を",
+          "B": "が",
+          "C": "で"
+        },
+        "answer": "B",
+        "explanation": "が Yang disukai diikuti が."
+      },
+      {
+        "num": 6,
+        "section": "B",
+        "sectionTitle": "Percakapan dan ungkapan",
+        "audioCode": "",
+        "audioUrl": "",
+        "passage": "",
+        "prompt": "Pesan dua roti. 「パンを ＿＿ ください。」",
+        "choices": {
+          "A": "みっつ",
+          "B": "ひとつ",
+          "C": "ふたつ"
+        },
+        "answer": "C",
+        "explanation": "ふたつ ふたつ berarti dua buah."
+      },
+      {
+        "num": 7,
+        "section": "B",
+        "sectionTitle": "Percakapan dan ungkapan",
+        "audioCode": "",
+        "audioUrl": "",
+        "passage": "",
+        "prompt": "へやに いすが ＿＿。",
+        "choices": {
+          "A": "あります",
+          "B": "のります",
+          "C": "います"
+        },
+        "answer": "A",
+        "explanation": "あります いす adalah benda mati."
+      },
+      {
+        "num": 8,
+        "section": "B",
+        "sectionTitle": "Percakapan dan ungkapan",
+        "audioCode": "",
+        "audioUrl": "",
+        "passage": "",
+        "prompt": "「たなかさんは どこに いますか。」「＿＿。」",
+        "choices": {
+          "A": "ふたつです",
+          "B": "ごはんです",
+          "C": "しょくどうです JFT-Basic A2 / Belajar mandiri 35 / 226"
+        },
+        "answer": "C",
+        "explanation": "しょくどうです しょくどう menyatakan tempat."
+      },
+      {
+        "num": 9,
+        "section": "C",
+        "sectionTitle": "Menyimak",
+        "audioCode": "X 08-08",
+        "audioUrl": "https://www.irodori.jpf.go.jp/en/starter/audio/lesson08.html",
+        "passage": "",
+        "prompt": "Di mana Yamada berada?",
+        "choices": {
+          "A": "Kantin",
+          "B": "Gudang",
+          "C": "Ruang rapat"
+        },
+        "answer": "A",
+        "explanation": "Kantin 食堂 berarti kantin."
+      },
+      {
+        "num": 10,
+        "section": "C",
+        "sectionTitle": "Menyimak",
+        "audioCode": "X 08-09",
+        "audioUrl": "https://www.irodori.jpf.go.jp/en/starter/audio/lesson08.html",
+        "passage": "",
+        "prompt": "Di mana Nagai berada?",
+        "choices": {
+          "A": "Kantor",
+          "B": "Ruang rapat",
+          "C": "Kantin"
+        },
+        "answer": "B",
+        "explanation": "Ruang rapat Dengarkan 会議室."
+      },
+      {
+        "num": 11,
+        "section": "C",
+        "sectionTitle": "Menyimak",
+        "audioCode": "X 08-18",
+        "audioUrl": "https://www.irodori.jpf.go.jp/en/starter/audio/lesson08.html",
+        "passage": "",
+        "prompt": "Di mana letak lakban?",
+        "choices": {
+          "A": "Atas meja",
+          "B": "Bawah kursi",
+          "C": "Dalam kotak"
+        },
+        "answer": "C",
+        "explanation": "Dalam kotak 箱の中 menyatakan posisi di dalam kotak."
+      },
+      {
+        "num": 12,
+        "section": "C",
+        "sectionTitle": "Menyimak",
+        "audioCode": "X 08-20",
+        "audioUrl": "https://www.irodori.jpf.go.jp/en/starter/audio/lesson08.html",
+        "passage": "",
+        "prompt": "Di mana guntingnya?",
+        "choices": {
+          "A": "Dalam kotak",
+          "B": "Atas meja",
+          "C": "Bawah meja"
+        },
+        "answer": "B",
+        "explanation": "Atas meja 机の上 berarti di atas meja."
+      },
+      {
+        "num": 13,
+        "section": "D",
+        "sectionTitle": "Pemahaman bacaan",
+        "audioCode": "",
+        "audioUrl": "",
+        "passage": "ランチ Ａは さかなと ごはんです。Ｂは にくと パンです。おちゃもあります。",
+        "prompt": "Paket mana berisi nasi?",
+        "choices": {
+          "A": "A",
+          "B": "Keduanya",
+          "C": "B"
+        },
+        "answer": "A",
+        "explanation": "A ごはん hanya ada di paket A."
+      },
+      {
+        "num": 14,
+        "section": "D",
+        "sectionTitle": "Pemahaman bacaan",
+        "audioCode": "",
+        "audioUrl": "",
+        "passage": "ランチ Ａは さかなと ごはんです。Ｂは にくと パンです。おちゃもあります。",
+        "prompt": "Minuman apa yang disebut?",
+        "choices": {
+          "A": "Kopi",
+          "B": "Teh",
+          "C": "Jus"
+        },
+        "answer": "B",
+        "explanation": "Teh おちゃ berarti teh."
+      },
+      {
+        "num": 15,
+        "section": "D",
+        "sectionTitle": "Pemahaman bacaan",
+        "audioCode": "",
+        "audioUrl": "",
+        "passage": "ペンは つくえの うえです。はさみは はこの なかです。たなかさんはいま、しょくどうに います。",
+        "prompt": "Apa yang ada di dalam kotak?",
+        "choices": {
+          "A": "Kertas",
+          "B": "Gunting",
+          "C": "Pena"
+        },
+        "answer": "B",
+        "explanation": "Gunting はこのなか menjelaskan letak はさみ."
+      },
+      {
+        "num": 16,
+        "section": "D",
+        "sectionTitle": "Pemahaman bacaan",
+        "audioCode": "",
+        "audioUrl": "",
+        "passage": "ペンは つくえの うえです。はさみは はこの なかです。たなかさんはいま、しょくどうに います。",
+        "prompt": "Jika mencari Tanaka, ke mana kamu pergi?",
+        "choices": {
+          "A": "Kamar",
+          "B": "Ruang rapat",
+          "C": "Kantin JFT-Basic A2 / Belajar mandiri 36 / 226"
+        },
+        "answer": "C",
+        "explanation": "Kantin しょくどう berarti kantin. JFT-Basic A2 / Belajar mandiri 37 / 226"
+      }
+    ]
+  },
+  {
+    "id": "tes-3",
+    "title": "Tes 3",
+    "day": 15,
+    "week": 3,
+    "dateLabel": "8 Jan 2027",
+    "durationMin": 30,
+    "totalQuestions": 16,
+    "isSimulation": false,
+    "pdfPages": [
+      50,
+      51,
+      52,
+      53
+    ],
+    "questions": [
+      {
+        "num": 1,
+        "section": "A",
+        "sectionTitle": "Huruf dan kosakata",
+        "audioCode": "",
+        "audioUrl": "",
+        "passage": "",
+        "prompt": "Pilih bacaan yang benar untuk 毎日.",
+        "choices": {
+          "A": "まいあさ",
+          "B": "まいつき",
+          "C": "まいにち"
+        },
+        "answer": "C",
+        "explanation": "まいにち 毎日 berarti setiap hari."
+      },
+      {
+        "num": 2,
+        "section": "A",
+        "sectionTitle": "Huruf dan kosakata",
+        "audioCode": "",
+        "audioUrl": "",
+        "passage": "",
+        "prompt": "Pilih bacaan yang benar untuk 駅.",
+        "choices": {
+          "A": "いえ",
+          "B": "みち",
+          "C": "えき"
+        },
+        "answer": "C",
+        "explanation": "えき 駅 berarti stasiun."
+      },
+      {
+        "num": 3,
+        "section": "A",
+        "sectionTitle": "Huruf dan kosakata",
+        "audioCode": "",
+        "audioUrl": "",
+        "passage": "",
+        "prompt": "Apa arti 貸します?",
+        "choices": {
+          "A": "Memotret",
+          "B": "Meminjamkan",
+          "C": "Membaca"
+        },
+        "answer": "B",
+        "explanation": "Meminjamkan 貸します dibaca かします."
+      },
+      {
+        "num": 4,
+        "section": "A",
+        "sectionTitle": "Huruf dan kosakata",
+        "audioCode": "",
+        "audioUrl": "",
+        "passage": "",
+        "prompt": "Kalau turun dari bus, kata kerjanya apa?",
+        "choices": {
+          "A": "降ります",
+          "B": "乗ります",
+          "C": "寝ます"
+        },
+        "answer": "A",
+        "explanation": "降ります 降ります berarti turun dari kendaraan."
+      },
+      {
+        "num": 5,
+        "section": "B",
+        "sectionTitle": "Percakapan dan ungkapan",
+        "audioCode": "",
+        "audioUrl": "",
+        "passage": "",
+        "prompt": "しごとは ９時から ５時＿＿ です。",
+        "choices": {
+          "A": "で",
+          "B": "まで",
+          "C": "が"
+        },
+        "answer": "B",
+        "explanation": "まで まで menandai batas akhir."
+      },
+      {
+        "num": 6,
+        "section": "B",
+        "sectionTitle": "Percakapan dan ungkapan",
+        "audioCode": "",
+        "audioUrl": "",
+        "passage": "",
+        "prompt": "ここに なまえを ＿＿ ください。",
+        "choices": {
+          "A": "かきて",
+          "B": "かく",
+          "C": "かいて"
+        },
+        "answer": "C",
+        "explanation": "かいて 書く menjadi 書いて."
+      },
+      {
+        "num": 7,
+        "section": "B",
+        "sectionTitle": "Percakapan dan ungkapan",
+        "audioCode": "",
+        "audioUrl": "",
+        "passage": "",
+        "prompt": "Ajakan diterima. 「いっしょに いきませんか。」「＿＿。」",
+        "choices": {
+          "A": "すみません、ちょっと…",
+          "B": "いいですね。いきましょう",
+          "C": "いいえ、いきません"
+        },
+        "answer": "B",
+        "explanation": "いいですね。いきましょう ましょう menyambut ajakan."
+      },
+      {
+        "num": 8,
+        "section": "B",
+        "sectionTitle": "Percakapan dan ungkapan",
+        "audioCode": "",
+        "audioUrl": "",
+        "passage": "",
+        "prompt": "バス＿＿ えきに いきます。",
+        "choices": {
+          "A": "が",
+          "B": "で",
+          "C": "を JFT-Basic A2 / Belajar mandiri 51 / 226"
+        },
+        "answer": "B",
+        "explanation": "で Sarana perjalanan memakai で."
+      },
+      {
+        "num": 9,
+        "section": "C",
+        "sectionTitle": "Menyimak",
+        "audioCode": "X 09-03",
+        "audioUrl": "https://www.irodori.jpf.go.jp/en/starter/audio/lesson09.html",
+        "passage": "",
+        "prompt": "Jam berapa Paulo bangun?",
+        "choices": {
+          "A": "05.00",
+          "B": "10.30",
+          "C": "07.00"
+        },
+        "answer": "A",
+        "explanation": "05.00 ５時 terkait bangun. Jam lain terkait tidur."
+      },
+      {
+        "num": 10,
+        "section": "C",
+        "sectionTitle": "Menyimak",
+        "audioCode": "X 09-04",
+        "audioUrl": "https://www.irodori.jpf.go.jp/en/starter/audio/lesson09.html",
+        "passage": "",
+        "prompt": "Sekitar jam berapa Yamakawa tidur malam?",
+        "choices": {
+          "A": "22.30",
+          "B": "19.00",
+          "C": "23.00"
+        },
+        "answer": "C",
+        "explanation": "23.00 夜 dan １１時 menunjukkan pukul 23.00."
+      },
+      {
+        "num": 11,
+        "section": "C",
+        "sectionTitle": "Menyimak",
+        "audioCode": "X 09-14",
+        "audioUrl": "https://www.irodori.jpf.go.jp/en/starter/audio/lesson09.html",
+        "passage": "",
+        "prompt": "Hari apa yang akhirnya dipilih untuk makan?",
+        "choices": {
+          "A": "Minggu",
+          "B": "Selasa",
+          "C": "Rabu"
+        },
+        "answer": "C",
+        "explanation": "Rabu Usulan 火曜日 diganti 水曜日."
+      },
+      {
+        "num": 12,
+        "section": "C",
+        "sectionTitle": "Menyimak",
+        "audioCode": "X 09-15",
+        "audioUrl": "https://www.irodori.jpf.go.jp/en/starter/audio/lesson09.html",
+        "passage": "",
+        "prompt": "Kapan mereka sepakat menonton film?",
+        "choices": {
+          "A": "Minggu malam",
+          "B": "Sabtu pagi",
+          "C": "Jumat malam"
+        },
+        "answer": "C",
+        "explanation": "Jumat malam Dua usulan ditolak. Mereka memilih 金曜日の夜."
+      },
+      {
+        "num": 13,
+        "section": "D",
+        "sectionTitle": "Pemahaman bacaan",
+        "audioCode": "",
+        "audioUrl": "",
+        "passage": "きょうの しごとは ８時半から ５時までです。ひるやすみは １２時から １時までです。",
+        "prompt": "Pukul berapa kerja dimulai?",
+        "choices": {
+          "A": "08.30",
+          "B": "09.30",
+          "C": "08.00"
+        },
+        "answer": "A",
+        "explanation": "08.30 ８時半 berarti pukul setengah sembilan."
+      },
+      {
+        "num": 14,
+        "section": "D",
+        "sectionTitle": "Pemahaman bacaan",
+        "audioCode": "",
+        "audioUrl": "",
+        "passage": "きょうの しごとは ８時半から ５時までです。ひるやすみは １２時から １時までです。",
+        "prompt": "Kapan kembali bekerja setelah makan siang?",
+        "choices": {
+          "A": "12.00",
+          "B": "17.00",
+          "C": "13.00"
+        },
+        "answer": "C",
+        "explanation": "13.00 １時 adalah akhir istirahat siang."
+      },
+      {
+        "num": 15,
+        "section": "D",
+        "sectionTitle": "Pemahaman bacaan",
+        "audioCode": "",
+        "audioUrl": "",
+        "passage": "土曜日は ちょっと…。日曜日に いっしょに えいがを みませんか。２ 時に えきで あいましょう。",
+        "prompt": "Kapan usulan menonton film?",
+        "choices": {
+          "A": "Jumat",
+          "B": "Sabtu",
+          "C": "Minggu"
+        },
+        "answer": "C",
+        "explanation": "Minggu Sabtu kurang cocok. 日曜日 adalah usulan pengganti."
+      },
+      {
+        "num": 16,
+        "section": "D",
+        "sectionTitle": "Pemahaman bacaan",
+        "audioCode": "",
+        "audioUrl": "",
+        "passage": "土曜日は ちょっと…。日曜日に いっしょに えいがを みませんか。２ 時に えきで あいましょう。",
+        "prompt": "Di mana janjian?",
+        "choices": {
+          "A": "Rumah",
+          "B": "Bioskop",
+          "C": "Stasiun JFT-Basic A2 / Belajar mandiri 52 / 226"
+        },
+        "answer": "C",
+        "explanation": "Stasiun 駅 atau えき adalah stasiun. JFT-Basic A2 / Belajar mandiri 53 / 226"
+      }
+    ]
+  },
+  {
+    "id": "tes-4",
+    "title": "Tes 4",
+    "day": 20,
+    "week": 4,
+    "dateLabel": "15 Jan 2027",
+    "durationMin": 30,
+    "totalQuestions": 16,
+    "isSimulation": false,
+    "pdfPages": [
+      66,
+      67,
+      68,
+      69
+    ],
+    "questions": [
+      {
+        "num": 1,
+        "section": "A",
+        "sectionTitle": "Huruf dan kosakata",
+        "audioCode": "",
+        "audioUrl": "",
+        "passage": "",
+        "prompt": "Pilih bacaan yang benar untuk 銀行.",
+        "choices": {
+          "A": "ぎんこう",
+          "B": "きんこう",
+          "C": "ぎんこ"
+        },
+        "answer": "A",
+        "explanation": "ぎんこう 銀行 berarti bank."
+      },
+      {
+        "num": 2,
+        "section": "A",
+        "sectionTitle": "Huruf dan kosakata",
+        "audioCode": "",
+        "audioUrl": "",
+        "passage": "",
+        "prompt": "Pilih bacaan yang benar untuk 来週.",
+        "choices": {
+          "A": "こんしゅう",
+          "B": "らいしゅう",
+          "C": "せんしゅう"
+        },
+        "answer": "B",
+        "explanation": "らいしゅう 来週 berarti minggu depan."
+      },
+      {
+        "num": 3,
+        "section": "A",
+        "sectionTitle": "Huruf dan kosakata",
+        "audioCode": "",
+        "audioUrl": "",
+        "passage": "",
+        "prompt": "Pilih kata yang berarti murah.",
+        "choices": {
+          "A": "高い",
+          "B": "近い",
+          "C": "安い"
+        },
+        "answer": "C",
+        "explanation": "安い 安い dibaca やすい."
+      },
+      {
+        "num": 4,
+        "section": "A",
+        "sectionTitle": "Huruf dan kosakata",
+        "audioCode": "",
+        "audioUrl": "",
+        "passage": "",
+        "prompt": "Mana yang menyatakan kemarin?",
+        "choices": {
+          "A": "昨日",
+          "B": "明日",
+          "C": "今日"
+        },
+        "answer": "A",
+        "explanation": "昨日 昨日 biasa dibaca きのう."
+      },
+      {
+        "num": 5,
+        "section": "B",
+        "sectionTitle": "Percakapan dan ungkapan",
+        "audioCode": "",
+        "audioUrl": "",
+        "passage": "",
+        "prompt": "「ぎんこうは どこですか。」「ホテル＿＿ となりです。」",
+        "choices": {
+          "A": "の",
+          "B": "を",
+          "C": "で"
+        },
+        "answer": "A",
+        "explanation": "の の mengaitkan patokan dan letak."
+      },
+      {
+        "num": 6,
+        "section": "B",
+        "sectionTitle": "Percakapan dan ungkapan",
+        "audioCode": "",
+        "audioUrl": "",
+        "passage": "",
+        "prompt": "Tanyakan harga. 「この シャツは ＿＿ ですか。」",
+        "choices": {
+          "A": "いくら",
+          "B": "どこ",
+          "C": "いつ"
+        },
+        "answer": "A",
+        "explanation": "いくら いくら menanyakan harga."
+      },
+      {
+        "num": 7,
+        "section": "B",
+        "sectionTitle": "Percakapan dan ungkapan",
+        "audioCode": "",
+        "audioUrl": "",
+        "passage": "",
+        "prompt": "Kemarin tidak pergi. 「きのうは どこにも ＿＿。」",
+        "choices": {
+          "A": "いきたいです",
+          "B": "いきました",
+          "C": "いきませんでした"
+        },
+        "answer": "C",
+        "explanation": "いきませんでした Lampau negatif berakhir ませんでした."
+      },
+      {
+        "num": 8,
+        "section": "B",
+        "sectionTitle": "Percakapan dan ungkapan",
+        "audioCode": "",
+        "audioUrl": "",
+        "passage": "",
+        "prompt": "来年、日本で ＿＿ です。〈ingin bekerja〉",
+        "choices": {
+          "A": "はたらきたい",
+          "B": "はたらきます",
+          "C": "はたらいて JFT-Basic A2 / Belajar mandiri 67 / 226"
+        },
+        "answer": "A",
+        "explanation": "はたらきたい はたらき＋たい menyatakan keinginan."
+      },
+      {
+        "num": 9,
+        "section": "C",
+        "sectionTitle": "Menyimak",
+        "audioCode": "X 18-01",
+        "audioUrl": "https://www.irodori.jpf.go.jp/en/starter/audio/lesson18.html",
+        "passage": "",
+        "prompt": "Apa tujuan perjalanan yang diinginkan?",
+        "choices": {
+          "A": "Menonton film",
+          "B": "Menemui teman",
+          "C": "Membeli alat masak"
+        },
+        "answer": "B",
+        "explanation": "Menemui teman 友達 dan 会いに行きたい menandai tujuannya."
+      },
+      {
+        "num": 10,
+        "section": "C",
+        "sectionTitle": "Menyimak",
+        "audioCode": "X 18-02",
+        "audioUrl": "https://www.irodori.jpf.go.jp/en/starter/audio/lesson18.html",
+        "passage": "",
+        "prompt": "Barang apa yang ingin dibeli?",
+        "choices": {
+          "A": "Mesin cuci",
+          "B": "Kulkas",
+          "C": "Penanak nasi"
+        },
+        "answer": "C",
+        "explanation": "Penanak nasi 炊飯器 dibaca すいはんき."
+      },
+      {
+        "num": 11,
+        "section": "C",
+        "sectionTitle": "Menyimak",
+        "audioCode": "X 18-03",
+        "audioUrl": "https://www.irodori.jpf.go.jp/en/starter/audio/lesson18.html",
+        "passage": "",
+        "prompt": "Di mana penutur ingin menghabiskan libur?",
+        "choices": {
+          "A": "Di pantai",
+          "B": "Di Hiroshima",
+          "C": "Di rumah"
+        },
+        "answer": "C",
+        "explanation": "Di rumah うちで menunjukkan rumah sendiri."
+      },
+      {
+        "num": 12,
+        "section": "C",
+        "sectionTitle": "Menyimak",
+        "audioCode": "X 18-04",
+        "audioUrl": "https://www.irodori.jpf.go.jp/en/starter/audio/lesson18.html",
+        "passage": "",
+        "prompt": "Mana yang sesuai dengan rencananya?",
+        "choices": {
+          "A": "Ingin bepergian, belum pasti",
+          "B": "Sudah memesan tur",
+          "C": "Pasti tinggal di rumah"
+        },
+        "answer": "A",
+        "explanation": "Ingin bepergian, belum pasti まだ dan 旅行したい membedakan keinginan dari kepastian."
+      },
+      {
+        "num": 13,
+        "section": "D",
+        "sectionTitle": "Pemahaman bacaan",
+        "audioCode": "",
+        "audioUrl": "",
+        "passage": "この 店は ぎんこうの ひだりです。シャツは １まい ８００円、２まいで １,４００円です。",
+        "prompt": "Dari bank, di mana tokonya?",
+        "choices": {
+          "A": "Kanan",
+          "B": "Belakang",
+          "C": "Kiri"
+        },
+        "answer": "C",
+        "explanation": "Kiri ひだり artinya kiri."
+      },
+      {
+        "num": 14,
+        "section": "D",
+        "sectionTitle": "Pemahaman bacaan",
+        "audioCode": "",
+        "audioUrl": "",
+        "passage": "この 店は ぎんこうの ひだりです。シャツは １まい ８００円、２まいで １,４００円です。",
+        "prompt": "Berapa harga paket dua kemeja?",
+        "choices": {
+          "A": "1.400 yen",
+          "B": "800 yen",
+          "C": "1.600 yen"
+        },
+        "answer": "A",
+        "explanation": "1.400 yen Gunakan keterangan ２まいで."
+      },
+      {
+        "num": 15,
+        "section": "D",
+        "sectionTitle": "Pemahaman bacaan",
+        "audioCode": "",
+        "audioUrl": "",
+        "passage": "先週は 友達と 京都に 行きました。来週は うちで ゆっくり したいです。",
+        "prompt": "Kapan kunjungan ke Kyoto?",
+        "choices": {
+          "A": "Hari ini",
+          "B": "Minggu depan",
+          "C": "Minggu lalu"
+        },
+        "answer": "C",
+        "explanation": "Minggu lalu 先週 dan 行きました menunjukkan lampau."
+      },
+      {
+        "num": 16,
+        "section": "D",
+        "sectionTitle": "Pemahaman bacaan",
+        "audioCode": "",
+        "audioUrl": "",
+        "passage": "先週は 友達と 京都に 行きました。来週は うちで ゆっくり したいです。",
+        "prompt": "Apa keinginan untuk minggu depan?",
+        "choices": {
+          "A": "Bersantai di rumah",
+          "B": "Ke Kyoto lagi",
+          "C": "Bekerja lembur JFT-Basic A2 / Belajar mandiri 68 / 226"
+        },
+        "answer": "A",
+        "explanation": "Bersantai di rumah うちで menunjukkan lokasi kegiatan yang diinginkan. JFT-Basic A2 / Belajar mandiri 69 / 226"
+      }
+    ]
+  },
+  {
+    "id": "tes-5",
+    "title": "Tes 5",
+    "day": 25,
+    "week": 5,
+    "dateLabel": "22 Jan 2027",
+    "durationMin": 25,
+    "totalQuestions": 16,
+    "isSimulation": false,
+    "pdfPages": [
+      82,
+      83,
+      84,
+      85
+    ],
+    "questions": [
+      {
+        "num": 1,
+        "section": "A",
+        "sectionTitle": "Huruf dan kosakata",
+        "audioCode": "",
+        "audioUrl": "",
+        "passage": "",
+        "prompt": "Pilih bacaan yang benar untuk 工場.",
+        "choices": {
+          "A": "こうじょう",
+          "B": "こうばし",
+          "C": "こうえん"
+        },
+        "answer": "A",
+        "explanation": "こうじょう Dalam materi ini 工場 dibaca こうじょう, pabrik."
+      },
+      {
+        "num": 2,
+        "section": "A",
+        "sectionTitle": "Huruf dan kosakata",
+        "audioCode": "",
+        "audioUrl": "",
+        "passage": "",
+        "prompt": "Pilih bacaan yang benar untuk 写真.",
+        "choices": {
+          "A": "さしん",
+          "B": "しゃしん",
+          "C": "しゃじん"
+        },
+        "answer": "B",
+        "explanation": "しゃしん 写真 berarti foto."
+      },
+      {
+        "num": 3,
+        "section": "A",
+        "sectionTitle": "Huruf dan kosakata",
+        "audioCode": "",
+        "audioUrl": "",
+        "passage": "",
+        "prompt": "Apa arti 便利?",
+        "choices": {
+          "A": "Luas",
+          "B": "Praktis",
+          "C": "Sepi"
+        },
+        "answer": "B",
+        "explanation": "Praktis 便利 dibaca べんり."
+      },
+      {
+        "num": 4,
+        "section": "A",
+        "sectionTitle": "Huruf dan kosakata",
+        "audioCode": "",
+        "audioUrl": "",
+        "passage": "",
+        "prompt": "Mana yang berarti musim dingin?",
+        "choices": {
+          "A": "夏",
+          "B": "冬",
+          "C": "春"
+        },
+        "answer": "B",
+        "explanation": "冬 冬 dibaca ふゆ."
+      },
+      {
+        "num": 5,
+        "section": "B",
+        "sectionTitle": "Percakapan dan ungkapan",
+        "audioCode": "",
+        "audioUrl": "",
+        "passage": "",
+        "prompt": "今、レストラン＿＿ 働いています。",
+        "choices": {
+          "A": "で",
+          "B": "から",
+          "C": "を"
+        },
+        "answer": "A",
+        "explanation": "で で menunjukkan tempat kegiatan."
+      },
+      {
+        "num": 6,
+        "section": "B",
+        "sectionTitle": "Percakapan dan ungkapan",
+        "audioCode": "",
+        "audioUrl": "",
+        "passage": "",
+        "prompt": "ギターを ＿＿ のが 好きです。",
+        "choices": {
+          "A": "弾く",
+          "B": "弾き",
+          "C": "弾きます"
+        },
+        "answer": "A",
+        "explanation": "弾く Sebelum のが好き, gunakan bentuk kamus."
+      },
+      {
+        "num": 7,
+        "section": "B",
+        "sectionTitle": "Percakapan dan ungkapan",
+        "audioCode": "",
+        "audioUrl": "",
+        "passage": "",
+        "prompt": "冬になると、＿＿ なります。",
+        "choices": {
+          "A": "寒いに",
+          "B": "寒く",
+          "C": "寒い"
+        },
+        "answer": "B",
+        "explanation": "寒く 寒い berubah menjadi 寒く."
+      },
+      {
+        "num": 8,
+        "section": "B",
+        "sectionTitle": "Percakapan dan ungkapan",
+        "audioCode": "",
+        "audioUrl": "",
+        "passage": "",
+        "prompt": "この町は 静か＿＿、便利です。",
+        "choices": {
+          "A": "で",
+          "B": "を",
+          "C": "くて JFT-Basic A2 / Belajar mandiri 83 / 226"
+        },
+        "answer": "A",
+        "explanation": "で 静か ialah sifat な, sambung dengan で."
+      },
+      {
+        "num": 9,
+        "section": "C",
+        "sectionTitle": "Menyimak",
+        "audioCode": "Y 03-05",
+        "audioUrl": "https://www.irodori.jpf.go.jp/en/elementary01/audio/lesson03.html",
+        "passage": "",
+        "prompt": "Bagaimana cuaca sepanjang tahun di negaranya?",
+        "choices": {
+          "A": "Terus panas",
+          "B": "Terus dingin",
+          "C": "Sering bersalju"
+        },
+        "answer": "A",
+        "explanation": "Terus panas 一年中 berarti sepanjang tahun."
+      },
+      {
+        "num": 10,
+        "section": "C",
+        "sectionTitle": "Menyimak",
+        "audioCode": "Y 03-06",
+        "audioUrl": "https://www.irodori.jpf.go.jp/en/elementary01/audio/lesson03.html",
+        "passage": "",
+        "prompt": "Pada musim apa udara sedikit lebih sejuk?",
+        "choices": {
+          "A": "Musim kemarau",
+          "B": "Musim hujan",
+          "C": "Musim dingin"
+        },
+        "answer": "B",
+        "explanation": "Musim hujan 雨季 dibaca うき dan diikuti perubahan suhu."
+      },
+      {
+        "num": 11,
+        "section": "C",
+        "sectionTitle": "Menyimak",
+        "audioCode": "Y 03-07",
+        "audioUrl": "https://www.irodori.jpf.go.jp/en/elementary01/audio/lesson03.html",
+        "passage": "",
+        "prompt": "Suhu berapa yang disebut untuk musim dingin?",
+        "choices": {
+          "A": "−40 °C",
+          "B": "−14 °C",
+          "C": "40 °C"
+        },
+        "answer": "A",
+        "explanation": "−40 °C Jangan lewatkan マイナス di depan angka."
+      },
+      {
+        "num": 12,
+        "section": "C",
+        "sectionTitle": "Menyimak",
+        "audioCode": "Y 03-08",
+        "audioUrl": "https://www.irodori.jpf.go.jp/en/elementary01/audio/lesson03.html",
+        "passage": "",
+        "prompt": "Sekitar bulan apa musim dingin dimulai?",
+        "choices": {
+          "A": "Mei",
+          "B": "Desember",
+          "C": "Oktober"
+        },
+        "answer": "C",
+        "explanation": "Oktober １０月 diikuti から. Bulan Mei adalah akhirnya."
+      },
+      {
+        "num": 13,
+        "section": "D",
+        "sectionTitle": "Pemahaman bacaan",
+        "audioCode": "",
+        "audioUrl": "",
+        "passage": "私は 工場で 働いています。休みの日は 写真を 撮るのが 好きです。弟は 大学生です。",
+        "prompt": "Di mana penutur bekerja?",
+        "choices": {
+          "A": "Studio foto",
+          "B": "Universitas",
+          "C": "Pabrik"
+        },
+        "answer": "C",
+        "explanation": "Pabrik 工場で diikuti 働いています."
+      },
+      {
+        "num": 14,
+        "section": "D",
+        "sectionTitle": "Pemahaman bacaan",
+        "audioCode": "",
+        "audioUrl": "",
+        "passage": "私は 工場で 働いています。休みの日は 写真を 撮るのが 好きです。弟は 大学生です。",
+        "prompt": "Hobi siapa yang disebut?",
+        "choices": {
+          "A": "Teman",
+          "B": "Penutur",
+          "C": "Adik"
+        },
+        "answer": "B",
+        "explanation": "Penutur Subjek belum berganti sebelum 弟 muncul."
+      },
+      {
+        "num": 15,
+        "section": "D",
+        "sectionTitle": "Pemahaman bacaan",
+        "audioCode": "",
+        "audioUrl": "",
+        "passage": "この町の 夏は 暑いです。冬は 雪が たくさん 降ります。駅は 近いですが、店は 少ないです。",
+        "prompt": "Apa yang banyak turun saat musim dingin?",
+        "choices": {
+          "A": "Hujan",
+          "B": "Daun",
+          "C": "Salju"
+        },
+        "answer": "C",
+        "explanation": "Salju 雪 adalah salju."
+      },
+      {
+        "num": 16,
+        "section": "D",
+        "sectionTitle": "Pemahaman bacaan",
+        "audioCode": "",
+        "audioUrl": "",
+        "passage": "この町の 夏は 暑いです。冬は 雪が たくさん 降ります。駅は 近いですが、店は 少ないです。",
+        "prompt": "Apa kekurangan kota ini?",
+        "choices": {
+          "A": "Tidak ada kereta",
+          "B": "Toko sedikit",
+          "C": "Stasiun jauh JFT-Basic A2 / Belajar mandiri 84 / 226"
+        },
+        "answer": "B",
+        "explanation": "Toko sedikit Bagian sesudah が memuat kekurangannya. JFT-Basic A2 / Belajar mandiri 85 / 226"
+      }
+    ]
+  },
+  {
+    "id": "tes-6",
+    "title": "Tes 6",
+    "day": 30,
+    "week": 6,
+    "dateLabel": "29 Jan 2027",
+    "durationMin": 25,
+    "totalQuestions": 16,
+    "isSimulation": false,
+    "pdfPages": [
+      98,
+      99,
+      100,
+      101
+    ],
+    "questions": [
+      {
+        "num": 1,
+        "section": "A",
+        "sectionTitle": "Huruf dan kosakata",
+        "audioCode": "",
+        "audioUrl": "",
+        "passage": "",
+        "prompt": "Pilih bacaan yang benar untuk 交差点.",
+        "choices": {
+          "A": "こうさてい",
+          "B": "こうさでん",
+          "C": "こうさてん"
+        },
+        "answer": "C",
+        "explanation": "こうさてん 交差点 adalah persimpangan."
+      },
+      {
+        "num": 2,
+        "section": "A",
+        "sectionTitle": "Huruf dan kosakata",
+        "audioCode": "",
+        "audioUrl": "",
+        "passage": "",
+        "prompt": "Pilih bacaan yang benar untuk 受付.",
+        "choices": {
+          "A": "うけづけ",
+          "B": "うけつけ",
+          "C": "うけとり"
+        },
+        "answer": "B",
+        "explanation": "うけつけ 受付 berarti meja penerimaan."
+      },
+      {
+        "num": 3,
+        "section": "A",
+        "sectionTitle": "Huruf dan kosakata",
+        "audioCode": "",
+        "audioUrl": "",
+        "passage": "",
+        "prompt": "Mana yang berarti cara membaca?",
+        "choices": {
+          "A": "見方",
+          "B": "書き方",
+          "C": "読み方"
+        },
+        "answer": "C",
+        "explanation": "読み方 読み方 dibaca よみかた."
+      },
+      {
+        "num": 4,
+        "section": "A",
+        "sectionTitle": "Huruf dan kosakata",
+        "audioCode": "",
+        "audioUrl": "",
+        "passage": "",
+        "prompt": "Arti 迷いました dalam konteks 道に 迷いました apa?",
+        "choices": {
+          "A": "Menyeberang",
+          "B": "Tersesat",
+          "C": "Berbelok"
+        },
+        "answer": "B",
+        "explanation": "Tersesat 道に迷う berarti kehilangan arah."
+      },
+      {
+        "num": 5,
+        "section": "B",
+        "sectionTitle": "Percakapan dan ungkapan",
+        "audioCode": "",
+        "audioUrl": "",
+        "passage": "",
+        "prompt": "橋を ＿＿ から、右に 曲がります。",
+        "choices": {
+          "A": "渡って",
+          "B": "渡り",
+          "C": "渡るの"
+        },
+        "answer": "A",
+        "explanation": "渡って Urutan langkah menggunakan てから."
+      },
+      {
+        "num": 6,
+        "section": "B",
+        "sectionTitle": "Percakapan dan ungkapan",
+        "audioCode": "",
+        "audioUrl": "",
+        "passage": "",
+        "prompt": "道に 迷った＿＿、少し 遅れます。",
+        "choices": {
+          "A": "ので",
+          "B": "しか",
+          "C": "まで"
+        },
+        "answer": "A",
+        "explanation": "ので ので memperkenalkan sebab."
+      },
+      {
+        "num": 7,
+        "section": "B",
+        "sectionTitle": "Percakapan dan ungkapan",
+        "audioCode": "",
+        "audioUrl": "",
+        "passage": "",
+        "prompt": "富士山に ＿＿ ことが ありますか。〈pernah mendaki〉",
+        "choices": {
+          "A": "登った",
+          "B": "登り",
+          "C": "登って"
+        },
+        "answer": "A",
+        "explanation": "登った Pengalaman menggunakan bentuk た."
+      },
+      {
+        "num": 8,
+        "section": "B",
+        "sectionTitle": "Percakapan dan ungkapan",
+        "audioCode": "",
+        "audioUrl": "",
+        "passage": "",
+        "prompt": "「入口」は ＿＿ 読みますか。〈bertanya cara baca〉",
+        "choices": {
+          "A": "だれ",
+          "B": "いくら",
+          "C": "どう JFT-Basic A2 / Belajar mandiri 99 / 226"
+        },
+        "answer": "C",
+        "explanation": "どう どう berarti bagaimana."
+      },
+      {
+        "num": 9,
+        "section": "C",
+        "sectionTitle": "Menyimak",
+        "audioCode": "Y 07-01",
+        "audioUrl": "https://www.irodori.jpf.go.jp/en/elementary01/audio/lesson07.html",
+        "passage": "",
+        "prompt": "Besok jam 8 harus berkumpul di mana?",
+        "choices": {
+          "A": "Peron stasiun",
+          "B": "Depan gerbang kantor",
+          "C": "Ruang rapat"
+        },
+        "answer": "B",
+        "explanation": "Depan gerbang kantor 門の前 berarti di depan gerbang."
+      },
+      {
+        "num": 10,
+        "section": "C",
+        "sectionTitle": "Menyimak",
+        "audioCode": "Y 07-02",
+        "audioUrl": "https://www.irodori.jpf.go.jp/en/elementary01/audio/lesson07.html",
+        "passage": "",
+        "prompt": "Pada Jumat, peserta harus datang pertama ke mana?",
+        "choices": {
+          "A": "Aula",
+          "B": "Gerbang stasiun",
+          "C": "Resepsionis"
+        },
+        "answer": "C",
+        "explanation": "Resepsionis 受付 didahulukan sebelum diantar ke ruangan."
+      },
+      {
+        "num": 11,
+        "section": "C",
+        "sectionTitle": "Menyimak",
+        "audioCode": "Y 07-03",
+        "audioUrl": "https://www.irodori.jpf.go.jp/en/elementary01/audio/lesson07.html",
+        "passage": "",
+        "prompt": "Di bagian mana mereka akan bertemu?",
+        "choices": {
+          "A": "Gerbang tiket",
+          "B": "Loket informasi",
+          "C": "Halte bus"
+        },
+        "answer": "A",
+        "explanation": "Gerbang tiket 改札 berarti gerbang pemeriksaan tiket."
+      },
+      {
+        "num": 12,
+        "section": "C",
+        "sectionTitle": "Menyimak",
+        "audioCode": "Y 07-04",
+        "audioUrl": "https://www.irodori.jpf.go.jp/en/elementary01/audio/lesson07.html",
+        "passage": "",
+        "prompt": "Pukul berapa staf diminta tiba?",
+        "choices": {
+          "A": "16.30",
+          "B": "17.30",
+          "C": "17.00"
+        },
+        "answer": "A",
+        "explanation": "16.30 Acara pukul 17.00. Staf tiba 30 menit sebelumnya."
+      },
+      {
+        "num": 13,
+        "section": "D",
+        "sectionTitle": "Pemahaman bacaan",
+        "audioCode": "",
+        "audioUrl": "",
+        "passage": "集合は ９時です。駅の 北口から まっすぐ 歩いて、二つ目の 信号を左に 曲がってください。",
+        "prompt": "Dari pintu mana rute dimulai?",
+        "choices": {
+          "A": "Barat",
+          "B": "Selatan",
+          "C": "Utara"
+        },
+        "answer": "C",
+        "explanation": "Utara 北口 dibaca きたぐち."
+      },
+      {
+        "num": 14,
+        "section": "D",
+        "sectionTitle": "Pemahaman bacaan",
+        "audioCode": "",
+        "audioUrl": "",
+        "passage": "集合は ９時です。駅の 北口から まっすぐ 歩いて、二つ目の 信号を左に 曲がってください。",
+        "prompt": "Di mana harus belok kiri?",
+        "choices": {
+          "A": "Depan stasiun",
+          "B": "Lampu pertama",
+          "C": "Lampu kedua"
+        },
+        "answer": "C",
+        "explanation": "Lampu kedua 二つ目 berarti yang kedua."
+      },
+      {
+        "num": 15,
+        "section": "D",
+        "sectionTitle": "Pemahaman bacaan",
+        "audioCode": "",
+        "audioUrl": "",
+        "passage": "バスが 遅れているので、２０分ぐらい 遅れます。先に レストランに入ってください。",
+        "prompt": "Berapa perkiraan keterlambatan?",
+        "choices": {
+          "A": "10 menit",
+          "B": "30 menit",
+          "C": "20 menit"
+        },
+        "answer": "C",
+        "explanation": "20 menit ２０分 diikuti ぐらい, sekitar."
+      },
+      {
+        "num": 16,
+        "section": "D",
+        "sectionTitle": "Pemahaman bacaan",
+        "audioCode": "",
+        "audioUrl": "",
+        "passage": "バスが 遅れているので、２０分ぐらい 遅れます。先に レストランに入ってください。",
+        "prompt": "Apa yang harus dilakukan teman?",
+        "choices": {
+          "A": "Masuk lebih dulu",
+          "B": "Menunggu di halte",
+          "C": "Batalkan janji JFT-Basic A2 / Belajar mandiri 100 / 226"
+        },
+        "answer": "A",
+        "explanation": "Masuk lebih dulu 先に berarti lebih dulu. JFT-Basic A2 / Belajar mandiri 101 / 226"
+      }
+    ]
+  },
+  {
+    "id": "tes-7",
+    "title": "Tes 7",
+    "day": 35,
+    "week": 7,
+    "dateLabel": "5 Feb 2027",
+    "durationMin": 25,
+    "totalQuestions": 16,
+    "isSimulation": false,
+    "pdfPages": [
+      114,
+      115,
+      116,
+      117
+    ],
+    "questions": [
+      {
+        "num": 1,
+        "section": "A",
+        "sectionTitle": "Huruf dan kosakata",
+        "audioCode": "",
+        "audioUrl": "",
+        "passage": "",
+        "prompt": "Pilih bacaan yang benar untuk 無料.",
+        "choices": {
+          "A": "むりょ",
+          "B": "むりょう",
+          "C": "ゆうりょう"
+        },
+        "answer": "B",
+        "explanation": "むりょう 無料 berarti gratis."
+      },
+      {
+        "num": 2,
+        "section": "A",
+        "sectionTitle": "Huruf dan kosakata",
+        "audioCode": "",
+        "audioUrl": "",
+        "passage": "",
+        "prompt": "Pilih bacaan yang benar untuk 会議.",
+        "choices": {
+          "A": "かいき",
+          "B": "かいご",
+          "C": "かいぎ"
+        },
+        "answer": "C",
+        "explanation": "かいぎ 会議 berarti rapat."
+      },
+      {
+        "num": 3,
+        "section": "A",
+        "sectionTitle": "Huruf dan kosakata",
+        "audioCode": "",
+        "audioUrl": "",
+        "passage": "",
+        "prompt": "Pilih kata yang berarti menyerahkan dokumen.",
+        "choices": {
+          "A": "休む",
+          "B": "準備する",
+          "C": "提出する"
+        },
+        "answer": "C",
+        "explanation": "提出する 提出 dibaca ていしゅつ."
+      },
+      {
+        "num": 4,
+        "section": "A",
+        "sectionTitle": "Huruf dan kosakata",
+        "audioCode": "",
+        "audioUrl": "",
+        "passage": "",
+        "prompt": "Apa makna あと１０分 dalam perkiraan kerja?",
+        "choices": {
+          "A": "Pukul 10",
+          "B": "10 menit lalu",
+          "C": "10 menit lagi"
+        },
+        "answer": "C",
+        "explanation": "10 menit lagi あと di sini menandai sisa durasi."
+      },
+      {
+        "num": 5,
+        "section": "B",
+        "sectionTitle": "Percakapan dan ungkapan",
+        "audioCode": "",
+        "audioUrl": "",
+        "passage": "",
+        "prompt": "Kamu ingin ikut kelas. 「クラスに 参加＿＿んですが…。」",
+        "choices": {
+          "A": "したい",
+          "B": "しても",
+          "C": "しようと"
+        },
+        "answer": "A",
+        "explanation": "したい したいんですが menyampaikan keinginan secara halus."
+      },
+      {
+        "num": 6,
+        "section": "B",
+        "sectionTitle": "Percakapan dan ungkapan",
+        "audioCode": "",
+        "audioUrl": "",
+        "passage": "",
+        "prompt": "Kesan dari tampilan bekal. 「わあ、＿＿ですね。」",
+        "choices": {
+          "A": "おいしく",
+          "B": "おいしかったら",
+          "C": "おいしそう"
+        },
+        "answer": "C",
+        "explanation": "おいしそう Buang い terakhir sebelum そう."
+      },
+      {
+        "num": 7,
+        "section": "B",
+        "sectionTitle": "Percakapan dan ungkapan",
+        "audioCode": "",
+        "audioUrl": "",
+        "passage": "",
+        "prompt": "あと１０分で ＿＿そうです。〈tampaknya akan selesai〉",
+        "choices": {
+          "A": "終わり",
+          "B": "終わる",
+          "C": "終わって"
+        },
+        "answer": "A",
+        "explanation": "終わり Pakai pangkal bentuk ます sebelum そう untuk perkiraan ini."
+      },
+      {
+        "num": 8,
+        "section": "B",
+        "sectionTitle": "Percakapan dan ungkapan",
+        "audioCode": "",
+        "audioUrl": "",
+        "passage": "",
+        "prompt": "Minta izin pulang. 「もう ＿＿ もいいですか。」",
+        "choices": {
+          "A": "帰る",
+          "B": "帰り",
+          "C": "帰って JFT-Basic A2 / Belajar mandiri 115 / 226"
+        },
+        "answer": "C",
+        "explanation": "帰って Pola izinnya てもいいですか."
+      },
+      {
+        "num": 9,
+        "section": "C",
+        "sectionTitle": "Menyimak",
+        "audioCode": "Y 14-01",
+        "audioUrl": "https://www.irodori.jpf.go.jp/en/elementary01/audio/lesson14.html",
+        "passage": "",
+        "prompt": "Apa yang tertinggal di rumah?",
+        "choices": {
+          "A": "Ponsel",
+          "B": "Kunci",
+          "C": "Dompet"
+        },
+        "answer": "C",
+        "explanation": "Dompet 財布 adalah dompet. Ia pulang mengambilnya."
+      },
+      {
+        "num": 10,
+        "section": "C",
+        "sectionTitle": "Menyimak",
+        "audioCode": "Y 14-02",
+        "audioUrl": "https://www.irodori.jpf.go.jp/en/elementary01/audio/lesson14.html",
+        "passage": "",
+        "prompt": "Mengapa Miguel akan terlambat?",
+        "choices": {
+          "A": "Salah naik kendaraan",
+          "B": "Bus terjebak macet",
+          "C": "Bus sudah berangkat"
+        },
+        "answer": "B",
+        "explanation": "Bus terjebak macet Jalan padat dan bus tidak bergerak."
+      },
+      {
+        "num": 11,
+        "section": "C",
+        "sectionTitle": "Menyimak",
+        "audioCode": "Y 14-03",
+        "audioUrl": "https://www.irodori.jpf.go.jp/en/elementary01/audio/lesson14.html",
+        "passage": "",
+        "prompt": "Ke mana penelepon akan pergi lebih dulu?",
+        "choices": {
+          "A": "Rumah sakit",
+          "B": "Kantor",
+          "C": "Apotek"
+        },
+        "answer": "A",
+        "explanation": "Rumah sakit 病院 terdengar sesudah penjelasan mengenai batuk."
+      },
+      {
+        "num": 12,
+        "section": "C",
+        "sectionTitle": "Menyimak",
+        "audioCode": "Y 14-04",
+        "audioUrl": "https://www.irodori.jpf.go.jp/en/elementary01/audio/lesson14.html",
+        "passage": "",
+        "prompt": "Berapa lama izin yang diminta?",
+        "choices": {
+          "A": "Sehari penuh",
+          "B": "Satu jam",
+          "C": "Setengah hari"
+        },
+        "answer": "A",
+        "explanation": "Sehari penuh １日 dalam konteks ini berarti seharian."
+      },
+      {
+        "num": 13,
+        "section": "D",
+        "sectionTitle": "Pemahaman bacaan",
+        "audioCode": "",
+        "audioUrl": "",
+        "passage": "日本語教室は 毎週木曜日の 夜です。授業は 無料ですが、初めに 本を買います。１冊 ９００円です。",
+        "prompt": "Kapan kelas diadakan?",
+        "choices": {
+          "A": "Kamis malam",
+          "B": "Rabu malam",
+          "C": "Jumat pagi"
+        },
+        "answer": "A",
+        "explanation": "Kamis malam 木曜日 berarti Kamis."
+      },
+      {
+        "num": 14,
+        "section": "D",
+        "sectionTitle": "Pemahaman bacaan",
+        "audioCode": "",
+        "audioUrl": "",
+        "passage": "日本語教室は 毎週木曜日の 夜です。授業は 無料ですが、初めに 本を買います。１冊 ９００円です。",
+        "prompt": "Untuk apa biaya 900 yen?",
+        "choices": {
+          "A": "Uang pendaftaran",
+          "B": "Satu pertemuan",
+          "C": "Satu buku"
+        },
+        "answer": "C",
+        "explanation": "Satu buku １冊 menghitung satu buku."
+      },
+      {
+        "num": 15,
+        "section": "D",
+        "sectionTitle": "Pemahaman bacaan",
+        "audioCode": "",
+        "audioUrl": "",
+        "passage": "明日の 会議は 午前１０時から 午後３時に 変更になりました。場所は同じ 会議室です。",
+        "prompt": "Kapan rapat jadi berlangsung?",
+        "choices": {
+          "A": "10.00",
+          "B": "13.00",
+          "C": "15.00"
+        },
+        "answer": "C",
+        "explanation": "15.00 から di sini menunjukkan waktu lama, に waktu baru."
+      },
+      {
+        "num": 16,
+        "section": "D",
+        "sectionTitle": "Pemahaman bacaan",
+        "audioCode": "",
+        "audioUrl": "",
+        "passage": "明日の 会議は 午前１０時から 午後３時に 変更になりました。場所は同じ 会議室です。",
+        "prompt": "Apa yang tetap sama?",
+        "choices": {
+          "A": "Tidak ada informasi",
+          "B": "Waktu mulai",
+          "C": "Ruangan JFT-Basic A2 / Belajar mandiri 116 / 226"
+        },
+        "answer": "C",
+        "explanation": "Ruangan 同じ berarti sama. JFT-Basic A2 / Belajar mandiri 117 / 226"
+      }
+    ]
+  },
+  {
+    "id": "tes-8",
+    "title": "Tes 8",
+    "day": 40,
+    "week": 8,
+    "dateLabel": "12 Feb 2027",
+    "durationMin": 25,
+    "totalQuestions": 16,
+    "isSimulation": false,
+    "pdfPages": [
+      130,
+      131,
+      132,
+      133
+    ],
+    "questions": [
+      {
+        "num": 1,
+        "section": "A",
+        "sectionTitle": "Huruf dan kosakata",
+        "audioCode": "",
+        "audioUrl": "",
+        "passage": "",
+        "prompt": "Pilih bacaan yang benar untuk 病院.",
+        "choices": {
+          "A": "びょいん",
+          "B": "びょういん",
+          "C": "びよういん"
+        },
+        "answer": "B",
+        "explanation": "びょういん びよういん dengan よ besar berarti salon."
+      },
+      {
+        "num": 2,
+        "section": "A",
+        "sectionTitle": "Huruf dan kosakata",
+        "audioCode": "",
+        "audioUrl": "",
+        "passage": "",
+        "prompt": "Pilih bacaan yang benar untuk 健康.",
+        "choices": {
+          "A": "げんこう",
+          "B": "けんこう",
+          "C": "けんこ"
+        },
+        "answer": "B",
+        "explanation": "けんこう 健康 berarti kesehatan."
+      },
+      {
+        "num": 3,
+        "section": "A",
+        "sectionTitle": "Huruf dan kosakata",
+        "audioCode": "",
+        "audioUrl": "",
+        "passage": "",
+        "prompt": "Mana yang berarti pesta perpisahan?",
+        "choices": {
+          "A": "誕生日",
+          "B": "会議",
+          "C": "送別会"
+        },
+        "answer": "C",
+        "explanation": "送別会 送別会 dibaca そうべつかい."
+      },
+      {
+        "num": 4,
+        "section": "A",
+        "sectionTitle": "Huruf dan kosakata",
+        "audioCode": "",
+        "audioUrl": "",
+        "passage": "",
+        "prompt": "Pilih kata yang berarti menerima pemberian.",
+        "choices": {
+          "A": "もらう",
+          "B": "あげる",
+          "C": "渡す"
+        },
+        "answer": "A",
+        "explanation": "もらう もらう berfokus pada penerimanya."
+      },
+      {
+        "num": 5,
+        "section": "B",
+        "sectionTitle": "Percakapan dan ungkapan",
+        "audioCode": "",
+        "audioUrl": "",
+        "passage": "",
+        "prompt": "頭が ＿＿、熱も あります。",
+        "choices": {
+          "A": "痛い",
+          "B": "痛くて",
+          "C": "痛いで"
+        },
+        "answer": "B",
+        "explanation": "痛くて 痛い disambung dengan くて."
+      },
+      {
+        "num": 6,
+        "section": "B",
+        "sectionTitle": "Percakapan dan ungkapan",
+        "audioCode": "",
+        "audioUrl": "",
+        "passage": "",
+        "prompt": "Saya menghindari makan berlebihan. 「食べすぎ＿＿ ようにして います。」",
+        "choices": {
+          "A": "て",
+          "B": "た",
+          "C": "ない"
+        },
+        "answer": "C",
+        "explanation": "ない ない menyatakan kebiasaan yang dihindari."
+      },
+      {
+        "num": 7,
+        "section": "B",
+        "sectionTitle": "Percakapan dan ungkapan",
+        "audioCode": "",
+        "audioUrl": "",
+        "passage": "",
+        "prompt": "母が 私に この時計を ＿＿。",
+        "choices": {
+          "A": "もらいました",
+          "B": "あげました",
+          "C": "くれました"
+        },
+        "answer": "C",
+        "explanation": "くれました Hadiah bergerak dari ibu menuju saya."
+      },
+      {
+        "num": 8,
+        "section": "B",
+        "sectionTitle": "Percakapan dan ungkapan",
+        "audioCode": "",
+        "audioUrl": "",
+        "passage": "",
+        "prompt": "Beri saran. 「花を ＿＿ どうですか。」",
+        "choices": {
+          "A": "買いに",
+          "B": "買ったら",
+          "C": "買うとき JFT-Basic A2 / Belajar mandiri 131 / 226"
+        },
+        "answer": "B",
+        "explanation": "買ったら たらどうですか menawarkan pilihan."
+      },
+      {
+        "num": 9,
+        "section": "C",
+        "sectionTitle": "Menyimak",
+        "audioCode": "Y 15-03",
+        "audioUrl": "https://www.irodori.jpf.go.jp/en/elementary01/audio/lesson15.html",
+        "passage": "",
+        "prompt": "Sejak kapan keluhan muncul?",
+        "choices": {
+          "A": "Dua hari lalu",
+          "B": "Pagi ini",
+          "C": "Kemarin"
+        },
+        "answer": "A",
+        "explanation": "Dua hari lalu おととい adalah dua hari lalu."
+      },
+      {
+        "num": 10,
+        "section": "C",
+        "sectionTitle": "Menyimak",
+        "audioCode": "Y 15-04",
+        "audioUrl": "https://www.irodori.jpf.go.jp/en/elementary01/audio/lesson15.html",
+        "passage": "",
+        "prompt": "Berapa suhu tubuh yang diucapkan?",
+        "choices": {
+          "A": "39 °C",
+          "B": "37 °C",
+          "C": "38 °C"
+        },
+        "answer": "C",
+        "explanation": "38 °C Angka sebelum 度 adalah suhu."
+      },
+      {
+        "num": 11,
+        "section": "C",
+        "sectionTitle": "Menyimak",
+        "audioCode": "Y 15-05",
+        "audioUrl": "https://www.irodori.jpf.go.jp/en/elementary01/audio/lesson15.html",
+        "passage": "",
+        "prompt": "Apa yang terjadi kemarin?",
+        "choices": {
+          "A": "Sakit perut",
+          "B": "Terjatuh di jalan",
+          "C": "Terbentur pintu"
+        },
+        "answer": "B",
+        "explanation": "Terjatuh di jalan 転んで menunjukkan bahwa ia terjatuh."
+      },
+      {
+        "num": 12,
+        "section": "C",
+        "sectionTitle": "Menyimak",
+        "audioCode": "Y 15-06",
+        "audioUrl": "https://www.irodori.jpf.go.jp/en/elementary01/audio/lesson15.html",
+        "passage": "",
+        "prompt": "Kira-kira sejak kapan matanya terasa gatal?",
+        "choices": {
+          "A": "Tadi malam",
+          "B": "Sebulan lalu",
+          "C": "Seminggu lalu"
+        },
+        "answer": "C",
+        "explanation": "Seminggu lalu １週間ぐらい前 berarti sekitar seminggu lalu."
+      },
+      {
+        "num": 13,
+        "section": "D",
+        "sectionTitle": "Pemahaman bacaan",
+        "audioCode": "",
+        "audioUrl": "",
+        "passage": "初めての方は 午前１１時までに 来てください。午後は 予約した方だけです。水曜日は 休みです。",
+        "prompt": "Kapan batas kedatangan pasien baru?",
+        "choices": {
+          "A": "13.00",
+          "B": "12.00",
+          "C": "11.00"
+        },
+        "answer": "C",
+        "explanation": "11.00 までに menandai batas waktu."
+      },
+      {
+        "num": 14,
+        "section": "D",
+        "sectionTitle": "Pemahaman bacaan",
+        "audioCode": "",
+        "audioUrl": "",
+        "passage": "初めての方は 午前１１時までに 来てください。午後は 予約した方だけです。水曜日は 休みです。",
+        "prompt": "Siapa yang dilayani pada sore hari buka?",
+        "choices": {
+          "A": "Semua orang",
+          "B": "Orang yang sudah reservasi",
+          "C": "Orang tanpa reservasi"
+        },
+        "answer": "B",
+        "explanation": "Orang yang sudah reservasi だけ membatasi siapa yang dilayani."
+      },
+      {
+        "num": 15,
+        "section": "D",
+        "sectionTitle": "Pemahaman bacaan",
+        "audioCode": "",
+        "audioUrl": "",
+        "passage": "金曜日に リナさんの 送別会を します。花は 私が 買います。山田さんは カードを お願いします。",
+        "prompt": "Acara untuk siapa?",
+        "choices": {
+          "A": "Rina",
+          "B": "Yamada",
+          "C": "Penulis"
+        },
+        "answer": "A",
+        "explanation": "Rina Nama sebelum の送別会 adalah orang yang dilepas."
+      },
+      {
+        "num": 16,
+        "section": "D",
+        "sectionTitle": "Pemahaman bacaan",
+        "audioCode": "",
+        "audioUrl": "",
+        "passage": "金曜日に リナさんの 送別会を します。花は 私が 買います。山田さんは カードを お願いします。",
+        "prompt": "Apa tugas Yamada?",
+        "choices": {
+          "A": "Membeli bunga",
+          "B": "Menyiapkan kartu",
+          "C": "Memesan ruangan JFT-Basic A2 / Belajar mandiri 132 / 226"
+        },
+        "answer": "B",
+        "explanation": "Menyiapkan kartu カード diikuti お願いします. JFT-Basic A2 / Belajar mandiri 133 / 226"
+      }
+    ]
+  },
+  {
+    "id": "tes-9",
+    "title": "Tes 9",
+    "day": 45,
+    "week": 9,
+    "dateLabel": "19 Feb 2027",
+    "durationMin": 20,
+    "totalQuestions": 16,
+    "isSimulation": false,
+    "pdfPages": [
+      146,
+      147,
+      148,
+      149
+    ],
+    "questions": [
+      {
+        "num": 1,
+        "section": "A",
+        "sectionTitle": "Huruf dan kosakata",
+        "audioCode": "",
+        "audioUrl": "",
+        "passage": "",
+        "prompt": "Pilih bacaan yang benar untuk 担当.",
+        "choices": {
+          "A": "たんと",
+          "B": "だんとう",
+          "C": "たんとう"
+        },
+        "answer": "C",
+        "explanation": "たんとう 担当 berarti penanggung jawab."
+      },
+      {
+        "num": 2,
+        "section": "A",
+        "sectionTitle": "Huruf dan kosakata",
+        "audioCode": "",
+        "audioUrl": "",
+        "passage": "",
+        "prompt": "Pilih bacaan yang benar untuk 先月.",
+        "choices": {
+          "A": "こんげつ",
+          "B": "せんげつ",
+          "C": "らいげつ"
+        },
+        "answer": "B",
+        "explanation": "せんげつ 先月 adalah bulan lalu."
+      },
+      {
+        "num": 3,
+        "section": "A",
+        "sectionTitle": "Huruf dan kosakata",
+        "audioCode": "",
+        "audioUrl": "",
+        "passage": "",
+        "prompt": "Mana yang berarti bahan masakan?",
+        "choices": {
+          "A": "材料",
+          "B": "料理",
+          "C": "資料"
+        },
+        "answer": "A",
+        "explanation": "材料 材料 dibaca ざいりょう."
+      },
+      {
+        "num": 4,
+        "section": "A",
+        "sectionTitle": "Huruf dan kosakata",
+        "audioCode": "",
+        "audioUrl": "",
+        "passage": "",
+        "prompt": "Pilih kata untuk kacamata.",
+        "choices": {
+          "A": "めがね",
+          "B": "せ",
+          "C": "かみ"
+        },
+        "answer": "A",
+        "explanation": "めがね めがね berarti kacamata."
+      },
+      {
+        "num": 5,
+        "section": "B",
+        "sectionTitle": "Percakapan dan ungkapan",
+        "audioCode": "",
+        "audioUrl": "",
+        "passage": "",
+        "prompt": "先週、日本に ＿＿ ばかりです。〈baru datang〉",
+        "choices": {
+          "A": "来ます",
+          "B": "来た",
+          "C": "来て"
+        },
+        "answer": "B",
+        "explanation": "来た Pakai bentuk lampau biasa sebelum ばかり."
+      },
+      {
+        "num": 6,
+        "section": "B",
+        "sectionTitle": "Percakapan dan ungkapan",
+        "audioCode": "",
+        "audioUrl": "",
+        "passage": "",
+        "prompt": "青いシャツを ＿＿ 人は だれですか。",
+        "choices": {
+          "A": "着ての",
+          "B": "着ている",
+          "C": "着ています"
+        },
+        "answer": "B",
+        "explanation": "着ている Bentuk biasa menerangkan 人 secara langsung."
+      },
+      {
+        "num": 7,
+        "section": "B",
+        "sectionTitle": "Percakapan dan ungkapan",
+        "audioCode": "",
+        "audioUrl": "",
+        "passage": "",
+        "prompt": "えびの アレルギーが あるので、＿＿。〈tidak bisa makan〉",
+        "choices": {
+          "A": "食べられません",
+          "B": "食べましょう",
+          "C": "食べたいです"
+        },
+        "answer": "A",
+        "explanation": "食べられません 食べられない berarti tidak dapat makan."
+      },
+      {
+        "num": 8,
+        "section": "B",
+        "sectionTitle": "Percakapan dan ungkapan",
+        "audioCode": "",
+        "audioUrl": "",
+        "passage": "",
+        "prompt": "何も ＿＿ で 食べてください。〈tanpa menambahkan〉",
+        "choices": {
+          "A": "つけない",
+          "B": "つけて",
+          "C": "つける JFT-Basic A2 / Belajar mandiri 147 / 226"
+        },
+        "answer": "A",
+        "explanation": "つけない Pola ないで menyatakan tindakan yang dilewati."
+      },
+      {
+        "num": 9,
+        "section": "C",
+        "sectionTitle": "Menyimak",
+        "audioCode": "Z 01-01",
+        "audioUrl": "https://www.irodori.jpf.go.jp/en/elementary02/audio/lesson01.html",
+        "passage": "",
+        "prompt": "Siapa yang menangani pertanyaan tentang pekerjaan?",
+        "choices": {
+          "A": "Hayashi",
+          "B": "Yamashita",
+          "C": "Kawasaki"
+        },
+        "answer": "C",
+        "explanation": "Kawasaki Kawasaki diperkenalkan sebagai 主任."
+      },
+      {
+        "num": 10,
+        "section": "C",
+        "sectionTitle": "Menyimak",
+        "audioCode": "Z 01-02",
+        "audioUrl": "https://www.irodori.jpf.go.jp/en/elementary02/audio/lesson01.html",
+        "passage": "",
+        "prompt": "Mengapa Watanabe cocok ditanyai soal perusahaan?",
+        "choices": {
+          "A": "Ia direktur baru",
+          "B": "Masa kerjanya paling lama",
+          "C": "Ia staf magang"
+        },
+        "answer": "B",
+        "explanation": "Masa kerjanya paling lama いちばん長い merujuk pada lama bekerja."
+      },
+      {
+        "num": 11,
+        "section": "C",
+        "sectionTitle": "Menyimak",
+        "audioCode": "Z 01-03",
+        "audioUrl": "https://www.irodori.jpf.go.jp/en/elementary02/audio/lesson01.html",
+        "passage": "",
+        "prompt": "Sejak kapan Lin bekerja di sana?",
+        "choices": {
+          "A": "Dua tahun lalu",
+          "B": "Tahun lalu",
+          "C": "Bulan lalu"
+        },
+        "answer": "B",
+        "explanation": "Tahun lalu 去年から berarti sejak tahun lalu."
+      },
+      {
+        "num": 12,
+        "section": "C",
+        "sectionTitle": "Menyimak",
+        "audioCode": "Z 01-04",
+        "audioUrl": "https://www.irodori.jpf.go.jp/en/elementary02/audio/lesson01.html",
+        "passage": "",
+        "prompt": "Kapan Yamashita libur?",
+        "choices": {
+          "A": "Selasa",
+          "B": "Rabu",
+          "C": "Jumat"
+        },
+        "answer": "C",
+        "explanation": "Jumat 金曜日 adalah hari libur, pukul tiga adalah batas jam kerja."
+      },
+      {
+        "num": 13,
+        "section": "D",
+        "sectionTitle": "Pemahaman bacaan",
+        "audioCode": "",
+        "audioUrl": "",
+        "passage": "先月、日本に 来たばかりです。仕事は 山本さんに 教えてもらっています。山本さんは いつも めがねを かけています。",
+        "prompt": "Kapan penulis datang ke Jepang?",
+        "choices": {
+          "A": "Tahun lalu",
+          "B": "Minggu ini",
+          "C": "Bulan lalu"
+        },
+        "answer": "C",
+        "explanation": "Bulan lalu 先月 berarti bulan lalu."
+      },
+      {
+        "num": 14,
+        "section": "D",
+        "sectionTitle": "Pemahaman bacaan",
+        "audioCode": "",
+        "audioUrl": "",
+        "passage": "先月、日本に 来たばかりです。仕事は 山本さんに 教えてもらっています。山本さんは いつも めがねを かけています。",
+        "prompt": "Apa ciri Yamamoto?",
+        "choices": {
+          "A": "Berambut panjang",
+          "B": "Berkacamata",
+          "C": "Berbaju hitam"
+        },
+        "answer": "B",
+        "explanation": "Berkacamata めがね berarti kacamata."
+      },
+      {
+        "num": 15,
+        "section": "D",
+        "sectionTitle": "Pemahaman bacaan",
+        "audioCode": "",
+        "audioUrl": "",
+        "passage": "Ａセットには えびが 入っています。Ｂセットには 入っていません。 どちらにも 卵を 使っています。",
+        "prompt": "Paket apa yang tidak memakai udang menurut teks?",
+        "choices": {
+          "A": "A",
+          "B": "B",
+          "C": "Keduanya"
+        },
+        "answer": "B",
+        "explanation": "B Kalimat kedua merujuk kembali pada えび."
+      },
+      {
+        "num": 16,
+        "section": "D",
+        "sectionTitle": "Pemahaman bacaan",
+        "audioCode": "",
+        "audioUrl": "",
+        "passage": "Ａセットには えびが 入っています。Ｂセットには 入っていません。 どちらにも 卵を 使っています。",
+        "prompt": "Apa yang dipakai pada kedua paket?",
+        "choices": {
+          "A": "Udang",
+          "B": "Telur",
+          "C": "Susu JFT-Basic A2 / Belajar mandiri 148 / 226"
+        },
+        "answer": "B",
+        "explanation": "Telur どちらにも menyatakan keduanya. JFT-Basic A2 / Belajar mandiri 149 / 226"
+      }
+    ]
+  },
+  {
+    "id": "tes-10",
+    "title": "Tes 10",
+    "day": 50,
+    "week": 10,
+    "dateLabel": "26 Feb 2027",
+    "durationMin": 20,
+    "totalQuestions": 16,
+    "isSimulation": false,
+    "pdfPages": [
+      162,
+      163,
+      164,
+      165
+    ],
+    "questions": [
+      {
+        "num": 1,
+        "section": "A",
+        "sectionTitle": "Huruf dan kosakata",
+        "audioCode": "",
+        "audioUrl": "",
+        "passage": "",
+        "prompt": "Pilih bacaan yang benar untuk 予約.",
+        "choices": {
+          "A": "よやく",
+          "B": "ようやく",
+          "C": "よやっく"
+        },
+        "answer": "A",
+        "explanation": "よやく 予約 berarti reservasi."
+      },
+      {
+        "num": 2,
+        "section": "A",
+        "sectionTitle": "Huruf dan kosakata",
+        "audioCode": "",
+        "audioUrl": "",
+        "passage": "",
+        "prompt": "Pilih bacaan yang benar untuk 出発.",
+        "choices": {
+          "A": "しゅはつ",
+          "B": "しゅっぱつ",
+          "C": "しゅっばつ"
+        },
+        "answer": "B",
+        "explanation": "しゅっぱつ 出発 berarti keberangkatan."
+      },
+      {
+        "num": 3,
+        "section": "A",
+        "sectionTitle": "Huruf dan kosakata",
+        "audioCode": "",
+        "audioUrl": "",
+        "passage": "",
+        "prompt": "Pilih kata untuk acara yang dibatalkan.",
+        "choices": {
+          "A": "中止",
+          "B": "延期",
+          "C": "開始"
+        },
+        "answer": "A",
+        "explanation": "中止 中止 dibaca ちゅうし, 延期 berarti ditunda."
+      },
+      {
+        "num": 4,
+        "section": "A",
+        "sectionTitle": "Huruf dan kosakata",
+        "audioCode": "",
+        "audioUrl": "",
+        "passage": "",
+        "prompt": "Apa arti 出口?",
+        "choices": {
+          "A": "Pintu keluar",
+          "B": "Loket",
+          "C": "Pintu masuk"
+        },
+        "answer": "A",
+        "explanation": "Pintu keluar 出口 dibaca でぐち."
+      },
+      {
+        "num": 5,
+        "section": "B",
+        "sectionTitle": "Percakapan dan ungkapan",
+        "audioCode": "",
+        "audioUrl": "",
+        "passage": "",
+        "prompt": "ホテルは 早めに ＿＿ ほうがいいです。〈saran positif〉",
+        "choices": {
+          "A": "予約した",
+          "B": "予約し",
+          "C": "予約して"
+        },
+        "answer": "A",
+        "explanation": "予約した Saran positif di sini memakai bentuk た."
+      },
+      {
+        "num": 6,
+        "section": "B",
+        "sectionTitle": "Percakapan dan ungkapan",
+        "audioCode": "",
+        "audioUrl": "",
+        "passage": "",
+        "prompt": "海が ＿＿ よかったです。〈senang bisa melihat〉",
+        "choices": {
+          "A": "見られます",
+          "B": "見られて",
+          "C": "見られる"
+        },
+        "answer": "B",
+        "explanation": "見られて Bentuk potensial て diikuti よかった."
+      },
+      {
+        "num": 7,
+        "section": "B",
+        "sectionTitle": "Percakapan dan ungkapan",
+        "audioCode": "",
+        "audioUrl": "",
+        "passage": "",
+        "prompt": "雨が ＿＿、中止です。〈jika turun hujan〉",
+        "choices": {
+          "A": "降りて",
+          "B": "降ります",
+          "C": "降ったら"
+        },
+        "answer": "C",
+        "explanation": "降ったら 降る menjadi 降ったら untuk syarat."
+      },
+      {
+        "num": 8,
+        "section": "B",
+        "sectionTitle": "Percakapan dan ungkapan",
+        "audioCode": "",
+        "audioUrl": "",
+        "passage": "",
+        "prompt": "受付が どこに ある＿＿、知っていますか。",
+        "choices": {
+          "A": "で",
+          "B": "か",
+          "C": "を JFT-Basic A2 / Belajar mandiri 163 / 226"
+        },
+        "answer": "B",
+        "explanation": "か か menutup pertanyaan tidak langsung."
+      },
+      {
+        "num": 9,
+        "section": "C",
+        "sectionTitle": "Menyimak",
+        "audioCode": "Z 07-01",
+        "audioUrl": "https://www.irodori.jpf.go.jp/en/elementary02/audio/lesson07.html",
+        "passage": "",
+        "prompt": "Apa yang diminta saat pemeriksaan gas?",
+        "choices": {
+          "A": "Bayar ke kantor",
+          "B": "Tetap di rumah",
+          "C": "Pergi ke balai kota"
+        },
+        "answer": "B",
+        "explanation": "Tetap di rumah 家にいてください menunjukkan tindakan yang diharapkan."
+      },
+      {
+        "num": 10,
+        "section": "C",
+        "sectionTitle": "Menyimak",
+        "audioCode": "Z 07-02",
+        "audioUrl": "https://www.irodori.jpf.go.jp/en/elementary02/audio/lesson07.html",
+        "passage": "",
+        "prompt": "Bagaimana ketentuan sumbangan festival?",
+        "choices": {
+          "A": "Sukarela bagi yang mau",
+          "B": "Semua warga wajib",
+          "C": "Hanya staf wajib"
+        },
+        "answer": "A",
+        "explanation": "Sukarela bagi yang mau 寄付 berarti sumbangan, penjelasan terakhir membatasi pembayar."
+      },
+      {
+        "num": 11,
+        "section": "C",
+        "sectionTitle": "Menyimak",
+        "audioCode": "Z 07-03",
+        "audioUrl": "https://www.irodori.jpf.go.jp/en/elementary02/audio/lesson07.html",
+        "passage": "",
+        "prompt": "Jika Sabtu dan Minggu hujan, bagaimana acaranya?",
+        "choices": {
+          "A": "Pindah ke aula",
+          "B": "Digelar hari Senin",
+          "C": "Dibatalkan"
+        },
+        "answer": "C",
+        "explanation": "Dibatalkan 中止 berlaku jika Minggu juga hujan."
+      },
+      {
+        "num": 12,
+        "section": "C",
+        "sectionTitle": "Menyimak",
+        "audioCode": "Z 07-04",
+        "audioUrl": "https://www.irodori.jpf.go.jp/en/elementary02/audio/lesson07.html",
+        "passage": "",
+        "prompt": "Ke mana pasar berpindah bila hujan?",
+        "choices": {
+          "A": "Pantai",
+          "B": "Aula di dalam gedung",
+          "C": "Depan stasiun"
+        },
+        "answer": "B",
+        "explanation": "Aula di dalam gedung ホール menjadi lokasi pengganti."
+      },
+      {
+        "num": 13,
+        "section": "D",
+        "sectionTitle": "Pemahaman bacaan",
+        "audioCode": "",
+        "audioUrl": "",
+        "passage": "旅行の お知らせ 朝７時に 駅に 集合します。バスは ７時１５分に 出ます。昼ご飯は 自分で 持ってきてください。",
+        "prompt": "Berapa menit jeda antara kumpul dan berangkat?",
+        "choices": {
+          "A": "15",
+          "B": "30",
+          "C": "7"
+        },
+        "answer": "A",
+        "explanation": "15 Selisih pukul 07.00 dan 07.15 ialah 15 menit."
+      },
+      {
+        "num": 14,
+        "section": "D",
+        "sectionTitle": "Pemahaman bacaan",
+        "audioCode": "",
+        "audioUrl": "",
+        "passage": "旅行の お知らせ 朝７時に 駅に 集合します。バスは ７時１５分に 出ます。昼ご飯は 自分で 持ってきてください。",
+        "prompt": "Apa yang dibawa sendiri?",
+        "choices": {
+          "A": "Tiket kereta",
+          "B": "Makan siang",
+          "C": "Payung"
+        },
+        "answer": "B",
+        "explanation": "Makan siang 昼ご飯 berarti makan siang."
+      },
+      {
+        "num": 15,
+        "section": "D",
+        "sectionTitle": "Pemahaman bacaan",
+        "audioCode": "",
+        "audioUrl": "",
+        "passage": "祭りは 公園で 行います。雨の 場合は 市民ホールです。開始は どちらも 午後２時です。",
+        "prompt": "Jika hujan, pergi ke mana?",
+        "choices": {
+          "A": "Taman",
+          "B": "Stasiun",
+          "C": "Aula warga"
+        },
+        "answer": "C",
+        "explanation": "Aula warga 雨の場合 menandai pengecualian."
+      },
+      {
+        "num": 16,
+        "section": "D",
+        "sectionTitle": "Pemahaman bacaan",
+        "audioCode": "",
+        "audioUrl": "",
+        "passage": "祭りは 公園で 行います。雨の 場合は 市民ホールです。開始は どちらも 午後２時です。",
+        "prompt": "Apa yang sama pada kedua kondisi?",
+        "choices": {
+          "A": "Waktu mulai",
+          "B": "Tempat",
+          "C": "Cara datang JFT-Basic A2 / Belajar mandiri 164 / 226"
+        },
+        "answer": "A",
+        "explanation": "Waktu mulai どちらも mengacu pada kedua kondisi. JFT-Basic A2 / Belajar mandiri 165 / 226"
+      }
+    ]
+  },
+  {
+    "id": "tes-11",
+    "title": "Tes 11",
+    "day": 55,
+    "week": 11,
+    "dateLabel": "5 Mar 2027",
+    "durationMin": 20,
+    "totalQuestions": 16,
+    "isSimulation": false,
+    "pdfPages": [
+      178,
+      179,
+      180,
+      181
+    ],
+    "questions": [
+      {
+        "num": 1,
+        "section": "A",
+        "sectionTitle": "Huruf dan kosakata",
+        "audioCode": "",
+        "audioUrl": "",
+        "passage": "",
+        "prompt": "Pilih bacaan yang benar untuk 習慣.",
+        "choices": {
+          "A": "しゅかん",
+          "B": "しょうかん",
+          "C": "しゅうかん"
+        },
+        "answer": "C",
+        "explanation": "しゅうかん 習慣 berarti kebiasaan."
+      },
+      {
+        "num": 2,
+        "section": "A",
+        "sectionTitle": "Huruf dan kosakata",
+        "audioCode": "",
+        "audioUrl": "",
+        "passage": "",
+        "prompt": "Pilih bacaan yang benar untuk 送料.",
+        "choices": {
+          "A": "そうりょ",
+          "B": "そうりゅう",
+          "C": "そうりょう"
+        },
+        "answer": "C",
+        "explanation": "そうりょう 送料 berarti ongkos kirim."
+      },
+      {
+        "num": 3,
+        "section": "A",
+        "sectionTitle": "Huruf dan kosakata",
+        "audioCode": "",
+        "audioUrl": "",
+        "passage": "",
+        "prompt": "Pilih tulisan untuk dilarang memotret.",
+        "choices": {
+          "A": "入場無料",
+          "B": "本日休館",
+          "C": "撮影禁止"
+        },
+        "answer": "C",
+        "explanation": "撮影禁止 撮影 berkaitan dengan pengambilan gambar."
+      },
+      {
+        "num": 4,
+        "section": "A",
+        "sectionTitle": "Huruf dan kosakata",
+        "audioCode": "",
+        "audioUrl": "",
+        "passage": "",
+        "prompt": "Apa arti なくしました dalam 財布をなくしました?",
+        "choices": {
+          "A": "Membeli",
+          "B": "Kehilangan",
+          "C": "Menerima"
+        },
+        "answer": "B",
+        "explanation": "Kehilangan なくす berarti menghilangkan sesuatu."
+      },
+      {
+        "num": 5,
+        "section": "B",
+        "sectionTitle": "Percakapan dan ungkapan",
+        "audioCode": "",
+        "audioUrl": "",
+        "passage": "",
+        "prompt": "結婚式には 何を ＿＿ いいですか。〈minta saran〉",
+        "choices": {
+          "A": "着るまで",
+          "B": "着たら",
+          "C": "着るのが"
+        },
+        "answer": "B",
+        "explanation": "着たら 着たらいいですか meminta saran pakaian."
+      },
+      {
+        "num": 6,
+        "section": "B",
+        "sectionTitle": "Percakapan dan ungkapan",
+        "audioCode": "",
+        "audioUrl": "",
+        "passage": "",
+        "prompt": "Kartu tertinggal tanpa sengaja. 「カードを ＿＿ しまいまし た。」",
+        "choices": {
+          "A": "忘れる",
+          "B": "忘れた",
+          "C": "忘れて"
+        },
+        "answer": "C",
+        "explanation": "忘れて てしまいました bisa menunjukkan penyesalan."
+      },
+      {
+        "num": 7,
+        "section": "B",
+        "sectionTitle": "Percakapan dan ungkapan",
+        "audioCode": "",
+        "audioUrl": "",
+        "passage": "",
+        "prompt": "このカメラは 軽くて、＿＿ やすいです。",
+        "choices": {
+          "A": "使う",
+          "B": "使い",
+          "C": "使って"
+        },
+        "answer": "B",
+        "explanation": "使い Buang ます dari 使います sebelum やすい."
+      },
+      {
+        "num": 8,
+        "section": "B",
+        "sectionTitle": "Percakapan dan ungkapan",
+        "audioCode": "",
+        "audioUrl": "",
+        "passage": "",
+        "prompt": "地図が 入口に ＿＿ あります。",
+        "choices": {
+          "A": "貼りに",
+          "B": "貼って",
+          "C": "貼る JFT-Basic A2 / Belajar mandiri 179 / 226"
+        },
+        "answer": "B",
+        "explanation": "貼って てあります menyatakan hasil tindakan yang disengaja."
+      },
+      {
+        "num": 9,
+        "section": "C",
+        "sectionTitle": "Menyimak",
+        "audioCode": "Z 11-10",
+        "audioUrl": "https://www.irodori.jpf.go.jp/en/elementary02/audio/lesson11.html",
+        "passage": "",
+        "prompt": "Di mana pelanggan disarankan mencari sepedanya?",
+        "choices": {
+          "A": "Kantor polisi",
+          "B": "Gudang toko",
+          "C": "Area parkir sepeda"
+        },
+        "answer": "C",
+        "explanation": "Area parkir sepeda 駐輪場 adalah area parkir sepeda."
+      },
+      {
+        "num": 10,
+        "section": "C",
+        "sectionTitle": "Menyimak",
+        "audioCode": "Z 11-11",
+        "audioUrl": "https://www.irodori.jpf.go.jp/en/elementary02/audio/lesson11.html",
+        "passage": "",
+        "prompt": "Apa permintaan pelanggan yang sedang sakit?",
+        "choices": {
+          "A": "Carikan obat",
+          "B": "Antar pulang",
+          "C": "Panggil ambulans"
+        },
+        "answer": "C",
+        "explanation": "Panggil ambulans 救急車 berarti ambulans."
+      },
+      {
+        "num": 11,
+        "section": "C",
+        "sectionTitle": "Menyimak",
+        "audioCode": "Z 11-12",
+        "audioUrl": "https://www.irodori.jpf.go.jp/en/elementary02/audio/lesson11.html",
+        "passage": "",
+        "prompt": "Ke mana temannya mengajak pergi mencari bantuan?",
+        "choices": {
+          "A": "Pusat informasi",
+          "B": "Kasir",
+          "C": "Parkiran"
+        },
+        "answer": "A",
+        "explanation": "Pusat informasi インフォメーション adalah tempat yang diusulkan."
+      },
+      {
+        "num": 12,
+        "section": "C",
+        "sectionTitle": "Menyimak",
+        "audioCode": "Z 11-13",
+        "audioUrl": "https://www.irodori.jpf.go.jp/en/elementary02/audio/lesson11.html",
+        "passage": "",
+        "prompt": "Apa yang dibawa saat kembali ke toko?",
+        "choices": {
+          "A": "Struk bercap dan kartu poin",
+          "B": "Barang dan uang tunai",
+          "C": "Kartu poin saja"
+        },
+        "answer": "A",
+        "explanation": "Struk bercap dan kartu poin Petugas memberi cap pada struk untuk kunjungan berikutnya."
+      },
+      {
+        "num": 13,
+        "section": "D",
+        "sectionTitle": "Pemahaman bacaan",
+        "audioCode": "",
+        "audioUrl": "",
+        "passage": "この 掃除機は ８,０００円です。送料は ５００円ですが、１万円以上買うと 無料になります。",
+        "prompt": "Jika hanya membeli satu, berapa total biaya termasuk kirim?",
+        "choices": {
+          "A": "8.500 yen",
+          "B": "10.000 yen",
+          "C": "8.000 yen"
+        },
+        "answer": "A",
+        "explanation": "8.500 yen Harga barang di bawah syarat bebas ongkir."
+      },
+      {
+        "num": 14,
+        "section": "D",
+        "sectionTitle": "Pemahaman bacaan",
+        "audioCode": "",
+        "audioUrl": "",
+        "passage": "この 掃除機は ８,０００円です。送料は ５００円ですが、１万円以上買うと 無料になります。",
+        "prompt": "Kapan bebas ongkir berlaku?",
+        "choices": {
+          "A": "Mulai 8.000 yen",
+          "B": "Di atas 10.000 yen saja",
+          "C": "Mulai 10.000 yen"
+        },
+        "answer": "C",
+        "explanation": "Mulai 10.000 yen 以上 mencakup batas itu sendiri."
+      },
+      {
+        "num": 15,
+        "section": "D",
+        "sectionTitle": "Pemahaman bacaan",
+        "audioCode": "",
+        "audioUrl": "",
+        "passage": "図書館は 月曜日が 休みです。本は ２週間 借りられます。閉館後は 入口の 横の 箱に 返してください。",
+        "prompt": "Berapa lama buku boleh dipinjam?",
+        "choices": {
+          "A": "2 bulan",
+          "B": "2 minggu",
+          "C": "1 minggu"
+        },
+        "answer": "B",
+        "explanation": "2 minggu 週間 adalah satuan minggu."
+      },
+      {
+        "num": 16,
+        "section": "D",
+        "sectionTitle": "Pemahaman bacaan",
+        "audioCode": "",
+        "audioUrl": "",
+        "passage": "図書館は 月曜日が 休みです。本は ２週間 借りられます。閉館後は 入口の 横の 箱に 返してください。",
+        "prompt": "Setelah tutup, buku dikembalikan ke mana?",
+        "choices": {
+          "A": "Meja petugas",
+          "B": "Lantai dua",
+          "C": "Kotak samping pintu masuk JFT-Basic A2 / Belajar mandiri 180 / 226"
+        },
+        "answer": "C",
+        "explanation": "Kotak samping pintu masuk 入口の横 menyatakan letak kotak. JFT-Basic A2 / Belajar mandiri 181 / 226"
+      }
+    ]
+  },
+  {
+    "id": "simulasi-1",
+    "title": "Simulasi 1",
+    "day": 60,
+    "week": 12,
+    "dateLabel": "12 Mar 2027",
+    "durationMin": 60,
+    "totalQuestions": 48,
+    "isSimulation": true,
+    "pdfPages": [
+      194,
+      195,
+      196,
+      197,
+      198,
+      199,
+      200,
+      201,
+      202,
+      203,
+      204
+    ],
+    "questions": [
+      {
+        "num": 1,
+        "section": "A",
+        "sectionTitle": "Huruf dan kosakata",
+        "audioCode": "",
+        "audioUrl": "",
+        "passage": "",
+        "prompt": "Pilih bacaan yang benar untuk 美容院.",
+        "choices": {
+          "A": "びゆういん",
+          "B": "びよういん",
+          "C": "びょういん"
+        },
+        "answer": "B",
+        "explanation": "びよういん 美容院 ialah salon. Perhatikan ukuran よ."
+      },
+      {
+        "num": 2,
+        "section": "A",
+        "sectionTitle": "Huruf dan kosakata",
+        "audioCode": "",
+        "audioUrl": "",
+        "passage": "",
+        "prompt": "Pilih bacaan yang benar untuk 両面.",
+        "choices": {
+          "A": "りょめん",
+          "B": "りょうめん",
+          "C": "りょうべん"
+        },
+        "answer": "B",
+        "explanation": "りょうめん 両面 berarti dua sisi."
+      },
+      {
+        "num": 3,
+        "section": "A",
+        "sectionTitle": "Huruf dan kosakata",
+        "audioCode": "",
+        "audioUrl": "",
+        "passage": "",
+        "prompt": "Pilih bacaan yang benar untuk 避難.",
+        "choices": {
+          "A": "びなん",
+          "B": "ひねん",
+          "C": "ひなん"
+        },
+        "answer": "C",
+        "explanation": "ひなん 避難 berarti evakuasi."
+      },
+      {
+        "num": 4,
+        "section": "A",
+        "sectionTitle": "Huruf dan kosakata",
+        "audioCode": "",
+        "audioUrl": "",
+        "passage": "",
+        "prompt": "Pilih bacaan yang benar untuk 卒業.",
+        "choices": {
+          "A": "そつぎょう",
+          "B": "そつきょう",
+          "C": "そっきょう"
+        },
+        "answer": "A",
+        "explanation": "そつぎょう 卒業 berarti kelulusan."
+      },
+      {
+        "num": 5,
+        "section": "A",
+        "sectionTitle": "Huruf dan kosakata",
+        "audioCode": "",
+        "audioUrl": "",
+        "passage": "",
+        "prompt": "Pilih bacaan yang benar untuk 将来.",
+        "choices": {
+          "A": "しょらい",
+          "B": "しょうらい",
+          "C": "しょうれい"
+        },
+        "answer": "B",
+        "explanation": "しょうらい 将来 berarti masa depan."
+      },
+      {
+        "num": 6,
+        "section": "A",
+        "sectionTitle": "Huruf dan kosakata",
+        "audioCode": "",
+        "audioUrl": "",
+        "passage": "",
+        "prompt": "Pilih istilah untuk pintu darurat.",
+        "choices": {
+          "A": "非常口",
+          "B": "売り場",
+          "C": "受付"
+        },
+        "answer": "A",
+        "explanation": "非常口 非常口 dibaca ひじょうぐち."
+      },
+      {
+        "num": 7,
+        "section": "A",
+        "sectionTitle": "Huruf dan kosakata",
+        "audioCode": "",
+        "audioUrl": "",
+        "passage": "",
+        "prompt": "電気を ＿＿。〈mematikan lampu〉",
+        "choices": {
+          "A": "洗います",
+          "B": "消します",
+          "C": "つけます"
+        },
+        "answer": "B",
+        "explanation": "消します 消す berarti mematikan."
+      },
+      {
+        "num": 8,
+        "section": "A",
+        "sectionTitle": "Huruf dan kosakata",
+        "audioCode": "",
+        "audioUrl": "",
+        "passage": "",
+        "prompt": "Apa yang dimaksud 節電?",
+        "choices": {
+          "A": "Menghemat listrik",
+          "B": "Mencuci piring",
+          "C": "Memilah sampah JFT-Basic A2 / Belajar mandiri 195 / 226"
+        },
+        "answer": "A",
+        "explanation": "Menghemat listrik 節電 dibaca せつでん."
+      },
+      {
+        "num": 9,
+        "section": "A",
+        "sectionTitle": "Huruf dan kosakata",
+        "audioCode": "",
+        "audioUrl": "",
+        "passage": "",
+        "prompt": "Pilih kata untuk barang yang tertinggal.",
+        "choices": {
+          "A": "買い物",
+          "B": "持ち物",
+          "C": "忘れ物"
+        },
+        "answer": "C",
+        "explanation": "忘れ物 忘れ物 dibaca わすれもの."
+      },
+      {
+        "num": 10,
+        "section": "A",
+        "sectionTitle": "Huruf dan kosakata",
+        "audioCode": "",
+        "audioUrl": "",
+        "passage": "",
+        "prompt": "Apa arti 同じ?",
+        "choices": {
+          "A": "Sama",
+          "B": "Baru",
+          "C": "Berbeda"
+        },
+        "answer": "A",
+        "explanation": "Sama 同じ dibaca おなじ."
+      },
+      {
+        "num": 11,
+        "section": "A",
+        "sectionTitle": "Huruf dan kosakata",
+        "audioCode": "",
+        "audioUrl": "",
+        "passage": "",
+        "prompt": "Mana yang berarti menunda acara?",
+        "choices": {
+          "A": "延期する",
+          "B": "開始する",
+          "C": "中止する"
+        },
+        "answer": "A",
+        "explanation": "延期する 延期 berarti penundaan."
+      },
+      {
+        "num": 12,
+        "section": "A",
+        "sectionTitle": "Huruf dan kosakata",
+        "audioCode": "",
+        "audioUrl": "",
+        "passage": "",
+        "prompt": "仕事に ＿＿。〈mulai terbiasa〉",
+        "choices": {
+          "A": "決めました",
+          "B": "慣れました",
+          "C": "集めました"
+        },
+        "answer": "B",
+        "explanation": "慣れました 慣れる berarti menjadi terbiasa."
+      },
+      {
+        "num": 13,
+        "section": "B",
+        "sectionTitle": "Percakapan dan ungkapan",
+        "audioCode": "",
+        "audioUrl": "",
+        "passage": "",
+        "prompt": "前髪を もう少し ＿＿ してください。",
+        "choices": {
+          "A": "短い",
+          "B": "短いに",
+          "C": "短く"
+        },
+        "answer": "C",
+        "explanation": "短く 短い menjadi 短く sebelum する."
+      },
+      {
+        "num": 14,
+        "section": "B",
+        "sectionTitle": "Percakapan dan ungkapan",
+        "audioCode": "",
+        "audioUrl": "",
+        "passage": "",
+        "prompt": "電気が ＿＿ ままです。〈masih menyala〉",
+        "choices": {
+          "A": "ついた",
+          "B": "つけば",
+          "C": "つけます"
+        },
+        "answer": "A",
+        "explanation": "ついた ついたまま menandai keadaan yang belum berubah."
+      },
+      {
+        "num": 15,
+        "section": "B",
+        "sectionTitle": "Percakapan dan ungkapan",
+        "audioCode": "",
+        "audioUrl": "",
+        "passage": "",
+        "prompt": "立入禁止です。ここに ＿＿ ください。",
+        "choices": {
+          "A": "入らないで",
+          "B": "入って",
+          "C": "入ります"
+        },
+        "answer": "A",
+        "explanation": "入らないで 立入禁止 menunjukkan larangan masuk."
+      },
+      {
+        "num": 16,
+        "section": "B",
+        "sectionTitle": "Percakapan dan ungkapan",
+        "audioCode": "",
+        "audioUrl": "",
+        "passage": "",
+        "prompt": "最近、漢字が ＿＿ ようになりました。〈sekarang bisa membaca〉",
+        "choices": {
+          "A": "読みます",
+          "B": "読んで",
+          "C": "読める JFT-Basic A2 / Belajar mandiri 196 / 226"
+        },
+        "answer": "C",
+        "explanation": "読める Gunakan potensial bentuk biasa sebelum ようになる. JFT-Basic A2 / Belajar mandiri 202 / 226"
+      },
+      {
+        "num": 17,
+        "section": "B",
+        "sectionTitle": "Percakapan dan ungkapan",
+        "audioCode": "",
+        "audioUrl": "",
+        "passage": "",
+        "prompt": "卒業したら、日本で ＿＿ と思っています。〈berniat〉",
+        "choices": {
+          "A": "働いたら",
+          "B": "働くなら",
+          "C": "働こう"
+        },
+        "answer": "C",
+        "explanation": "働こう Bentuk niat 働こう diikuti と思っています."
+      },
+      {
+        "num": 18,
+        "section": "B",
+        "sectionTitle": "Percakapan dan ungkapan",
+        "audioCode": "",
+        "audioUrl": "",
+        "passage": "",
+        "prompt": "「このコピー、お願いできますか。」「＿＿。」〈bersedia〉",
+        "choices": {
+          "A": "できません",
+          "B": "はい、すぐやります",
+          "C": "今はちょっと…"
+        },
+        "answer": "B",
+        "explanation": "はい、すぐやります すぐやります menyanggupi untuk segera mengerjakan."
+      },
+      {
+        "num": 19,
+        "section": "B",
+        "sectionTitle": "Percakapan dan ungkapan",
+        "audioCode": "",
+        "audioUrl": "",
+        "passage": "",
+        "prompt": "会議が 始まる＿＿、資料を 配ってください。〈sebelum〉",
+        "choices": {
+          "A": "前に",
+          "B": "後で",
+          "C": "ときから"
+        },
+        "answer": "A",
+        "explanation": "前に Sebelum kegiatan memakai bentuk kamus dan 前に."
+      },
+      {
+        "num": 20,
+        "section": "B",
+        "sectionTitle": "Percakapan dan ungkapan",
+        "audioCode": "",
+        "audioUrl": "",
+        "passage": "",
+        "prompt": "「手伝いましょうか。」「＿＿。」〈menerima tawaran〉",
+        "choices": {
+          "A": "ぜひ お願いします",
+          "B": "一人で できます",
+          "C": "もう 終わりました"
+        },
+        "answer": "A",
+        "explanation": "ぜひ お願いします ぜひ menunjukkan sambutan atas tawaran."
+      },
+      {
+        "num": 21,
+        "section": "B",
+        "sectionTitle": "Percakapan dan ungkapan",
+        "audioCode": "",
+        "audioUrl": "",
+        "passage": "",
+        "prompt": "「もう 連絡しましたか。」「いいえ、＿＿。」",
+        "choices": {
+          "A": "そうでした",
+          "B": "もうしました",
+          "C": "まだです"
+        },
+        "answer": "C",
+        "explanation": "まだです まだです berarti belum."
+      },
+      {
+        "num": 22,
+        "section": "B",
+        "sectionTitle": "Percakapan dan ungkapan",
+        "audioCode": "",
+        "audioUrl": "",
+        "passage": "",
+        "prompt": "この書類は 金曜日＿＿ 提出してください。〈paling lambat〉",
+        "choices": {
+          "A": "だけで",
+          "B": "までに",
+          "C": "からの"
+        },
+        "answer": "B",
+        "explanation": "までに までに menandai tenggat satu tindakan."
+      },
+      {
+        "num": 23,
+        "section": "B",
+        "sectionTitle": "Percakapan dan ungkapan",
+        "audioCode": "",
+        "audioUrl": "",
+        "passage": "",
+        "prompt": "「明日の夜はどうですか。」「すみません、明日は ＿＿。」〈 menolak halus〉",
+        "choices": {
+          "A": "ぜひ",
+          "B": "大丈夫です",
+          "C": "ちょっと…"
+        },
+        "answer": "C",
+        "explanation": "ちょっと… ちょっと yang menggantung sering menandai penolakan."
+      },
+      {
+        "num": 24,
+        "section": "B",
+        "sectionTitle": "Percakapan dan ungkapan",
+        "audioCode": "",
+        "audioUrl": "",
+        "passage": "",
+        "prompt": "お茶を ＿＿ ながら、話しましょう。",
+        "choices": {
+          "A": "飲み",
+          "B": "飲む",
+          "C": "飲んだ JFT-Basic A2 / Belajar mandiri 197 / 226"
+        },
+        "answer": "A",
+        "explanation": "飲み Pangkal ます ditambah ながら menyatakan dua kegiatan bersamaan."
+      },
+      {
+        "num": 25,
+        "section": "C",
+        "sectionTitle": "Menyimak",
+        "audioCode": "Z 15-03",
+        "audioUrl": "https://www.irodori.jpf.go.jp/en/elementary02/audio/lesson15.html",
+        "passage": "",
+        "prompt": "Mengapa suhu AC ditetapkan 28 derajat?",
+        "choices": {
+          "A": "Tidak ada orang",
+          "B": "Menghemat listrik",
+          "C": "AC sedang rusak"
+        },
+        "answer": "B",
+        "explanation": "Menghemat listrik 節電 adalah penghematan listrik."
+      },
+      {
+        "num": 26,
+        "section": "C",
+        "sectionTitle": "Menyimak",
+        "audioCode": "Z 15-04",
+        "audioUrl": "https://www.irodori.jpf.go.jp/en/elementary02/audio/lesson15.html",
+        "passage": "",
+        "prompt": "Bagaimana cara menyalin materi rapat berikutnya?",
+        "choices": {
+          "A": "Tidak boleh dicetak",
+          "B": "Bolak-balik",
+          "C": "Satu sisi"
+        },
+        "answer": "B",
+        "explanation": "Bolak-balik 両面 mengacu pada kedua sisi kertas."
+      },
+      {
+        "num": 27,
+        "section": "C",
+        "sectionTitle": "Menyimak",
+        "audioCode": "Z 15-05",
+        "audioUrl": "https://www.irodori.jpf.go.jp/en/elementary02/audio/lesson15.html",
+        "passage": "",
+        "prompt": "Kapan air disarankan untuk dihentikan?",
+        "choices": {
+          "A": "Ketika memakai sabun",
+          "B": "Sesudah mengeringkan",
+          "C": "Ketika membilas"
+        },
+        "answer": "A",
+        "explanation": "Ketika memakai sabun Bedakan waktu mencuci dengan sabun dan waktu membilas."
+      },
+      {
+        "num": 28,
+        "section": "C",
+        "sectionTitle": "Menyimak",
+        "audioCode": "Z 15-06",
+        "audioUrl": "https://www.irodori.jpf.go.jp/en/elementary02/audio/lesson15.html",
+        "passage": "",
+        "prompt": "Barang pribadi apa yang membuat lawan bicara heran?",
+        "choices": {
+          "A": "Tas belanja",
+          "B": "Botol minum",
+          "C": "Sedotan"
+        },
+        "answer": "C",
+        "explanation": "Sedotan Penutur terakhir baru pertama melihat マイストロー."
+      },
+      {
+        "num": 29,
+        "section": "C",
+        "sectionTitle": "Menyimak",
+        "audioCode": "Z 11-22",
+        "audioUrl": "https://www.irodori.jpf.go.jp/en/elementary02/audio/lesson11.html",
+        "passage": "",
+        "prompt": "Selama promo, toko di luar area restoran tutup jam berapa?",
+        "choices": {
+          "A": "20.30",
+          "B": "21.00",
+          "C": "23.00"
+        },
+        "answer": "B",
+        "explanation": "21.00 Toko sampai jam 9 malam. Area restoran sampai jam 11."
+      },
+      {
+        "num": 30,
+        "section": "C",
+        "sectionTitle": "Menyimak",
+        "audioCode": "Z 11-23",
+        "audioUrl": "https://www.irodori.jpf.go.jp/en/elementary02/audio/lesson11.html",
+        "passage": "",
+        "prompt": "Pelanggan yang membeli sweter diminta ke mana?",
+        "choices": {
+          "A": "Kasir Lt. 2",
+          "B": "Informasi Lt. 3",
+          "C": "Bagian pakaian wanita Lt. 1"
+        },
+        "answer": "C",
+        "explanation": "Bagian pakaian wanita Lt. 1 婦人服 adalah pakaian wanita dan １階 ialah lantai satu."
+      },
+      {
+        "num": 31,
+        "section": "C",
+        "sectionTitle": "Menyimak",
+        "audioCode": "Z 11-24",
+        "audioUrl": "https://www.irodori.jpf.go.jp/en/elementary02/audio/lesson11.html",
+        "passage": "",
+        "prompt": "Ke mana pemilik kunci diminta datang?",
+        "choices": {
+          "A": "Toilet lantai 3",
+          "B": "Pintu lantai 1",
+          "C": "Informasi lantai 2"
+        },
+        "answer": "C",
+        "explanation": "Informasi lantai 2 Lokasi penemuan kunci berbeda dari lokasi pengambilan."
+      },
+      {
+        "num": 32,
+        "section": "C",
+        "sectionTitle": "Menyimak",
+        "audioCode": "Y 13-09",
+        "audioUrl": "https://www.irodori.jpf.go.jp/en/elementary01/audio/lesson13.html",
+        "passage": "",
+        "prompt": "Kira-kira berapa waktu yang masih diperlukan?",
+        "choices": {
+          "A": "20 menit",
+          "B": "10 menit",
+          "C": "30 menit JFT-Basic A2 / Belajar mandiri 198 / 226"
+        },
+        "answer": "B",
+        "explanation": "10 menit あと menandai sisa waktu. JFT-Basic A2 / Belajar mandiri 203 / 226"
+      },
+      {
+        "num": 33,
+        "section": "C",
+        "sectionTitle": "Menyimak",
+        "audioCode": "Z 17-01",
+        "audioUrl": "https://www.irodori.jpf.go.jp/en/elementary02/audio/lesson17.html",
+        "passage": "",
+        "prompt": "Siapa yang mengajak penutur mencoba hobi barunya?",
+        "choices": {
+          "A": "Rekan perusahaan",
+          "B": "Guru di sekolah",
+          "C": "Keluarga"
+        },
+        "answer": "A",
+        "explanation": "Rekan perusahaan 会社の人 adalah orang dari kantornya."
+      },
+      {
+        "num": 34,
+        "section": "C",
+        "sectionTitle": "Menyimak",
+        "audioCode": "Z 17-02",
+        "audioUrl": "https://www.irodori.jpf.go.jp/en/elementary02/audio/lesson17.html",
+        "passage": "",
+        "prompt": "Apa kemampuan barunya terkait belanja?",
+        "choices": {
+          "A": "Mengelola toko",
+          "B": "Membuat bekal",
+          "C": "Merekomendasikan toko"
+        },
+        "answer": "C",
+        "explanation": "Merekomendasikan toko Penutur sudah bisa memberi informasi toko kepada orang lain."
+      },
+      {
+        "num": 35,
+        "section": "C",
+        "sectionTitle": "Menyimak",
+        "audioCode": "Z 17-03",
+        "audioUrl": "https://www.irodori.jpf.go.jp/en/elementary02/audio/lesson17.html",
+        "passage": "",
+        "prompt": "Di mana Carlos berkenalan dengan temannya?",
+        "choices": {
+          "A": "Kelas bahasa",
+          "B": "Penginapan saat bepergian",
+          "C": "Kantor di Aomori"
+        },
+        "answer": "B",
+        "explanation": "Penginapan saat bepergian Mereka bertemu di penginapan, kemudian berteman di media sosial."
+      },
+      {
+        "num": 36,
+        "section": "C",
+        "sectionTitle": "Menyimak",
+        "audioCode": "Z 17-04",
+        "audioUrl": "https://www.irodori.jpf.go.jp/en/elementary02/audio/lesson17.html",
+        "passage": "",
+        "prompt": "Apa cara Asep melatih bahasa Jepang?",
+        "choices": {
+          "A": "Meniru dialog drama",
+          "B": "Membaca novel",
+          "C": "Mengikuti les tiap malam"
+        },
+        "answer": "A",
+        "explanation": "Meniru dialog drama Ia menonton lalu meniru ungkapan yang disukai."
+      },
+      {
+        "num": 37,
+        "section": "D",
+        "sectionTitle": "Pemahaman bacaan",
+        "audioCode": "",
+        "audioUrl": "",
+        "passage": "予約の変更 木曜日は 満席です。金曜日なら、午前１１時か 午後３ 時に ご案内できます。希望の 時間を 今日中に お知らせください。",
+        "prompt": "Mana yang masih bisa dipilih?",
+        "choices": {
+          "A": "Jumat pukul 13.00",
+          "B": "Jumat pukul 15.00",
+          "C": "Kamis pukul 11.00"
+        },
+        "answer": "B",
+        "explanation": "Jumat pukul 15.00 金曜日 dan 午後３時 cocok dengan pilihan."
+      },
+      {
+        "num": 38,
+        "section": "D",
+        "sectionTitle": "Pemahaman bacaan",
+        "audioCode": "",
+        "audioUrl": "",
+        "passage": "予約の変更 木曜日は 満席です。金曜日なら、午前１１時か 午後３ 時に ご案内できます。希望の 時間を 今日中に お知らせください。",
+        "prompt": "Kapan harus menjawab?",
+        "choices": {
+          "A": "Hari Jumat",
+          "B": "Kamis depan",
+          "C": "Hari ini"
+        },
+        "answer": "C",
+        "explanation": "Hari ini 今日中 berarti sebelum hari ini berakhir."
+      },
+      {
+        "num": 39,
+        "section": "D",
+        "sectionTitle": "Pemahaman bacaan",
+        "audioCode": "",
+        "audioUrl": "",
+        "passage": "会議室を 使ったあとは、電気と エアコンを 消してください。いすは元の 場所に 戻してください。机は そのままで いいです。",
+        "prompt": "Apa yang boleh dibiarkan?",
+        "choices": {
+          "A": "Kursi",
+          "B": "Meja",
+          "C": "AC"
+        },
+        "answer": "B",
+        "explanation": "Meja そのままでいい berarti boleh tetap begitu."
+      },
+      {
+        "num": 40,
+        "section": "D",
+        "sectionTitle": "Pemahaman bacaan",
+        "audioCode": "",
+        "audioUrl": "",
+        "passage": "会議室を 使ったあとは、電気と エアコンを 消してください。いすは元の 場所に 戻してください。机は そのままで いいです。",
+        "prompt": "Apa yang dilakukan pada kursi?",
+        "choices": {
+          "A": "Biarkan di tempatnya",
+          "B": "Kembalikan ke tempat awal",
+          "C": "Bawa ke gudang JFT-Basic A2 / Belajar mandiri 199 / 226"
+        },
+        "answer": "B",
+        "explanation": "Kembalikan ke tempat awal 元の場所 adalah tempat semula."
+      },
+      {
+        "num": 41,
+        "section": "D",
+        "sectionTitle": "Pemahaman bacaan",
+        "audioCode": "",
+        "audioUrl": "",
+        "passage": "朝の 訓練は 雨で 中止です。午後の 説明会は 予定どおり ２階で 行います。参加者は １時までに 受付に 来てください。",
+        "prompt": "Kegiatan apa yang tetap berlangsung?",
+        "choices": {
+          "A": "Latihan pagi",
+          "B": "Sesi penjelasan",
+          "C": "Kedua acara"
+        },
+        "answer": "B",
+        "explanation": "Sesi penjelasan 予定どおり berarti sesuai jadwal."
+      },
+      {
+        "num": 42,
+        "section": "D",
+        "sectionTitle": "Pemahaman bacaan",
+        "audioCode": "",
+        "audioUrl": "",
+        "passage": "朝の 訓練は 雨で 中止です。午後の 説明会は 予定どおり ２階で 行います。参加者は １時までに 受付に 来てください。",
+        "prompt": "Paling lambat pukul berapa peserta ke resepsionis?",
+        "choices": {
+          "A": "13.00",
+          "B": "12.00",
+          "C": "14.00"
+        },
+        "answer": "A",
+        "explanation": "13.00 １時までに dalam konteks siang berarti paling lambat pukul satu siang."
+      },
+      {
+        "num": 43,
+        "section": "D",
+        "sectionTitle": "Pemahaman bacaan",
+        "audioCode": "",
+        "audioUrl": "",
+        "passage": "初めは 日本語の メールが 読めませんでした。今は だいたい わかりますが、返事を 書くのに まだ 時間が かかります。",
+        "prompt": "Kemampuan apa yang membaik?",
+        "choices": {
+          "A": "Menjawab telepon",
+          "B": "Memahami surel",
+          "C": "Menyetir"
+        },
+        "answer": "B",
+        "explanation": "Memahami surel Penutur kini memahami sebagian besar isi surel."
+      },
+      {
+        "num": 44,
+        "section": "D",
+        "sectionTitle": "Pemahaman bacaan",
+        "audioCode": "",
+        "audioUrl": "",
+        "passage": "初めは 日本語の メールが 読めませんでした。今は だいたい わかりますが、返事を 書くのに まだ 時間が かかります。",
+        "prompt": "Apa yang masih memakan waktu?",
+        "choices": {
+          "A": "Mencari alamat",
+          "B": "Membuka aplikasi",
+          "C": "Menulis balasan"
+        },
+        "answer": "C",
+        "explanation": "Menulis balasan 返事を 書く artinya menulis balasan."
+      },
+      {
+        "num": 45,
+        "section": "D",
+        "sectionTitle": "Pemahaman bacaan",
+        "audioCode": "",
+        "audioUrl": "",
+        "passage": "市民プール 平日 ９時から ２０時まで。日曜日は １７時までです。 受付は どの日も 終了の ３０分前までです。火曜日は 休みです。",
+        "prompt": "Minggu pukul berapa pendaftaran berakhir?",
+        "choices": {
+          "A": "19.30",
+          "B": "16.30",
+          "C": "17.00"
+        },
+        "answer": "B",
+        "explanation": "16.30 Kurangi 30 menit dari pukul 17.00."
+      },
+      {
+        "num": 46,
+        "section": "D",
+        "sectionTitle": "Pemahaman bacaan",
+        "audioCode": "",
+        "audioUrl": "",
+        "passage": "市民プール 平日 ９時から ２０時まで。日曜日は １７時までです。 受付は どの日も 終了の ３０分前までです。火曜日は 休みです。",
+        "prompt": "Kapan tidak bisa menggunakan kolam?",
+        "choices": {
+          "A": "Senin",
+          "B": "Selasa",
+          "C": "Minggu"
+        },
+        "answer": "B",
+        "explanation": "Selasa 火曜日 adalah hari Selasa."
+      },
+      {
+        "num": 47,
+        "section": "D",
+        "sectionTitle": "Pemahaman bacaan",
+        "audioCode": "",
+        "audioUrl": "",
+        "passage": "送別会の 写真を 送ります。ほかの 人も 写っているので、ネットには載せないでください。プリントが 必要な 人は 私に 連絡してください。",
+        "prompt": "Apa yang dilarang penulis?",
+        "choices": {
+          "A": "Meminta cetakan",
+          "B": "Melihat foto",
+          "C": "Mengunggah ke internet"
+        },
+        "answer": "C",
+        "explanation": "Mengunggah ke internet 載せないで melarang mengunggah foto."
+      },
+      {
+        "num": 48,
+        "section": "D",
+        "sectionTitle": "Pemahaman bacaan",
+        "audioCode": "",
+        "audioUrl": "",
+        "passage": "送別会の 写真を 送ります。ほかの 人も 写っているので、ネットには載せないでください。プリントが 必要な 人は 私に 連絡してください。",
+        "prompt": "Jika ingin foto cetak, apa yang harus dilakukan?",
+        "choices": {
+          "A": "Hubungi pengirim",
+          "B": "Unggah foto lebih dulu",
+          "C": "Datang ke kantor"
+        },
+        "answer": "A",
+        "explanation": "Hubungi pengirim 私に連絡 mengarahkan ke pengirim. JFT-Basic A2 / Belajar mandiri 204 / 226"
+      }
+    ]
+  },
+  {
+    "id": "simulasi-2",
+    "title": "Simulasi 2",
+    "day": 65,
+    "week": 13,
+    "dateLabel": "19 Mar 2027",
+    "durationMin": 60,
+    "totalQuestions": 48,
+    "isSimulation": true,
+    "pdfPages": [
+      209,
+      210,
+      211,
+      212,
+      213,
+      214,
+      215,
+      216,
+      217,
+      218,
+      219
+    ],
+    "questions": [
+      {
+        "num": 1,
+        "section": "A",
+        "sectionTitle": "Huruf dan kosakata",
+        "audioCode": "",
+        "audioUrl": "",
+        "passage": "",
+        "prompt": "Pilih bacaan yang benar untuk 住所.",
+        "choices": {
+          "A": "じゅうしょう",
+          "B": "じゅうしょ",
+          "C": "じゅしょ"
+        },
+        "answer": "B",
+        "explanation": "じゅうしょ 住所 adalah alamat."
+      },
+      {
+        "num": 2,
+        "section": "A",
+        "sectionTitle": "Huruf dan kosakata",
+        "audioCode": "",
+        "audioUrl": "",
+        "passage": "",
+        "prompt": "Pilih bacaan yang benar untuk 変更.",
+        "choices": {
+          "A": "へんこう",
+          "B": "べんこう",
+          "C": "へんごう"
+        },
+        "answer": "A",
+        "explanation": "へんこう 変更 berarti perubahan."
+      },
+      {
+        "num": 3,
+        "section": "A",
+        "sectionTitle": "Huruf dan kosakata",
+        "audioCode": "",
+        "audioUrl": "",
+        "passage": "",
+        "prompt": "Pilih bacaan yang benar untuk 途中.",
+        "choices": {
+          "A": "としゅう",
+          "B": "ちゅうと",
+          "C": "とちゅう"
+        },
+        "answer": "C",
+        "explanation": "とちゅう 途中 berarti di tengah perjalanan atau proses."
+      },
+      {
+        "num": 4,
+        "section": "A",
+        "sectionTitle": "Huruf dan kosakata",
+        "audioCode": "",
+        "audioUrl": "",
+        "passage": "",
+        "prompt": "Pilih bacaan yang benar untuk 必要.",
+        "choices": {
+          "A": "ひつよ",
+          "B": "ひっよう",
+          "C": "ひつよう"
+        },
+        "answer": "C",
+        "explanation": "ひつよう 必要 berarti diperlukan."
+      },
+      {
+        "num": 5,
+        "section": "A",
+        "sectionTitle": "Huruf dan kosakata",
+        "audioCode": "",
+        "audioUrl": "",
+        "passage": "",
+        "prompt": "Pilih bacaan yang benar untuk 連絡.",
+        "choices": {
+          "A": "れんらく",
+          "B": "れんがく",
+          "C": "ねんらく"
+        },
+        "answer": "A",
+        "explanation": "れんらく 連絡 berarti komunikasi atau kabar."
+      },
+      {
+        "num": 6,
+        "section": "A",
+        "sectionTitle": "Huruf dan kosakata",
+        "audioCode": "",
+        "audioUrl": "",
+        "passage": "",
+        "prompt": "Pilih bacaan yang benar untuk 準備.",
+        "choices": {
+          "A": "じゅんび",
+          "B": "じゅんぴ",
+          "C": "じゅび"
+        },
+        "answer": "A",
+        "explanation": "じゅんび 準備 berarti persiapan."
+      },
+      {
+        "num": 7,
+        "section": "A",
+        "sectionTitle": "Huruf dan kosakata",
+        "audioCode": "",
+        "audioUrl": "",
+        "passage": "",
+        "prompt": "Mana yang berarti tepat waktu atau sempat?",
+        "choices": {
+          "A": "遅れる",
+          "B": "乗り換える",
+          "C": "間に合う"
+        },
+        "answer": "C",
+        "explanation": "間に合う 間に合う dibaca まにあう."
+      },
+      {
+        "num": 8,
+        "section": "A",
+        "sectionTitle": "Huruf dan kosakata",
+        "audioCode": "",
+        "audioUrl": "",
+        "passage": "",
+        "prompt": "Apa makna 休館日?",
+        "choices": {
+          "A": "Hari gedung tutup",
+          "B": "Jam istirahat",
+          "C": "Hari pendaftaran JFT-Basic A2 / Belajar mandiri 210 / 226"
+        },
+        "answer": "A",
+        "explanation": "Hari gedung tutup 休館日 dibaca きゅうかんび."
+      },
+      {
+        "num": 9,
+        "section": "A",
+        "sectionTitle": "Huruf dan kosakata",
+        "audioCode": "",
+        "audioUrl": "",
+        "passage": "",
+        "prompt": "Tentukan bacaan 運転 dalam 車を運転します。",
+        "choices": {
+          "A": "うんてん",
+          "B": "うんどう",
+          "C": "うんでん"
+        },
+        "answer": "A",
+        "explanation": "うんてん 運転 di sini berarti mengemudi."
+      },
+      {
+        "num": 10,
+        "section": "A",
+        "sectionTitle": "Huruf dan kosakata",
+        "audioCode": "",
+        "audioUrl": "",
+        "passage": "",
+        "prompt": "Pilih kata untuk mengembalikan buku.",
+        "choices": {
+          "A": "返す",
+          "B": "渡る",
+          "C": "借りる"
+        },
+        "answer": "A",
+        "explanation": "返す 返す dibaca かえす."
+      },
+      {
+        "num": 11,
+        "section": "A",
+        "sectionTitle": "Huruf dan kosakata",
+        "audioCode": "",
+        "audioUrl": "",
+        "passage": "",
+        "prompt": "Apa arti 早退しました?",
+        "choices": {
+          "A": "Bekerja lembur",
+          "B": "Datang terlambat",
+          "C": "Pulang lebih awal"
+        },
+        "answer": "C",
+        "explanation": "Pulang lebih awal 早退 dibaca そうたい."
+      },
+      {
+        "num": 12,
+        "section": "A",
+        "sectionTitle": "Huruf dan kosakata",
+        "audioCode": "",
+        "audioUrl": "",
+        "passage": "",
+        "prompt": "Bagaimana menulis しけん yang berarti ujian?",
+        "choices": {
+          "A": "点検",
+          "B": "経験",
+          "C": "試験"
+        },
+        "answer": "C",
+        "explanation": "試験 試験 ialah ujian. 経験 berarti pengalaman."
+      },
+      {
+        "num": 13,
+        "section": "B",
+        "sectionTitle": "Percakapan dan ungkapan",
+        "audioCode": "",
+        "audioUrl": "",
+        "passage": "",
+        "prompt": "この店では カードを 使う＿＿ が できます。",
+        "choices": {
+          "A": "ところに",
+          "B": "こと",
+          "C": "もの"
+        },
+        "answer": "B",
+        "explanation": "こと ことができます menyatakan kemampuan atau kemungkinan."
+      },
+      {
+        "num": 14,
+        "section": "B",
+        "sectionTitle": "Percakapan dan ungkapan",
+        "audioCode": "",
+        "audioUrl": "",
+        "passage": "",
+        "prompt": "「遅くなって、すみません。」「＿＿。」〈menenangkan〉",
+        "choices": {
+          "A": "大丈夫ですよ",
+          "B": "お大事に",
+          "C": "いただきます"
+        },
+        "answer": "A",
+        "explanation": "大丈夫ですよ 大丈夫ですよ menandakan tidak masalah."
+      },
+      {
+        "num": 15,
+        "section": "B",
+        "sectionTitle": "Percakapan dan ungkapan",
+        "audioCode": "",
+        "audioUrl": "",
+        "passage": "",
+        "prompt": "この薬局が 何時に 閉まる＿＿、わかりますか。",
+        "choices": {
+          "A": "を",
+          "B": "か",
+          "C": "に"
+        },
+        "answer": "B",
+        "explanation": "か Pertanyaan tentang jam tutup diakhiri か sebelum わかりますか."
+      },
+      {
+        "num": 16,
+        "section": "B",
+        "sectionTitle": "Percakapan dan ungkapan",
+        "audioCode": "",
+        "audioUrl": "",
+        "passage": "",
+        "prompt": "もう一度 ＿＿ もらえませんか。〈minta penjelasan〉",
+        "choices": {
+          "A": "説明する",
+          "B": "説明した",
+          "C": "説明して JFT-Basic A2 / Belajar mandiri 211 / 226"
+        },
+        "answer": "C",
+        "explanation": "説明して てもらえませんか dipakai untuk meminta bantuan. JFT-Basic A2 / Belajar mandiri 217 / 226"
+      },
+      {
+        "num": 17,
+        "section": "B",
+        "sectionTitle": "Percakapan dan ungkapan",
+        "audioCode": "",
+        "audioUrl": "",
+        "passage": "",
+        "prompt": "土曜日は 仕事なので、日曜日＿＿ しましょう。〈menetapkan hari〉",
+        "choices": {
+          "A": "を",
+          "B": "に",
+          "C": "の"
+        },
+        "answer": "B",
+        "explanation": "に 日にち＋にしましょう menetapkan pilihan."
+      },
+      {
+        "num": 18,
+        "section": "B",
+        "sectionTitle": "Percakapan dan ungkapan",
+        "audioCode": "",
+        "audioUrl": "",
+        "passage": "",
+        "prompt": "この機械は 使い方が ＿＿ ので、説明を 読みます。",
+        "choices": {
+          "A": "わからなくて",
+          "B": "わからずに",
+          "C": "わからない"
+        },
+        "answer": "C",
+        "explanation": "わからない Bentuk biasa negatif dapat diikuti ので."
+      },
+      {
+        "num": 19,
+        "section": "B",
+        "sectionTitle": "Percakapan dan ungkapan",
+        "audioCode": "",
+        "audioUrl": "",
+        "passage": "",
+        "prompt": "「どちらが安いですか。」「こちらの ＿＿ が 安いです。」",
+        "choices": {
+          "A": "あと",
+          "B": "ほう",
+          "C": "こと"
+        },
+        "answer": "B",
+        "explanation": "ほう のほうが menandai pilihan dalam perbandingan."
+      },
+      {
+        "num": 20,
+        "section": "B",
+        "sectionTitle": "Percakapan dan ungkapan",
+        "audioCode": "",
+        "audioUrl": "",
+        "passage": "",
+        "prompt": "こちらに 名前を ＿＿ から、受付に 出してください。",
+        "choices": {
+          "A": "書く",
+          "B": "書いて",
+          "C": "書いた"
+        },
+        "answer": "B",
+        "explanation": "書いて てから menunjukkan urutan penulisan dan penyerahan."
+      },
+      {
+        "num": 21,
+        "section": "B",
+        "sectionTitle": "Percakapan dan ungkapan",
+        "audioCode": "",
+        "audioUrl": "",
+        "passage": "",
+        "prompt": "電車に ＿＿ ので、タクシーで 行きました。〈tidak sempat〉",
+        "choices": {
+          "A": "間に合わないで",
+          "B": "間に合わず",
+          "C": "間に合わなかった"
+        },
+        "answer": "C",
+        "explanation": "間に合わなかった 間に合わなかった berarti tidak sempat atau terlambat."
+      },
+      {
+        "num": 22,
+        "section": "B",
+        "sectionTitle": "Percakapan dan ungkapan",
+        "audioCode": "",
+        "audioUrl": "",
+        "passage": "",
+        "prompt": "「お先に失礼します。」「＿＿。」〈rekan selesai bekerja〉",
+        "choices": {
+          "A": "おかえりなさい",
+          "B": "お疲れさまでした",
+          "C": "ごちそうさまでした"
+        },
+        "answer": "B",
+        "explanation": "お疲れさまでした Ucapan ini lazim untuk rekan yang selesai bekerja."
+      },
+      {
+        "num": 23,
+        "section": "B",
+        "sectionTitle": "Percakapan dan ungkapan",
+        "audioCode": "",
+        "audioUrl": "",
+        "passage": "",
+        "prompt": "帰るときは、窓を 閉めるのを ＿＿ ください。〈jangan lupa〉",
+        "choices": {
+          "A": "忘れないで",
+          "B": "忘れます",
+          "C": "忘れたら"
+        },
+        "answer": "A",
+        "explanation": "忘れないで 忘れないでください berarti jangan lupa."
+      },
+      {
+        "num": 24,
+        "section": "B",
+        "sectionTitle": "Percakapan dan ungkapan",
+        "audioCode": "",
+        "audioUrl": "",
+        "passage": "",
+        "prompt": "来年、自分の店を ＿＿ と思っています。〈niat〉",
+        "choices": {
+          "A": "開いたら",
+          "B": "開こう",
+          "C": "開けば JFT-Basic A2 / Belajar mandiri 212 / 226"
+        },
+        "answer": "B",
+        "explanation": "開こう 開く berubah menjadi 開こう untuk menyatakan niat."
+      },
+      {
+        "num": 25,
+        "section": "C",
+        "sectionTitle": "Menyimak",
+        "audioCode": "Y 13-01",
+        "audioUrl": "https://www.irodori.jpf.go.jp/en/elementary01/audio/lesson13.html",
+        "passage": "",
+        "prompt": "Apa yang diminta setelah perlengkapan habis?",
+        "choices": {
+          "A": "Pesan dari toko",
+          "B": "Tanya resepsionis",
+          "C": "Ambil persediaan di gudang"
+        },
+        "answer": "C",
+        "explanation": "Ambil persediaan di gudang 倉庫 menandai lokasi persediaan."
+      },
+      {
+        "num": 26,
+        "section": "C",
+        "sectionTitle": "Menyimak",
+        "audioCode": "Y 13-02",
+        "audioUrl": "https://www.irodori.jpf.go.jp/en/elementary01/audio/lesson13.html",
+        "passage": "",
+        "prompt": "Apa tindakan ketika mesin kopi berbunyi aneh?",
+        "choices": {
+          "A": "Telepon penyedia layanan",
+          "B": "Ganti biji kopi",
+          "C": "Cabut kabel sendiri"
+        },
+        "answer": "A",
+        "explanation": "Telepon penyedia layanan 業者 dan 電話 menunjukkan siapa yang dihubungi."
+      },
+      {
+        "num": 27,
+        "section": "C",
+        "sectionTitle": "Menyimak",
+        "audioCode": "Y 13-03",
+        "audioUrl": "https://www.irodori.jpf.go.jp/en/elementary01/audio/lesson13.html",
+        "passage": "",
+        "prompt": "Apa tindakan pertama untuk komputer bermasalah?",
+        "choices": {
+          "A": "Beli komputer",
+          "B": "Mulai ulang",
+          "C": "Hapus dokumen"
+        },
+        "answer": "B",
+        "explanation": "Mulai ulang 再起動 berarti mulai ulang."
+      },
+      {
+        "num": 28,
+        "section": "C",
+        "sectionTitle": "Menyimak",
+        "audioCode": "Y 13-04",
+        "audioUrl": "https://www.irodori.jpf.go.jp/en/elementary01/audio/lesson13.html",
+        "passage": "",
+        "prompt": "Kepada siapa masalah lampu dilaporkan?",
+        "choices": {
+          "A": "Ruang pengelola",
+          "B": "Tim penjualan",
+          "C": "Kantin"
+        },
+        "answer": "A",
+        "explanation": "Ruang pengelola 管理室 bertanggung jawab dalam percakapan ini."
+      },
+      {
+        "num": 29,
+        "section": "C",
+        "sectionTitle": "Menyimak",
+        "audioCode": "Z 12-03",
+        "audioUrl": "https://www.irodori.jpf.go.jp/en/elementary02/audio/lesson12.html",
+        "passage": "",
+        "prompt": "Apa yang membuat penutur memilih earphone tersebut?",
+        "choices": {
+          "A": "Paling murah",
+          "B": "Hadiah gratis",
+          "C": "Suka desainnya"
+        },
+        "answer": "C",
+        "explanation": "Suka desainnya デザイン disebut sebagai alasan memilih model tersebut."
+      },
+      {
+        "num": 30,
+        "section": "C",
+        "sectionTitle": "Menyimak",
+        "audioCode": "Z 12-04",
+        "audioUrl": "https://www.irodori.jpf.go.jp/en/elementary02/audio/lesson12.html",
+        "passage": "",
+        "prompt": "Berapa lama laptop sampai setelah dipesan?",
+        "choices": {
+          "A": "Besok paginya",
+          "B": "Dua hari",
+          "C": "Dua minggu"
+        },
+        "answer": "B",
+        "explanation": "Dua hari ２日 dengan しか menegaskan hanya dua hari."
+      },
+      {
+        "num": 31,
+        "section": "C",
+        "sectionTitle": "Menyimak",
+        "audioCode": "Z 12-05",
+        "audioUrl": "https://www.irodori.jpf.go.jp/en/elementary02/audio/lesson12.html",
+        "passage": "",
+        "prompt": "Bantuan apa yang ditawarkan untuk pergi ke toko?",
+        "choices": {
+          "A": "Meminjamkan uang",
+          "B": "Membeli secara daring",
+          "C": "Mengantar dengan mobil"
+        },
+        "answer": "C",
+        "explanation": "Mengantar dengan mobil 車を出す berarti menyediakan mobil untuk perjalanan."
+      },
+      {
+        "num": 32,
+        "section": "C",
+        "sectionTitle": "Menyimak",
+        "audioCode": "Z 12-06",
+        "audioUrl": "https://www.irodori.jpf.go.jp/en/elementary02/audio/lesson12.html",
+        "passage": "",
+        "prompt": "Apa saran untuk kipas lama?",
+        "choices": {
+          "A": "Jual secara daring",
+          "B": "Kirim ke pabrik",
+          "C": "Buang hari ini JFT-Basic A2 / Belajar mandiri 213 / 226"
+        },
+        "answer": "A",
+        "explanation": "Jual secara daring フリマサイト adalah situs jual beli barang bekas. JFT-Basic A2 / Belajar mandiri 218 / 226"
+      },
+      {
+        "num": 33,
+        "section": "C",
+        "sectionTitle": "Menyimak",
+        "audioCode": "Z 07-06",
+        "audioUrl": "https://www.irodori.jpf.go.jp/en/elementary02/audio/lesson07.html",
+        "passage": "",
+        "prompt": "Pertunjukan apa yang diumumkan?",
+        "choices": {
+          "A": "Lomba menyanyi",
+          "B": "Pertunjukan tari",
+          "C": "Konser piano"
+        },
+        "answer": "C",
+        "explanation": "Konser piano ピアノ dan コンサート mengidentifikasi kegiatan."
+      },
+      {
+        "num": 34,
+        "section": "C",
+        "sectionTitle": "Menyimak",
+        "audioCode": "Z 07-07",
+        "audioUrl": "https://www.irodori.jpf.go.jp/en/elementary02/audio/lesson07.html",
+        "passage": "",
+        "prompt": "Siapa yang boleh datang untuk melihat latihan?",
+        "choices": {
+          "A": "Siapa saja",
+          "B": "Hanya penari",
+          "C": "Hanya orang tua"
+        },
+        "answer": "A",
+        "explanation": "Siapa saja どなたでも berarti siapa saja."
+      },
+      {
+        "num": 35,
+        "section": "C",
+        "sectionTitle": "Menyimak",
+        "audioCode": "Z 07-08",
+        "audioUrl": "https://www.irodori.jpf.go.jp/en/elementary02/audio/lesson07.html",
+        "passage": "",
+        "prompt": "Jam berapa acara kembang api dijadwalkan?",
+        "choices": {
+          "A": "19.00",
+          "B": "13.00",
+          "C": "19.30"
+        },
+        "answer": "C",
+        "explanation": "19.30 Jam satu siang adalah awal festival. Kembang api dijadwalkan malam hari."
+      },
+      {
+        "num": 36,
+        "section": "C",
+        "sectionTitle": "Menyimak",
+        "audioCode": "Z 07-09",
+        "audioUrl": "https://www.irodori.jpf.go.jp/en/elementary02/audio/lesson07.html",
+        "passage": "",
+        "prompt": "Produk apa yang dijual di lapangan?",
+        "choices": {
+          "A": "Ikan laut",
+          "B": "Pakaian",
+          "C": "Sayur musim panas"
+        },
+        "answer": "C",
+        "explanation": "Sayur musim panas 夏野菜 berarti sayuran musim panas."
+      },
+      {
+        "num": 37,
+        "section": "D",
+        "sectionTitle": "Pemahaman bacaan",
+        "audioCode": "",
+        "audioUrl": "",
+        "passage": "件名 明日の 打ち合わせ ／ 開始時間は １０時の ままです。いつもの会議室が 使えないため、３階の 研修室に 変更します。資料は 今日の夕方までに メールで 送ってください。",
+        "prompt": "Apa yang berubah?",
+        "choices": {
+          "A": "Waktu mulai",
+          "B": "Hari rapat",
+          "C": "Ruangan"
+        },
+        "answer": "C",
+        "explanation": "Ruangan まま menandai waktu tetap. 変更 merujuk pada ruangan."
+      },
+      {
+        "num": 38,
+        "section": "D",
+        "sectionTitle": "Pemahaman bacaan",
+        "audioCode": "",
+        "audioUrl": "",
+        "passage": "件名 明日の 打ち合わせ ／ 開始時間は １０時の ままです。いつもの会議室が 使えないため、３階の 研修室に 変更します。資料は 今日の夕方までに メールで 送ってください。",
+        "prompt": "Kapan dokumen harus sudah dikirim?",
+        "choices": {
+          "A": "Sore ini",
+          "B": "Besok pagi",
+          "C": "Setelah rapat"
+        },
+        "answer": "A",
+        "explanation": "Sore ini 今日の夕方までに adalah tenggat hari ini."
+      },
+      {
+        "num": 39,
+        "section": "D",
+        "sectionTitle": "Pemahaman bacaan",
+        "audioCode": "",
+        "audioUrl": "",
+        "passage": "中央駅への バスは、工事のため 今週だけ 市役所前には 止まりません。市役所を 利用する方は 一つ前の 公園前で 降りて、５分 歩いてください。",
+        "prompt": "Untuk ke balai kota harus turun di mana?",
+        "choices": {
+          "A": "中央駅",
+          "B": "公園前",
+          "C": "市役所前"
+        },
+        "answer": "B",
+        "explanation": "公園前 一つ前 berarti satu halte sebelumnya."
+      },
+      {
+        "num": 40,
+        "section": "D",
+        "sectionTitle": "Pemahaman bacaan",
+        "audioCode": "",
+        "audioUrl": "",
+        "passage": "中央駅への バスは、工事のため 今週だけ 市役所前には 止まりません。市役所を 利用する方は 一つ前の 公園前で 降りて、５分 歩いてください。",
+        "prompt": "Berapa lama perubahan ini berlaku menurut pengumuman?",
+        "choices": {
+          "A": "Mulai pekan depan",
+          "B": "Satu bulan",
+          "C": "Minggu ini saja JFT-Basic A2 / Belajar mandiri 214 / 226"
+        },
+        "answer": "C",
+        "explanation": "Minggu ini saja 今週だけ membatasi masa berlakunya."
+      },
+      {
+        "num": 41,
+        "section": "D",
+        "sectionTitle": "Pemahaman bacaan",
+        "audioCode": "",
+        "audioUrl": "",
+        "passage": "新しい会員カードは 無料です。カードを なくした場合は、もう一度作るのに ３００円 かかります。手続きには 名前と 住所が わかるものを 持ってきてください。",
+        "prompt": "Berapa biaya mengganti kartu hilang?",
+        "choices": {
+          "A": "Gratis",
+          "B": "300 yen",
+          "C": "600 yen"
+        },
+        "answer": "B",
+        "explanation": "300 yen Gratis untuk kartu awal. Penggantian memerlukan 300 yen."
+      },
+      {
+        "num": 42,
+        "section": "D",
+        "sectionTitle": "Pemahaman bacaan",
+        "audioCode": "",
+        "audioUrl": "",
+        "passage": "新しい会員カードは 無料です。カードを なくした場合は、もう一度作るのに ３００円 かかります。手続きには 名前と 住所が わかるものを 持ってきてください。",
+        "prompt": "Informasi apa yang harus tertera pada bukti yang dibawa?",
+        "choices": {
+          "A": "Nama dan alamat",
+          "B": "Pekerjaan dan gaji",
+          "C": "Nomor telepon saja"
+        },
+        "answer": "A",
+        "explanation": "Nama dan alamat 名前と住所 menyebut dua data yang diperlukan."
+      },
+      {
+        "num": 43,
+        "section": "D",
+        "sectionTitle": "Pemahaman bacaan",
+        "audioCode": "",
+        "audioUrl": "",
+        "passage": "来週の 火曜日は 工場の 見学が あります。いつもより ３０分 早く、 ８時に 正門に 集まってください。昼ご飯は 会社で 用意しますが、飲み物は 各自で お願いします。",
+        "prompt": "Jam berapa biasanya mereka berkumpul?",
+        "choices": {
+          "A": "08.00",
+          "B": "07.30",
+          "C": "08.30"
+        },
+        "answer": "C",
+        "explanation": "08.30 Pukul delapan lebih awal 30 menit dari biasanya."
+      },
+      {
+        "num": 44,
+        "section": "D",
+        "sectionTitle": "Pemahaman bacaan",
+        "audioCode": "",
+        "audioUrl": "",
+        "passage": "来週の 火曜日は 工場の 見学が あります。いつもより ３０分 早く、 ８時に 正門に 集まってください。昼ご飯は 会社で 用意しますが、飲み物は 各自で お願いします。",
+        "prompt": "Apa yang disiapkan masing-masing peserta?",
+        "choices": {
+          "A": "Makan malam",
+          "B": "Makan siang",
+          "C": "Minuman"
+        },
+        "answer": "C",
+        "explanation": "Minuman 各自 berarti setiap orang menyiapkan sendiri."
+      },
+      {
+        "num": 45,
+        "section": "D",
+        "sectionTitle": "Pemahaman bacaan",
+        "audioCode": "",
+        "audioUrl": "",
+        "passage": "日本語の 交流会に 参加したい人は、金曜日までに メールを 送ってください。定員は ２０人です。申し込みが 多い場合は、初めての 人を優先します。",
+        "prompt": "Apa cara mendaftar?",
+        "choices": {
+          "A": "Datang langsung hari Jumat",
+          "B": "Kirim surel paling lambat Jumat",
+          "C": "Telepon setelah Jumat"
+        },
+        "answer": "B",
+        "explanation": "Kirim surel paling lambat Jumat メール dan までに memberi cara dan batas waktu."
+      },
+      {
+        "num": 46,
+        "section": "D",
+        "sectionTitle": "Pemahaman bacaan",
+        "audioCode": "",
+        "audioUrl": "",
+        "passage": "日本語の 交流会に 参加したい人は、金曜日までに メールを 送ってください。定員は ２０人です。申し込みが 多い場合は、初めての 人を優先します。",
+        "prompt": "Jika terlalu banyak pendaftar, siapa yang diutamakan?",
+        "choices": {
+          "A": "Semua peserta lama",
+          "B": "Orang yang datang pagi",
+          "C": "Peserta baru"
+        },
+        "answer": "C",
+        "explanation": "Peserta baru 初めての人 berarti peserta pertama kali."
+      },
+      {
+        "num": 47,
+        "section": "D",
+        "sectionTitle": "Pemahaman bacaan",
+        "audioCode": "",
+        "audioUrl": "",
+        "passage": "ネットで 注文した商品は 昨日 届きましたが、色が 違っていました。 店に 連絡したら、正しい商品を 明日 送ってくれるそうです。今の 商品は 箱に 入れて、配達の 人に 渡します。",
+        "prompt": "Mengapa pembeli menghubungi toko?",
+        "choices": {
+          "A": "Barang belum tiba",
+          "B": "Warna keliru",
+          "C": "Harga berbeda"
+        },
+        "answer": "B",
+        "explanation": "Warna keliru 色が違う menjelaskan masalah."
+      },
+      {
+        "num": 48,
+        "section": "D",
+        "sectionTitle": "Pemahaman bacaan",
+        "audioCode": "",
+        "audioUrl": "",
+        "passage": "ネットで 注文した商品は 昨日 届きましたが、色が 違っていました。 店に 連絡したら、正しい商品を 明日 送ってくれるそうです。今の 商品は 箱に 入れて、配達の 人に 渡します。",
+        "prompt": "Apa yang dilakukan pembeli pada barang yang diterima?",
+        "choices": {
+          "A": "Antar sendiri ke toko",
+          "B": "Buang kotaknya",
+          "C": "Kemas dan serahkan kepada kurir"
+        },
+        "answer": "C",
+        "explanation": "Kemas dan serahkan kepada kurir 箱 dan 配達の人 menunjukkan cara pengembalian. JFT-Basic A2 / Belajar mandiri 219 / 226"
+      }
+    ]
+  }
+]

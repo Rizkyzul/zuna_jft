@@ -1,0 +1,94 @@
+import { describe, expect, it } from 'vitest';
+import {
+  ALL_VOCAB,
+  LESSONS,
+  TESTS,
+  REVIEWS,
+  getDayEntry,
+  getNextIncompleteDay,
+} from '../data/curriculum.js';
+import {
+  checkSpeechOrTypedAnswer,
+  formatTimer,
+  updateVocabSrs,
+} from './srs.js';
+
+import {
+  SSW_VOCAB_AGRI,
+  SSW_VOCAB_FOOD,
+  SSW_WORK_PHRASES,
+  SSW_OFFICIAL_LINKS,
+} from '../data/ssw.js';
+
+describe('zuna JFT curriculum integrity', () => {
+  it('contains all 48 lessons, 13 tests/simulations, and 4 week-13 reviews (65 days total)', () => {
+    expect(LESSONS).toHaveLength(48);
+    expect(TESTS).toHaveLength(13);
+    expect(REVIEWS).toHaveLength(4);
+    for (let d = 1; d <= 65; d += 1) {
+      expect(getDayEntry(d)).not.toBeNull();
+    }
+  });
+
+  it('has 480 vocab entries and 5 quick-test items per lesson', () => {
+    expect(ALL_VOCAB).toHaveLength(480);
+    for (const l of LESSONS) {
+      expect(l.vocab).toHaveLength(10);
+      expect(l.quickTest).toHaveLength(5);
+      expect(l.writing.sentenceJp.length).toBeGreaterThan(0);
+    }
+  });
+
+  it('has complete questions, choices, answers, and audio URLs for all 13 tests', () => {
+    for (const t of TESTS) {
+      const expected = t.isSimulation ? 48 : 16;
+      expect(t.questions).toHaveLength(expected);
+      for (const q of t.questions) {
+        expect(['A', 'B', 'C']).toContain(q.answer);
+        expect(q.choices.A).toBeTruthy();
+        expect(q.choices.B).toBeTruthy();
+        expect(q.choices.C).toBeTruthy();
+        if (q.section === 'C') {
+          expect(q.audioUrl).toMatch(/^https?:\/\//);
+        }
+      }
+    }
+  });
+});
+
+describe('SRS & answer helpers', () => {
+  it('schedules intervals (+1, +3, +7...) correctly', () => {
+    const base = new Date('2026-12-22T00:00:00Z');
+    const again = updateVocabSrs(null, 'again', base);
+    expect(again.box).toBe(1);
+    expect(again.hardFlag).toBe(true);
+
+    const good1 = updateVocabSrs(again, 'good', base);
+    expect(good1.box).toBe(2);
+
+    const good2 = updateVocabSrs(good1, 'good', base);
+    expect(good2.box).toBe(3);
+    expect(good2.hardFlag).toBe(false);
+  });
+
+  it('checks Japanese typed/speech answers ignoring spaces and punctuation', () => {
+    expect(checkSpeechOrTypedAnswer('おはようございます。', ['おはよう', 'おはようございます'])).toBe(true);
+    expect(checkSpeechOrTypedAnswer('これはパンです', ['これは パンです。'])).toBe(true);
+    expect(checkSpeechOrTypedAnswer('こんばんは', ['おはよう'])).toBe(false);
+  });
+
+  it('formats countdown timers and computes next incomplete day', () => {
+    expect(formatTimer(125)).toBe('02:05');
+    expect(getNextIncompleteDay({ 1: {}, 2: {} })).toBe(3);
+  });
+
+  it('includes complete SSW Pertanian & Pengolahan Makanan data and verified URLs', () => {
+    expect(SSW_VOCAB_AGRI).toHaveLength(20);
+    expect(SSW_VOCAB_FOOD).toHaveLength(20);
+    expect(SSW_WORK_PHRASES.length).toBeGreaterThanOrEqual(8);
+    expect(SSW_OFFICIAL_LINKS.length).toBeGreaterThanOrEqual(6);
+    for (const lk of SSW_OFFICIAL_LINKS) {
+      expect(lk.url).toMatch(/^https?:\/\//);
+    }
+  });
+});

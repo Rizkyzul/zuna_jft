@@ -1,0 +1,59 @@
+[
+  {
+    "id": "day-61",
+    "day": 61,
+    "week": 13,
+    "dayName": "Senin",
+    "dateLabel": "15 Mar 2027",
+    "title": "Huruf dan kata",
+    "goal": "Uji 30 kata sulit dari catatan. Ulangi jam, angka dan 46 katakana acak.",
+    "sessionSiang": "Pilih 30 kata yang sering keliru. Jika catatanmu kurang, ambil 10 kata dari tiap hari di bawah. Tutup tulisan Jepang lalu tuliskan dari arti Indonesianya. Target pribadi 24 benar dari 30. Hari 8 Hari 33 Hari 54 Pukul 14.00–14.10 istirahat. Setelah itu, tandai jawaban yang benar karena menebak. Tulis ulang tiga contoh yang paling sulit tanpa melihat kunci.",
+    "sessionMalam": "Baca 46 katakana secara acak. Uji satu baris dari belakang untuk memutus kebiasaan mengurutkan. Tulis 5 harga dan 5 jam, lalu sebutkan dengan suara keras. Cek pada tabel. Katakana Angka dan jam Istirahat 19.45–19.55. Sisihkan sepuluh menit terakhir untuk membaca kalimat berikut. Tutup bagian arti sampai selesai. この はこに トマトを むっつ いれてください。 Masukkan enam tomat ke dalam kotak ini.",
+    "links": [],
+    "pdfPage": 205
+  },
+  {
+    "id": "day-62",
+    "day": 62,
+    "week": 13,
+    "dayName": "Selasa",
+    "dateLabel": "16 Mar 2027",
+    "title": "Pola dan ungkapan",
+    "goal": "Ubah 10 kata kerja ke bentuk て, ない dan た. Bahas ulang 12 soal percakapan.",
+    "sessionSiang": "Tulis sepuluh kata berikut dalam bentuk て, ない dan た. Masing-masing bentuk bernilai satu. Periksa dengan tabel dan beri tanda pada akhiran yang tertukar. かう まつ とる よむ あそぶ かく およぐ はなす いく たべる Aturan bentuk Tabel kunci Bentuk て Pukul 14.00–14.10 istirahat. Setelah itu, tandai jawaban yang benar karena menebak. Tulis ulang tiga contoh yang paling sulit tanpa melihat kunci.",
+    "sessionMalam": "Ulangi soal nomor 5–8 dari Tes 3, 7 dan 11. Ada 12 soal percakapan. Untuk setiap pilihan, tanyakan apakah situasinya meminta izin, memberi saran, menolak atau meminta bantuan. Gunakan kunci masing-masing tes. Tes 3 Tes 7 Tes 11 Istirahat 19.45–19.55. Sisihkan sepuluh menit terakhir untuk membaca kalimat berikut. Tutup bagian arti sampai selesai. この やさいは どこに おけば いいですか。 Di mana sebaiknya saya meletakkan sayuran ini?",
+    "links": [],
+    "pdfPage": 206
+  },
+  {
+    "id": "day-63",
+    "day": 63,
+    "week": 13,
+    "dayName": "Rabu",
+    "dateLabel": "17 Mar 2027",
+    "title": "Menyimak",
+    "goal": "Putar delapan dialog. Catat pelaku, masalah dan tindakan berikutnya.",
+    "sessionSiang": "Buka kedua latihan Dasar 1. Siapkan empat baris per bab. Putar 14-08 sampai 14-11, lalu 17-13 sampai 17-16 tanpa melihat gambar. Tulis apa yang diminta atau diberikan dan siapa yang terlibat. Bab 14 Bab 17 Kunci Bab 17 Pukul 14.00–14.10 istirahat. Setelah itu, tandai jawaban yang benar karena menebak. Tulis ulang tiga contoh yang paling sulit tanpa melihat kunci.",
+    "sessionMalam": "Periksa lagi dengan gambar dan naskah pada kedua bab. Dengarkan bagian yang belum jelas dengan jeda. Tirukan satu kalimat per rekaman dan rekam suara sendiri. Catat perbedaan waktu, pelaku atau tindakan. Audio Bab 14 Audio Bab 17 Istirahat 19.45–19.55. Sisihkan sepuluh menit terakhir untuk membaca kalimat berikut. Tutup bagian arti sampai selesai. この ふくろは やぶれています。 Kantong ini robek.",
+    "links": [
+      "https://www.irodori.jpf.go.jp/en/elementary01/audio/lesson14.html",
+      "https://www.irodori.jpf.go.jp/en/elementary01/audio/lesson17.html"
+    ],
+    "pdfPage": 207
+  },
+  {
+    "id": "day-64",
+    "day": 64,
+    "week": 13,
+    "dayName": "Kamis",
+    "dateLabel": "18 Mar 2027",
+    "title": "Bacaan",
+    "goal": "Baca enam teks dalam 15 menit. Garisbawahi bukti lalu coba contoh resmi.",
+    "sessionSiang": "Buka soal 37-42 di Simulasi 1. Baca enam teks dalam 15 menit. Cari waktu, perubahan atau larangan. Salin potongan teks yang membuktikan pilihanmu. Cocokkan dengan kunci di bawah. Soal 37-40 Soal 41-42 Kunci 37-42 Pukul 14.00–14.10 istirahat. Setelah itu, tandai jawaban yang benar karena menebak. Tulis ulang tiga contoh yang paling sulit tanpa melihat kunci.",
+    "sessionMalam": "Coba contoh resmi JFT-Basic untuk mengenali tampilan soal dan tombol pemutar. Pilih satu contoh tiap bagian. Cek cara menjawab, siapkan kertas dan penyuara telinga untuk simulasi Jumat. Akhiri dengan mengulang lima kesalahan. Contoh JFT-Basic Catatan skor Istirahat 19.45–19.55. Sisihkan sepuluh menit terakhir untuk membaca kalimat berikut. Tutup bagian arti sampai selesai. あしたは しちじはんに しゅうごうしてください。 Besok tolong berkumpul pukul setengah delapan.",
+    "links": [
+      "https://www.jpf.go.jp/jft-basic/sample/q01.html"
+    ],
+    "pdfPage": 208
+  }
+]
