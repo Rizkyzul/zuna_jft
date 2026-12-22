@@ -59,6 +59,7 @@ export default function App() {
                 <LessonDay
                   data={store.data}
                   tts={tts}
+                  onUpdateSettings={store.updateSettings}
                   onToggleCheck={store.toggleDayCheck}
                   onSetDraft={store.setDayDraft}
                   onCompleteDay={store.completeDay}
@@ -73,6 +74,7 @@ export default function App() {
                 <VocabTrainer
                   data={store.data}
                   tts={tts}
+                  onUpdateSettings={store.updateSettings}
                   onReviewVocab={store.reviewVocab}
                   onRecordVoice={store.recordVoicePractice}
                 />
@@ -95,6 +97,7 @@ export default function App() {
                 <Bekal
                   data={store.data}
                   tts={tts}
+                  onUpdateSettings={store.updateSettings}
                   onSaveKatakanaBest={store.saveKatakanaBest}
                 />
               }
@@ -117,6 +120,7 @@ export default function App() {
                 <SswReadiness
                   data={store.data}
                   tts={tts}
+                  onUpdateSettings={store.updateSettings}
                   onUpdateSsw={store.updateSsw}
                   onToggleSswCheck={store.toggleSswCheck}
                   onRecordVoice={store.recordVoicePractice}

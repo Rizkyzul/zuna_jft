@@ -38,7 +38,17 @@ export function SpeakAndCheck({
           className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white dark:bg-paper-darkCard border border-slate-200 dark:border-slate-700 text-xs font-bold text-pine-700 dark:text-pine-300 hover:bg-pine-50 dark:hover:bg-pine-950/50 transition-colors"
         >
           <Volume2 className="w-4 h-4" />
-          Dengar Contoh
+          Dengar ({Number(speechRate).toFixed(2).replace(/\.00$/, '.0')}×)
+        </button>
+
+        <button
+          type="button"
+          onClick={() => onSpeak?.(targetReading || targetJp, 0.55)}
+          className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-pine-50 dark:bg-pine-950/60 border border-pine-200 dark:border-pine-800 text-xs font-bold text-pine-800 dark:text-pine-200 hover:bg-pine-100 transition-colors"
+          title="Putar jauh lebih lambat agar jelas per suku kata"
+        >
+          <Volume2 className="w-3.5 h-3.5" />
+          Pelan (0.55×)
         </button>
 
         <button

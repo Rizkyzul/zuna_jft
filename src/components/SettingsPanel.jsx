@@ -66,14 +66,37 @@ export function SettingsPanel({ open, settings, onUpdate, onClose, onTestSpeak }
             </span>
           </div>
           <input
+            id="settings-speech-rate"
+            name="settings-speech-rate"
             type="range"
-            min="0.6"
+            min="0.45"
             max="1.2"
             step="0.05"
             value={settings.speechRate || 0.9}
             onChange={(e) => onUpdate({ speechRate: Number(e.target.value) })}
             className="w-full accent-pine-600"
           />
+          <div className="flex flex-wrap gap-1.5">
+            {[
+              { r: 0.5, label: '0.5× Sangat Pelan' },
+              { r: 0.65, label: '0.65× Pelan' },
+              { r: 0.85, label: '0.85× Santai' },
+              { r: 1.0, label: '1.0× Normal' },
+            ].map((p) => (
+              <button
+                key={p.r}
+                type="button"
+                onClick={() => onUpdate({ speechRate: p.r })}
+                className={`px-2 py-1 rounded-lg text-[10.5px] font-bold border ${
+                  Math.abs((settings.speechRate || 0.9) - p.r) < 0.04
+                    ? 'bg-pine-600 text-white border-pine-600'
+                    : 'bg-slate-50 dark:bg-paper-darkElev text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700'
+                }`}
+              >
+                {p.label}
+              </button>
+            ))}
+          </div>
           <button
             type="button"
             onClick={() => onTestSpeak?.('おはようございます。よろしくおねがいします。')}

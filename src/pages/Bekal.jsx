@@ -5,7 +5,9 @@ import {
   KATAKANA_4DAYS,
   KATAKANA_TIPS,
   NUMBERS_DATA,
+  NUMBER_QUIZ,
   PARTICLES_DATA,
+  PARTICLE_QUIZ,
   PRE_SIMULATION_PATTERNS,
   VERB_RULES,
   VERB_TABLE,
@@ -13,6 +15,7 @@ import {
 } from '../data/bekal.js';
 import { OFFICIAL_RESOURCES } from '../data/curriculum.js';
 import { checkSpeechOrTypedAnswer } from '../lib/srs.js';
+import { SpeechSpeedBar } from '../components/SpeechSpeedBar.jsx';
 
 const ALL_KATA_PAIRS = KATAKANA_4DAYS.flatMap((g) => g.pairs);
 
@@ -25,7 +28,7 @@ function shuffle(arr) {
   return copy;
 }
 
-export function Bekal({ data, tts, onSaveKatakanaBest }) {
+export function Bekal({ data, tts, onUpdateSettings, onSaveKatakanaBest }) {
   const [searchParams, setSearchParams] = useSearchParams();
   const tab = searchParams.get('tab') || 'katakana';
 
@@ -35,6 +38,18 @@ export function Bekal({ data, tts, onSaveKatakanaBest }) {
   const [drillIdx, setDrillIdx] = useState(0);
   const [drillScore, setDrillScore] = useState(0);
   const [drillReveal, setDrillReveal] = useState(false);
+
+  // Number & Time interactive quiz
+  const [numQuizOpen, setNumQuizOpen] = useState(false);
+  const [numIdx, setNumIdx] = useState(0);
+  const [numPicked, setNumPicked] = useState(null);
+  const [numScore, setNumScore] = useState(0);
+
+  // Particle interactive quiz
+  const [partQuizOpen, setPartQuizOpen] = useState(false);
+  const [partIdx, setPartIdx] = useState(0);
+  const [partPicked, setPartPicked] = useState(null);
+  const [partScore, setPartScore] = useState(0);
 
   // Verb table hide columns
   const [hideVerbCols, setHideVerbCols] = useState({ te: false, ta: false, nai: false });
@@ -116,6 +131,13 @@ export function Bekal({ data, tts, onSaveKatakanaBest }) {
             </button>
           ))}
         </div>
+
+        <SpeechSpeedBar
+          compact
+          rate={data.settings?.speechRate || 0.9}
+          onChangeRate={(speechRate) => onUpdateSettings?.({ speechRate })}
+          onTestSpeak={tts.speak}
+        />
       </div>
 
       {/* ==================== TAB KATAKANA ==================== */}
@@ -293,9 +315,127 @@ export function Bekal({ data, tts, onSaveKatakanaBest }) {
 
       {/* ==================== TAB ANGKA & WAKTU ==================== */}
       {tab === 'angka' && (
-        <div className="grid gap-4 md:grid-cols-2">
-          <section className="rounded-2xl bg-white dark:bg-paper-darkCard border border-slate-200 dark:border-slate-800 p-5 shadow-soft space-y-3">
-            <h2 className="text-base font-extrabold">Bilangan Dasar &amp; Ratusan Khusus</h2>
+        <div className="space-y-4">
+          {/* Guided 5-step bar + Quiz launcher */}
+          <div className="rounded-2xl bg-pine-50 dark:bg-pine-950/35 border border-pine-200 dark:border-pine-800 p-4 space-y-3">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <div className="text-sm font-extrabold text-pine-900 dark:text-pine-100">
+                  Step Belajar Angka, Harga &amp; Jam
+                </div>
+                <p className="text-xs text-pine-800/80 dark:text-pine-200/80">
+                  1. Bilangan dasar → 2. Ratusan/ribuan berubah bunyi → 3. Jam &amp; menit spesial → 4. Hari → 5. Uji dengar.
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => {
+                  setNumQuizOpen((o) => !o);
+                  setNumIdx(0);
+                  setNumPicked(null);
+                  setNumScore(0);
+                }}
+                className="px-3.5 py-2 rounded-xl bg-pine-600 hover:bg-pine-700 text-white text-xs font-bold"
+              >
+                {numQuizOpen ? 'Tutup Kuis' : 'Step 5: Kuis Dengar Angka & Jam'}
+              </button>
+            </div>
+
+            {numQuizOpen && (
+              <div className="rounded-xl bg-navy-900 text-white p-5 space-y-3">
+                {numIdx < NUMBER_QUIZ.length ? (
+                  <>
+                    <div className="flex items-center justify-between text-xs font-bold text-pine-300">
+                      <span>Soal {numIdx + 1} / {NUMBER_QUIZ.length}</span>
+                      <span>Skor: {numScore}</span>
+                    </div>
+                    <div className="text-center space-y-2">
+                      <p className="text-xs text-slate-300">Dengarkan audio lalu pilih angka/jam yang tepat:</p>
+                      <div className="flex flex-wrap justify-center gap-2">
+                        <button
+                          type="button"
+                          onClick={() => tts.speak(NUMBER_QUIZ[numIdx].reading)}
+                          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-pine-500 hover:bg-pine-400 text-xs font-bold"
+                        >
+                          <Volume2 className="w-4 h-4" /> Putar Normal
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => tts.speak(NUMBER_QUIZ[numIdx].reading, 0.55)}
+                          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-xs font-bold"
+                        >
+                          <Volume2 className="w-4 h-4" /> Putar Pelan (0.55×)
+                        </button>
+                      </div>
+                    </div>
+                    <div className="grid grid-cols-3 gap-2 pt-1">
+                      {NUMBER_QUIZ[numIdx].choices.map((ch) => {
+                        const isAns = ch === NUMBER_QUIZ[numIdx].answer;
+                        const done = numPicked !== null;
+                        return (
+                          <button
+                            key={ch}
+                            type="button"
+                            disabled={done}
+                            onClick={() => {
+                              setNumPicked(ch);
+                              if (isAns) setNumScore((s) => s + 1);
+                            }}
+                            className={`py-2.5 px-2 rounded-xl text-xs sm:text-sm font-extrabold border transition-colors ${
+                              done && isAns
+                                ? 'bg-emerald-600 border-emerald-500 text-white'
+                                : done && numPicked === ch
+                                ? 'bg-rose-600 border-rose-500 text-white'
+                                : 'bg-white/10 border-white/20 text-white hover:bg-white/20'
+                            }`}
+                          >
+                            {ch}
+                          </button>
+                        );
+                      })}
+                    </div>
+                    {numPicked !== null && (
+                      <div className="rounded-lg bg-white/10 p-3 flex flex-wrap items-center justify-between gap-2 text-xs">
+                        <span className="jp">
+                          <strong>{NUMBER_QUIZ[numIdx].jp} ({NUMBER_QUIZ[numIdx].reading}):</strong>{' '}
+                          {NUMBER_QUIZ[numIdx].note}
+                        </span>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setNumIdx((i) => i + 1);
+                            setNumPicked(null);
+                          }}
+                          className="px-3 py-1.5 rounded-lg bg-pine-500 font-bold"
+                        >
+                          Lanjut →
+                        </button>
+                      </div>
+                    )}
+                  </>
+                ) : (
+                  <div className="text-center space-y-2 py-2">
+                    <div className="text-xl font-extrabold">Skor Akhir: {numScore} / {NUMBER_QUIZ.length}</div>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setNumIdx(0);
+                        setNumPicked(null);
+                        setNumScore(0);
+                      }}
+                      className="px-4 py-2 rounded-xl bg-pine-500 text-xs font-bold"
+                    >
+                      Ulangi Kuis
+                    </button>
+                  </div>
+                )}
+              </div>
+            )}
+          </div>
+
+          <div className="grid gap-4 md:grid-cols-2">
+            <section className="rounded-2xl bg-white dark:bg-paper-darkCard border border-slate-200 dark:border-slate-800 p-5 shadow-soft space-y-3">
+              <h2 className="text-base font-extrabold">Step 1–2: Bilangan Dasar &amp; Ratusan Khusus</h2>
             <div className="grid grid-cols-2 gap-1.5 text-xs">
               {NUMBERS_DATA.basic.map(([n, r]) => (
                 <button
@@ -329,7 +469,7 @@ export function Bekal({ data, tts, onSaveKatakanaBest }) {
 
           <div className="space-y-4">
             <section className="rounded-2xl bg-white dark:bg-paper-darkCard border border-slate-200 dark:border-slate-800 p-5 shadow-soft space-y-3">
-              <h2 className="text-base font-extrabold">Jam &amp; Menit Penting</h2>
+              <h2 className="text-base font-extrabold">Step 3: Jam &amp; Menit Penting</h2>
               <div className="space-y-1.5 text-xs">
                 {NUMBERS_DATA.time.map(([jp, read, label]) => (
                   <button
@@ -347,7 +487,7 @@ export function Bekal({ data, tts, onSaveKatakanaBest }) {
             </section>
 
             <section className="rounded-2xl bg-white dark:bg-paper-darkCard border border-slate-200 dark:border-slate-800 p-5 shadow-soft space-y-2.5">
-              <h2 className="text-base font-extrabold">Hari dalam Seminggu</h2>
+              <h2 className="text-base font-extrabold">Step 4: Hari dalam Seminggu</h2>
               <div className="grid grid-cols-2 gap-1.5 text-xs">
                 {NUMBERS_DATA.weekdays.map(([jp, read, id]) => (
                   <button
@@ -363,14 +503,126 @@ export function Bekal({ data, tts, onSaveKatakanaBest }) {
               </div>
             </section>
           </div>
+          </div>
         </div>
       )}
 
       {/* ==================== TAB PARTIKEL & POLA ==================== */}
       {tab === 'partikel' && (
         <div className="space-y-4">
+          {/* Guided 5-step bar + Particle Quiz */}
+          <div className="rounded-2xl bg-pine-50 dark:bg-pine-950/35 border border-pine-200 dark:border-pine-800 p-4 space-y-3">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <div className="text-sm font-extrabold text-pine-900 dark:text-pine-100">
+                  Step Belajar Partikel &amp; Pola Kalimat
+                </div>
+                <p className="text-xs text-pine-800/80 dark:text-pine-200/80">
+                  1. Topik/objek (は・が・を・の・も・か) → 2. Tempat/waktu/alat (に・で・へ・と) → 3. Batasan (から/まで・までに・だけ/しか) → 4. Kuis → 5. Pola simulasi.
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => {
+                  setPartQuizOpen((o) => !o);
+                  setPartIdx(0);
+                  setPartPicked(null);
+                  setPartScore(0);
+                }}
+                className="px-3.5 py-2 rounded-xl bg-pine-600 hover:bg-pine-700 text-white text-xs font-bold"
+              >
+                {partQuizOpen ? 'Tutup Kuis' : 'Step 4: Kuis Isi Partikel (＿＿)'}
+              </button>
+            </div>
+
+            {partQuizOpen && (
+              <div className="rounded-xl bg-navy-900 text-white p-5 space-y-3">
+                {partIdx < PARTICLE_QUIZ.length ? (
+                  <>
+                    <div className="flex items-center justify-between text-xs font-bold text-pine-300">
+                      <span>Soal {partIdx + 1} / {PARTICLE_QUIZ.length}</span>
+                      <span>Skor: {partScore}</span>
+                    </div>
+                    <div className="text-center space-y-1">
+                      <div className="jp text-xl sm:text-2xl font-extrabold">{PARTICLE_QUIZ[partIdx].sentence}</div>
+                      <div className="text-xs text-slate-300">{PARTICLE_QUIZ[partIdx].meaning}</div>
+                    </div>
+                    <div className="grid grid-cols-3 gap-2 pt-1">
+                      {PARTICLE_QUIZ[partIdx].choices.map((ch) => {
+                        const isAns = ch === PARTICLE_QUIZ[partIdx].answer;
+                        const done = partPicked !== null;
+                        return (
+                          <button
+                            key={ch}
+                            type="button"
+                            disabled={done}
+                            onClick={() => {
+                              setPartPicked(ch);
+                              if (isAns) setPartScore((s) => s + 1);
+                            }}
+                            className={`jp py-2.5 rounded-xl text-base font-extrabold border transition-colors ${
+                              done && isAns
+                                ? 'bg-emerald-600 border-emerald-500 text-white'
+                                : done && partPicked === ch
+                                ? 'bg-rose-600 border-rose-500 text-white'
+                                : 'bg-white/10 border-white/20 text-white hover:bg-white/20'
+                            }`}
+                          >
+                            {ch}
+                          </button>
+                        );
+                      })}
+                    </div>
+                    {partPicked !== null && (
+                      <div className="rounded-lg bg-white/10 p-3 flex flex-wrap items-center justify-between gap-2 text-xs">
+                        <div className="space-y-1">
+                          <div className="jp font-bold">{PARTICLE_QUIZ[partIdx].full}</div>
+                          <div className="text-slate-200">{PARTICLE_QUIZ[partIdx].note}</div>
+                        </div>
+                        <div className="flex gap-1.5">
+                          <button
+                            type="button"
+                            onClick={() => tts.speak(PARTICLE_QUIZ[partIdx].full, 0.6)}
+                            className="px-2.5 py-1.5 rounded-lg bg-white/15 font-bold inline-flex items-center gap-1"
+                          >
+                            <Volume2 className="w-3.5 h-3.5" /> Pelan
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setPartIdx((i) => i + 1);
+                              setPartPicked(null);
+                            }}
+                            className="px-3 py-1.5 rounded-lg bg-pine-500 font-bold"
+                          >
+                            Lanjut →
+                          </button>
+                        </div>
+                      </div>
+                    )}
+                  </>
+                ) : (
+                  <div className="text-center space-y-2 py-2">
+                    <div className="text-xl font-extrabold">Skor Akhir: {partScore} / {PARTICLE_QUIZ.length}</div>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setPartIdx(0);
+                        setPartPicked(null);
+                        setPartScore(0);
+                      }}
+                      className="px-4 py-2 rounded-xl bg-pine-500 text-xs font-bold"
+                    >
+                      Ulangi Kuis
+                    </button>
+                  </div>
+                )}
+              </div>
+            )}
+          </div>
+
           <section className="rounded-2xl bg-white dark:bg-paper-darkCard border border-slate-200 dark:border-slate-800 p-5 shadow-soft space-y-3">
-            <h2 className="text-base font-extrabold">13 Partikel Inti JFT-Basic</h2>
+            <h2 className="text-base font-extrabold">Step 1–3: 13 Partikel Inti JFT-Basic</h2>
             <div className="grid gap-2 sm:grid-cols-2">
               {PARTICLES_DATA.map((p) => (
                 <div
@@ -401,7 +653,7 @@ export function Bekal({ data, tts, onSaveKatakanaBest }) {
           </section>
 
           <section className="rounded-2xl bg-white dark:bg-paper-darkCard border border-slate-200 dark:border-slate-800 p-5 shadow-soft space-y-3">
-            <h2 className="text-base font-extrabold">4 Pola Wajib Menjelang Simulasi</h2>
+            <h2 className="text-base font-extrabold">Step 5: 4 Pola Wajib Menjelang Simulasi</h2>
             <div className="grid gap-3 sm:grid-cols-2">
               {PRE_SIMULATION_PATTERNS.map((pat) => (
                 <div
@@ -595,7 +847,18 @@ export function Bekal({ data, tts, onSaveKatakanaBest }) {
 
       {/* ==================== TAB SUMBER RESMI ==================== */}
       {tab === 'sumber' && (
-        <div className="grid gap-3 sm:grid-cols-2">
+        <div className="space-y-4">
+          <div className="rounded-2xl bg-sky-50 dark:bg-sky-950/35 border border-sky-200 dark:border-sky-800 p-4 text-xs sm:text-sm space-y-1.5 text-slate-700 dark:text-slate-300">
+            <div className="font-extrabold text-sky-900 dark:text-sky-200">
+              Panduan Singkat untuk Pemula (Biar Tidak Bingung):
+            </div>
+            <p>
+              • Mulai dari <strong>IRODORI Indonesia</strong> kalau kamu butuh buku versi terjemahan bahasa Indonesia dan kunci jawabannya.<br />
+              • Gunakan <strong>Pemula / Dasar 1 / Dasar 2 • PDF &amp; MP3</strong> untuk mengunduh/memutar rekaman audio latihan menyimak.<br />
+              • Gunakan <strong>Contoh Resmi JFT-Basic</strong> di Pekan 13 untuk mencoba tampilan asli ujian CBT sebelum hari tes.
+            </p>
+          </div>
+          <div className="grid gap-3 sm:grid-cols-2">
           {OFFICIAL_RESOURCES.map((res) => (
             <a
               key={res.url}
@@ -611,6 +874,7 @@ export function Bekal({ data, tts, onSaveKatakanaBest }) {
               <ExternalLink className="w-4 h-4 text-pine-600 shrink-0 mt-1" />
             </a>
           ))}
+          </div>
         </div>
       )}
     </div>

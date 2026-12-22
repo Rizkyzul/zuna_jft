@@ -19,6 +19,7 @@ import {
   SSW_WORK_PHRASES,
   SSW_OFFICIAL_LINKS,
 } from '../data/ssw.js';
+import { PARTICLE_QUIZ, NUMBER_QUIZ } from '../data/bekal.js';
 
 describe('zuna JFT curriculum integrity', () => {
   it('contains all 48 lessons, 13 tests/simulations, and 4 week-13 reviews (65 days total)', () => {
@@ -89,6 +90,19 @@ describe('SRS & answer helpers', () => {
     expect(SSW_OFFICIAL_LINKS.length).toBeGreaterThanOrEqual(6);
     for (const lk of SSW_OFFICIAL_LINKS) {
       expect(lk.url).toMatch(/^https?:\/\//);
+    }
+  });
+
+  it('includes valid particle and number/time guided quizzes', () => {
+    expect(PARTICLE_QUIZ).toHaveLength(10);
+    for (const q of PARTICLE_QUIZ) {
+      expect(q.choices).toContain(q.answer);
+      expect(q.full).toBeTruthy();
+    }
+    expect(NUMBER_QUIZ).toHaveLength(10);
+    for (const q of NUMBER_QUIZ) {
+      expect(q.choices).toContain(q.answer);
+      expect(q.reading).toBeTruthy();
     }
   });
 });

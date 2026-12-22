@@ -295,3 +295,99 @@ export const VERB_TABLE = [
 
 export const VERB_HOMOPHONE_NOTE =
   '着る (きる, memakai) → 着て (きて, kelompok 2). 切る (きる, memotong) → 切って (きって, kelompok 1). Bentuk sopan 着ます dan 来ます sama-sama berbunyi きます — selalu baca arti seluruh kalimat.';
+
+export const PARTICLE_QUIZ = [
+  {
+    sentence: 'わたし ＿＿ がくせいです。',
+    full: 'わたしは がくせいです。',
+    meaning: 'Saya pelajar.',
+    choices: ['は', 'を', 'で'],
+    answer: 'は',
+    note: 'は menandai topik kalimat (dibaca "wa").',
+  },
+  {
+    sentence: 'わたしは さかな ＿＿ すきです。',
+    full: 'わたしは さかなが すきです。',
+    meaning: 'Saya suka ikan.',
+    choices: ['を', 'が', 'に'],
+    answer: 'が',
+    note: 'Hal yang disukai / bisa diikuti が.',
+  },
+  {
+    sentence: 'みず ＿＿ のみます。',
+    full: 'みずを のみます。',
+    meaning: 'Saya minum air.',
+    choices: ['が', 'を', 'で'],
+    answer: 'を',
+    note: 'を menandai objek tindakan (dibaca "o").',
+  },
+  {
+    sentence: 'しちじ ＿＿ おきます。',
+    full: 'しちじに おきます。',
+    meaning: 'Saya bangun pukul 7.',
+    choices: ['に', 'で', 'から'],
+    answer: 'に',
+    note: 'に menandai satu titik waktu spesifik.',
+  },
+  {
+    sentence: 'えき ＿＿ ともだちに あいます。',
+    full: 'えきで ともだちに あいます。',
+    meaning: 'Bertemu teman di stasiun.',
+    choices: ['に', 'で', 'へ'],
+    answer: 'で',
+    note: 'で menandai tempat terjadinya kegiatan.',
+  },
+  {
+    sentence: 'バス ＿＿ こうじょうに いきます。',
+    full: 'バスで こうじょうに いきます。',
+    meaning: 'Pergi ke pabrik naik bus.',
+    choices: ['に', 'で', 'と'],
+    answer: 'で',
+    note: 'で setelah kendaraan menunjukkan alat/sarana.',
+  },
+  {
+    sentence: 'いま、とうきょう ＿＿ すんでいます。',
+    full: 'いま、とうきょうに すんでいます。',
+    meaning: 'Sekarang tinggal di Tokyo.',
+    choices: ['を', 'に', 'で'],
+    answer: 'に',
+    note: 'Tempat menetap (すんでいます) memakai に.',
+  },
+  {
+    sentence: 'しごとは くじ ＿＿ ごじまでです。',
+    full: 'しごとは くじから ごじまでです。',
+    meaning: 'Kerja dari jam 9 sampai jam 5.',
+    choices: ['から', 'まで', 'に'],
+    answer: 'から',
+    note: 'から menandai batas awal, まで batas akhir.',
+  },
+  {
+    sentence: 'この しょるいは きんようび ＿＿ だしてください。',
+    full: 'この しょるいは きんようびまでに だしてください。',
+    meaning: 'Dokumen ini kumpulkan paling lambat Jumat.',
+    choices: ['まで', 'までに', 'から'],
+    answer: 'までに',
+    note: 'までに berarti tenggat waktu (paling lambat).',
+  },
+  {
+    sentence: 'これは わたし ＿＿ ほんです。',
+    full: 'これは わたしの ほんです。',
+    meaning: 'Ini buku saya.',
+    choices: ['は', 'の', 'と'],
+    answer: 'の',
+    note: 'の menghubungkan dua kata benda (kepemilikan).',
+  },
+];
+
+export const NUMBER_QUIZ = [
+  { reading: 'しちじはん', jp: '７時半', choices: ['07.30', '04.30', '09.30'], answer: '07.30', note: '７時 dibaca しちじ, 半 = 30 menit.' },
+  { reading: 'よじ', jp: '４時', choices: ['04.00', '07.00', '08.00'], answer: '04.00', note: 'Hati-hati: 4時 dibaca よじ (bukan よんじ).' },
+  { reading: 'くじ', jp: '９時', choices: ['06.00', '09.00', '10.00'], answer: '09.00', note: 'Hati-hati: 9時 dibaca くじ (bukan きゅうじ).' },
+  { reading: 'さんびゃく', jp: '３００', choices: ['300', '600', '800'], answer: '300', note: 'Perubahan bunyi khusus: さん + ひゃく → さんびゃく.' },
+  { reading: 'ろっぴゃくえん', jp: '６００円', choices: ['300 yen', '600 yen', '800 yen'], answer: '600 yen', note: 'ろく + ひゃく → ろっぴゃく.' },
+  { reading: 'はっせんえん', jp: '８,０００円', choices: ['3.000 yen', '8.000 yen', '1.800 yen'], answer: '8.000 yen', note: 'はち + せん → はっせん.' },
+  { reading: 'さんぜんはっぴゃくえん', jp: '３,８００円', choices: ['3.800 yen', '3.600 yen', '8.300 yen'], answer: '3.800 yen', note: 'Gabungan さんぜん (3.000) + はっぴゃく (800).' },
+  { reading: 'ごごよじじゅうごふん', jp: '午後４時１５分', choices: ['04.15', '16.15', '16.50'], answer: '16.15', note: '午後 = PM/sore, よじ = 4, じゅうごふん = 15 menit.' },
+  { reading: 'いっぷん', jp: '１分', choices: ['1 menit', '5 menit', '10 menit'], answer: '1 menit', note: 'いち + ふん berubah menjadi いっぷん.' },
+  { reading: 'じゅっぷん', jp: '１０分', choices: ['6 menit', '8 menit', '10 menit'], answer: '10 menit', note: 'じゅう + ふん → じゅっぷん (atau じっぷん).' },
+];

@@ -45,7 +45,7 @@ export function useSpeechSynthesis({ rate = 0.9 } = {}) {
         window.speechSynthesis.cancel();
         const u = new SpeechSynthesisUtterance(text);
         u.lang = 'ja-JP';
-        u.rate = Math.min(1.4, Math.max(0.5, customRate ?? rate));
+        u.rate = Math.min(1.4, Math.max(0.45, customRate ?? rate));
         const jaVoice = pickJapaneseVoice();
         if (jaVoice) u.voice = jaVoice;
         u.onstart = () => setIsSpeaking(true);

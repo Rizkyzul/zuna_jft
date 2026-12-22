@@ -25,12 +25,14 @@ import {
 } from '../data/curriculum.js';
 import { makeVocabKey, getTodayKey, isVocabDue } from '../lib/srs.js';
 import { StudyTimer } from '../components/StudyTimer.jsx';
+import { SpeechSpeedBar } from '../components/SpeechSpeedBar.jsx';
 import { SpeakAndCheck } from '../components/SpeakAndCheck.jsx';
 import { QuickTestWidget } from '../components/QuickTestWidget.jsx';
 
 export function LessonDay({
   data,
   tts,
+  onUpdateSettings,
   onToggleCheck,
   onSetDraft,
   onCompleteDay,
@@ -316,8 +318,15 @@ export function LessonDay({
         </div>
       </section>
 
-      {/* Built-in Study Block Timer */}
-      <StudyTimer />
+      {/* Built-in Study Block Timer & Speech Speed Control */}
+      <div className="space-y-2.5">
+        <StudyTimer />
+        <SpeechSpeedBar
+          rate={data.settings?.speechRate || 0.9}
+          onChangeRate={(speechRate) => onUpdateSettings?.({ speechRate })}
+          onTestSpeak={tts.speak}
+        />
+      </div>
 
       {/* ==================== FASE 1: SIANG ==================== */}
       {phase === 'siang' && (
@@ -550,6 +559,45 @@ export function LessonDay({
                 ))}
             </div>
 
+            {/* Pintasan Step Bekal Terkait */}
+            <div className="rounded-xl bg-amberwarm-50 dark:bg-amber-950/25 border border-amberwarm-200 dark:border-amber-900/60 p-3 flex flex-wrap items-center justify-between gap-2 text-xs">
+              <span className="font-bold text-amberwarm-700 dark:text-amber-300">
+                Butuh step dasar pendamping? Buka latihan terpandu:
+              </span>
+              <div className="flex flex-wrap gap-1.5">
+                {lesson.day <= 9 && (
+                  <Link
+                    to="/bekal?tab=katakana"
+                    className="px-2.5 py-1 rounded-lg bg-white dark:bg-paper-darkCard border border-amberwarm-200 dark:border-amber-800 font-bold text-amberwarm-700 dark:text-amber-300 hover:bg-amberwarm-100"
+                  >
+                    Step Katakana →
+                  </Link>
+                )}
+                <Link
+                  to="/bekal?tab=partikel"
+                  className="px-2.5 py-1 rounded-lg bg-white dark:bg-paper-darkCard border border-amberwarm-200 dark:border-amber-800 font-bold text-amberwarm-700 dark:text-amber-300 hover:bg-amberwarm-100"
+                >
+                  Step &amp; Kuis Partikel →
+                </Link>
+                {(lesson.day >= 7 || lesson.pattern?.includes('jumlah') || lesson.pattern?.includes('から')) && (
+                  <Link
+                    to="/bekal?tab=angka"
+                    className="px-2.5 py-1 rounded-lg bg-white dark:bg-paper-darkCard border border-amberwarm-200 dark:border-amber-800 font-bold text-amberwarm-700 dark:text-amber-300 hover:bg-amberwarm-100"
+                  >
+                    Step Angka &amp; Jam →
+                  </Link>
+                )}
+                {lesson.day >= 12 && (
+                  <Link
+                    to="/bekal?tab=katakerja"
+                    className="px-2.5 py-1 rounded-lg bg-white dark:bg-paper-darkCard border border-amberwarm-200 dark:border-amber-800 font-bold text-amberwarm-700 dark:text-amber-300 hover:bg-amberwarm-100"
+                  >
+                    Step Kata Kerja て/た/ない →
+                  </Link>
+                )}
+              </div>
+            </div>
+
             {/* Soal A & B */}
             <div className="grid gap-3 sm:grid-cols-2 pt-2">
               {[
@@ -614,6 +662,32 @@ export function LessonDay({
                 </h2>
               </div>
             </button>
+
+            {/* Panduan Ramah Pemula Cara Pakai IRODORI */}
+            <div className="rounded-xl bg-sky-50 dark:bg-sky-950/35 border border-sky-200 dark:border-sky-800 p-4 space-y-2.5 text-xs sm:text-sm">
+              <div className="font-extrabold text-sky-900 dark:text-sky-200">
+                Bingung membuka situs IRODORI? Ikuti 4 langkah mudah ini:
+              </div>
+              <ol className="space-y-1.5 text-slate-700 dark:text-slate-300 leading-relaxed list-decimal list-inside">
+                <li>
+                  <strong>Apa itu IRODORI?</strong> Buku &amp; audio belajar bahasa Jepang resmi <em>gratis</em> dari The Japan Foundation.
+                </li>
+                <li>
+                  Klik <strong>&ldquo;Versi Indonesia&rdquo;</strong> jika butuh terjemahan bahasa Indonesia → pilih tingkat{' '}
+                  <strong>{lesson.levelLabel}</strong> → cari <strong>Bab {lesson.chapterLabel}</strong>.
+                </li>
+                <li>
+                  Klik <strong>&ldquo;Soal Bab&rdquo;</strong> untuk melihat gambar/naskah soal (bila terbuka di halaman 1/sampul, gulir ke nomor halaman yang tertulis di tombol).
+                </li>
+                <li>
+                  Klik <strong>&ldquo;Audio Bab&rdquo;</strong> lalu cari tombol <strong>MP3</strong> sesuai kode merah di bawah. Di pemutar audio browser, kamu bisa tekan ikon ⋮ / kecepatan untuk memperlambat audio (mis. 0.75×).
+                </li>
+              </ol>
+              <div className="text-[11px] font-semibold text-sky-800/80 dark:text-sky-300/80 pt-1">
+                Arti kode buku: <strong>X</strong> = Pemula (A1) • <strong>Y</strong> = Dasar 1 (A2) • <strong>Z</strong> = Dasar 2 (A2).
+                Contoh <code>{lesson.level === 'pemula' ? 'X' : lesson.level === 'dasar1' ? 'Y' : 'Z'} {lesson.listening.blocks[0]?.audioCodes?.split(' ')[0] || '01-01'}</code> = Bab {lesson.listening.blocks[0]?.chapter || 1}, trek rekaman tersebut.
+              </div>
+            </div>
 
             <div className="space-y-3">
               {lesson.listening.blocks.map((b, idx) => (

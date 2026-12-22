@@ -12,9 +12,10 @@ import {
 import { ALL_VOCAB } from '../data/curriculum.js';
 import { getTodayKey, isVocabDue, isVocabMastered, checkSpeechOrTypedAnswer } from '../lib/srs.js';
 import { SpeakAndCheck } from '../components/SpeakAndCheck.jsx';
+import { SpeechSpeedBar } from '../components/SpeechSpeedBar.jsx';
 import { playDing, playWrongTone } from '../lib/soundEffects.js';
 
-export function VocabTrainer({ data, tts, onReviewVocab, onRecordVoice }) {
+export function VocabTrainer({ data, tts, onUpdateSettings, onReviewVocab, onRecordVoice }) {
   const [searchParams] = useSearchParams();
   const initialFilter = searchParams.get('filter') || 'all';
   const initialDay = searchParams.get('day') || '';
@@ -170,6 +171,13 @@ export function VocabTrainer({ data, tts, onReviewVocab, onRecordVoice }) {
             </button>
           ))}
         </div>
+
+        <SpeechSpeedBar
+          compact
+          rate={data.settings?.speechRate || 0.9}
+          onChangeRate={(speechRate) => onUpdateSettings?.({ speechRate })}
+          onTestSpeak={tts.speak}
+        />
       </div>
 
       {/* Empty State */}

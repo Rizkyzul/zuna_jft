@@ -24,8 +24,9 @@ import {
 } from '../data/ssw.js';
 import { getLevelStats } from '../data/curriculum.js';
 import { SpeakAndCheck } from '../components/SpeakAndCheck.jsx';
+import { SpeechSpeedBar } from '../components/SpeechSpeedBar.jsx';
 
-export function SswReadiness({ data, tts, onUpdateSsw, onToggleSswCheck, onRecordVoice }) {
+export function SswReadiness({ data, tts, onUpdateSettings, onUpdateSsw, onToggleSswCheck, onRecordVoice }) {
   const [tab, setTab] = useState('checklist'); // checklist | agri | food | phrases | links
   const [hideMeaning, setHideMeaning] = useState(false);
   const [revealed, setRevealed] = useState({});
@@ -307,6 +308,14 @@ export function SswReadiness({ data, tts, onUpdateSsw, onToggleSswCheck, onRecor
       )}
 
       {/* ==================== TAB 2 & 3: KOSAKATA BIDANG ==================== */}
+      {(tab === 'agri' || tab === 'food' || tab === 'phrases') && (
+        <SpeechSpeedBar
+          compact
+          rate={data.settings?.speechRate || 0.9}
+          onChangeRate={(speechRate) => onUpdateSettings?.({ speechRate })}
+          onTestSpeak={tts.speak}
+        />
+      )}
       {tab === 'agri' && renderVocabGrid(SSW_VOCAB_AGRI, 'agri')}
       {tab === 'food' && renderVocabGrid(SSW_VOCAB_FOOD, 'food')}
 
