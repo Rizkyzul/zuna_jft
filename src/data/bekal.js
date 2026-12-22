@@ -197,16 +197,6 @@ export const NUMBERS_DATA = {
     ['土曜日', 'どようび', 'Sabtu'],
     ['日曜日', 'にちようび', 'Minggu'],
   ],
-  drills: [
-    { jp: '７時半', reading: 'しちじはん', answer: '07.30' },
-    { jp: '３,８００円', reading: 'さんぜんはっぴゃくえん', answer: '3.800 yen' },
-    { jp: '午後４時１５分', reading: 'ごごよじじゅうごふん', answer: '16.15' },
-    { jp: '午前９時', reading: 'ごぜんくじ', answer: '09.00' },
-    { jp: '６００円', reading: 'ろっぴゃくえん', answer: '600 yen' },
-    { jp: '８,０００円', reading: 'はっせんえん', answer: '8.000 yen' },
-    { jp: '１０分', reading: 'じゅっぷん', answer: '10 menit' },
-    { jp: '１２時半', reading: 'じゅうにじはん', answer: '12.30' },
-  ],
 };
 
 export const PARTICLES_DATA = [

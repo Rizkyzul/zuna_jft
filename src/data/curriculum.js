@@ -42,10 +42,6 @@ export function getNextIncompleteDay(completedDays = {}) {
   return 65;
 }
 
-export function getWeekMeta(dayNum) {
-  return SCHEDULE_WEEKS.find((w) => w.days.includes(Number(dayNum))) || SCHEDULE_WEEKS[0];
-}
-
 export function getLevelStats(completedDays = {}) {
   const groups = {
     pemula: { label: 'Pemula (A1)', weeks: 'Pekan 1–4', done: 0, total: 20 },

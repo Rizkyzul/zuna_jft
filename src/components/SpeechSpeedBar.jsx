@@ -1,6 +1,6 @@
 import { Gauge, Volume2 } from 'lucide-react';
 
-export const SPEED_PRESETS = [
+const SPEED_PRESETS = [
   { rate: 0.5, label: '0.5×', title: 'Sangat pelan' },
   { rate: 0.65, label: '0.65×', title: 'Pelan' },
   { rate: 0.85, label: '0.85×', title: 'Santai' },

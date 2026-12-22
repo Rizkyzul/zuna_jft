@@ -1,8 +1,8 @@
 import { getTodayKey, updateDailyStreak, updateVocabSrs } from './srs.js';
 
-export const STORAGE_KEY = 'zuna-jft:v1';
+const STORAGE_KEY = 'zuna-jft:v1';
 
-export function getDefaultData() {
+function getDefaultData() {
   return {
     version: 1,
     settings: {

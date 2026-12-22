@@ -8,14 +8,10 @@ export function getTodayKey(date = new Date()) {
   return `${y}-${m}-${d}`;
 }
 
-export function addDaysKey(days, fromDate = new Date()) {
+function addDaysKey(days, fromDate = new Date()) {
   const dt = new Date(fromDate);
   dt.setDate(dt.getDate() + days);
   return getTodayKey(dt);
-}
-
-export function getDateKeyOffset(daysAgo = 0) {
-  return addDaysKey(-daysAgo);
 }
 
 export function makeVocabKey(day, jp) {
@@ -87,7 +83,7 @@ function parseLocalKey(dateKey) {
  * terdapat hari kerja (Sen–Jum) yang terlewat.
  * Sabtu & Minggu memang libur sesuai jadwal PDF, jadi TIDAK memutus streak!
  */
-export function hasMissedWeekday(prevKey, todayKey) {
+function hasMissedWeekday(prevKey, todayKey) {
   const start = parseLocalKey(prevKey);
   const end = parseLocalKey(todayKey);
   if (Number.isNaN(start.getTime()) || Number.isNaN(end.getTime())) return true;
@@ -158,7 +154,7 @@ export function getWeekRangeLabel(startDateIso, weekNum) {
   return `${a.shortLabel}–${b.shortLabel}`;
 }
 
-export function normalizeJpText(str = '') {
+function normalizeJpText(str = '') {
   return String(str)
     .toLowerCase()
     .replace(/[\s\u3000。、！？!?・.,'"「」『』（）()〜~]/g, '')
