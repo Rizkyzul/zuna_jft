@@ -1,0 +1,15 @@
+export const SCHEDULE_WEEKS = [
+  { week: 1, dateRange: '21–25 Des', level: 'pemula', levelLabel: 'Pemula', days: [1, 2, 3, 4, 5], testId: 'tes-1', testDay: 5 },
+  { week: 2, dateRange: '28 Des–1 Jan', level: 'pemula', levelLabel: 'Pemula', days: [6, 7, 8, 9, 10], testId: 'tes-2', testDay: 10 },
+  { week: 3, dateRange: '4–8 Jan', level: 'pemula', levelLabel: 'Pemula', days: [11, 12, 13, 14, 15], testId: 'tes-3', testDay: 15 },
+  { week: 4, dateRange: '11–15 Jan', level: 'pemula', levelLabel: 'Pemula', days: [16, 17, 18, 19, 20], testId: 'tes-4', testDay: 20 },
+  { week: 5, dateRange: '18–22 Jan', level: 'dasar1', levelLabel: 'Dasar 1', days: [21, 22, 23, 24, 25], testId: 'tes-5', testDay: 25 },
+  { week: 6, dateRange: '25–29 Jan', level: 'dasar1', levelLabel: 'Dasar 1', days: [26, 27, 28, 29, 30], testId: 'tes-6', testDay: 30 },
+  { week: 7, dateRange: '1–5 Feb', level: 'dasar1', levelLabel: 'Dasar 1', days: [31, 32, 33, 34, 35], testId: 'tes-7', testDay: 35 },
+  { week: 8, dateRange: '8–12 Feb', level: 'dasar1', levelLabel: 'Dasar 1', days: [36, 37, 38, 39, 40], testId: 'tes-8', testDay: 40 },
+  { week: 9, dateRange: '15–19 Feb', level: 'dasar2', levelLabel: 'Dasar 2', days: [41, 42, 43, 44, 45], testId: 'tes-9', testDay: 45 },
+  { week: 10, dateRange: '22–26 Feb', level: 'dasar2', levelLabel: 'Dasar 2', days: [46, 47, 48, 49, 50], testId: 'tes-10', testDay: 50 },
+  { week: 11, dateRange: '1–5 Mar', level: 'dasar2', levelLabel: 'Dasar 2', days: [51, 52, 53, 54, 55], testId: 'tes-11', testDay: 55 },
+  { week: 12, dateRange: '8–12 Mar', level: 'dasar2', levelLabel: 'Dasar 2', days: [56, 57, 58, 59, 60], testId: 'simulasi-1', testDay: 60 },
+  { week: 13, dateRange: '15–19 Mar', level: 'ulasan', levelLabel: 'Ulasan', days: [61, 62, 63, 64, 65], testId: 'simulasi-2', testDay: 65 },
+];
