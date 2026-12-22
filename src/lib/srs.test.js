@@ -16,6 +16,7 @@ import {
   updateVocabSrs,
 } from './srs.js';
 import { kanaToRomaji } from './romaji.js';
+import { splitAnswerAndReason, evaluateEssayAnswer } from './essayValidator.js';
 
 import {
   SSW_VOCAB_AGRI,
@@ -135,5 +136,60 @@ describe('SRS & answer helpers', () => {
     // Start date Mon 2026-12-21 -> Day 6 is Mon 2026-12-28 (skips Sat/Sun)
     expect(getStudyDateForDay('2026-12-21', 6).shortLabel).toBe('28 Des');
     expect(getWeekRangeLabel('2026-12-21', 1)).toBe('21 Des–25 Des');
+  });
+
+  it('validates essay A-D answers (JP, romaji, blanks, Indonesian) and extracts reasons', () => {
+    const split1 = splitAnswerAndReason('おはようございます。 Bentuk lengkap lebih sopan kepada atasan.');
+    expect(split1.coreAnswer).toBe('おはようございます。');
+    expect(split1.reason).toContain('lebih sopan');
+
+    const split2 = splitAnswerAndReason('すみません。ゆっくり おねがいします。ゆっくり berarti pelan-pelan.');
+    expect(split2.coreAnswer).toBe('すみません。ゆっくり おねがいします。');
+    expect(split2.reason).toContain('pelan-pelan');
+
+    // Romaji & Japanese exact
+    expect(
+      evaluateEssayAnswer({
+        keyLetter: 'A',
+        userInput: 'ohayou gozaimasu',
+        rawKey: 'おはようございます。 Bentuk lengkap lebih sopan kepada atasan.',
+      }).status
+    ).toBe('correct');
+
+    // Fill-in-the-blank particle answer
+    expect(
+      evaluateEssayAnswer({
+        keyLetter: 'A',
+        userInput: 'は',
+        rawKey: 'わたしは リズキです。は menandai topik.',
+        questionText: 'Lengkapi perkenalan. わたし ＿＿ リズキです。 Pilih は atau を.',
+      }).status
+    ).toBe('correct');
+
+    // Wrong answer still includes expected reason
+    const wrong = evaluateEssayAnswer({
+      keyLetter: 'A',
+      userInput: 'こんばんは',
+      rawKey: 'おはようございます。 Bentuk lengkap lebih sopan kepada atasan.',
+    });
+    expect(wrong.status).toBe('wrong');
+    expect(wrong.reason).toContain('lebih sopan');
+
+    // Indonesian synonym match for C/D
+    expect(
+      evaluateEssayAnswer({
+        keyLetter: 'C',
+        userInput: 'telur',
+        rawKey: 'たまご atau telur. たべません adalah bentuk negatif.',
+      }).status
+    ).toBe('correct');
+
+    expect(
+      evaluateEssayAnswer({
+        keyLetter: 'D',
+        userInput: 'ini roti',
+        rawKey: 'Ini roti. これ artinya ini.',
+      }).status
+    ).toBe('correct');
   });
 });
