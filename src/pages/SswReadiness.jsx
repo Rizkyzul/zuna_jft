@@ -25,6 +25,7 @@ import {
 import { getLevelStats } from '../data/curriculum.js';
 import { SpeakAndCheck } from '../components/SpeakAndCheck.jsx';
 import { SpeechSpeedBar } from '../components/SpeechSpeedBar.jsx';
+import { kanaToRomaji } from '../lib/romaji.js';
 
 export function SswReadiness({ data, tts, onUpdateSettings, onUpdateSsw, onToggleSswCheck, onRecordVoice }) {
   const [tab, setTab] = useState('checklist'); // checklist | agri | food | phrases | links
@@ -34,6 +35,7 @@ export function SswReadiness({ data, tts, onUpdateSettings, onUpdateSsw, onToggl
 
   const ssw = data.ssw || { track: 'both', checks: {}, targetJftDate: '', targetSkillDate: '' };
   const track = ssw.track || 'both';
+  const showRomaji = Boolean(data.settings?.showRomaji);
   const levelStats = useMemo(() => getLevelStats(data.completedDays), [data.completedDays]);
 
   const autoStatus = useMemo(
@@ -106,6 +108,11 @@ export function SswReadiness({ data, tts, onUpdateSettings, onUpdateSsw, onToggl
               <div className="min-w-0">
                 <div className="jp text-base font-extrabold text-sumi dark:text-slate-50">{v.jp}</div>
                 <div className="jp text-[11px] font-semibold text-pine-700 dark:text-pine-300">{v.reading}</div>
+                {showRomaji && (
+                  <div className="text-[10.5px] font-semibold text-amberwarm-700 dark:text-amber-300 italic">
+                    {kanaToRomaji(v.reading)}
+                  </div>
+                )}
                 <div className="text-xs text-slate-600 dark:text-slate-300 mt-1">
                   {masked ? 'Ketuk untuk lihat arti' : v.meaning}
                 </div>
@@ -314,6 +321,8 @@ export function SswReadiness({ data, tts, onUpdateSettings, onUpdateSsw, onToggl
           rate={data.settings?.speechRate || 0.9}
           onChangeRate={(speechRate) => onUpdateSettings?.({ speechRate })}
           onTestSpeak={tts.speak}
+          showRomaji={showRomaji}
+          onToggleRomaji={(val) => onUpdateSettings?.({ showRomaji: val })}
         />
       )}
       {tab === 'agri' && renderVocabGrid(SSW_VOCAB_AGRI, 'agri')}
@@ -333,6 +342,11 @@ export function SswReadiness({ data, tts, onUpdateSettings, onUpdateSsw, onToggl
             <div className="jp text-xs text-pine-200">
               {SSW_WORK_PHRASES[activePhraseIdx].reading}
             </div>
+            {showRomaji && (
+              <div className="text-xs font-semibold text-amber-200 italic">
+                {kanaToRomaji(SSW_WORK_PHRASES[activePhraseIdx].reading)}
+              </div>
+            )}
             <div className="text-sm text-slate-200">
               {SSW_WORK_PHRASES[activePhraseIdx].meaning}
             </div>

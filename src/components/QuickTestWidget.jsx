@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { Volume2, Eye, EyeOff, CheckCircle2, XCircle, RotateCcw } from 'lucide-react';
 import { playDing, playWrongTone } from '../lib/soundEffects.js';
 import { checkSpeechOrTypedAnswer, makeVocabKey } from '../lib/srs.js';
+import { JapaneseKeyboardHelp } from './JapaneseKeyboardHelp.jsx';
 
 export function QuickTestWidget({
   day,
@@ -77,7 +78,8 @@ export function QuickTestWidget({
             Tes Singkat 5 Kata (Target ≥ 4/5)
           </h3>
           <p className="text-xs text-slate-500 dark:text-slate-400">
-            Kata yang salah otomatis masuk jadwal ulang besok (+1), +3 hari, dan +7 hari.
+            Kata yang salah otomatis masuk jadwal ulang besok (+1), +3 hari, dan +7 hari.{' '}
+            {mode === 'type' && <JapaneseKeyboardHelp compact />}
           </p>
         </div>
 

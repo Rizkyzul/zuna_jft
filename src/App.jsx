@@ -52,7 +52,10 @@ export default function App() {
 
         <main id="main-content" className="flex-1 w-full px-3 sm:px-5 py-5 sm:py-7 safe-bottom">
           <Routes>
-            <Route path="/" element={<Home data={store.data} />} />
+            <Route
+              path="/"
+              element={<Home data={store.data} onUpdateSettings={store.updateSettings} />}
+            />
             <Route
               path="/hari/:day"
               element={

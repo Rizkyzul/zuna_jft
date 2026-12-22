@@ -12,10 +12,15 @@ import {
   VERB_RULES,
   VERB_TABLE,
   VERB_HOMOPHONE_NOTE,
+  ADJECTIVE_RULES,
+  ADJECTIVE_TABLE,
+  ADJECTIVE_QUIZ,
 } from '../data/bekal.js';
 import { OFFICIAL_RESOURCES } from '../data/curriculum.js';
 import { checkSpeechOrTypedAnswer } from '../lib/srs.js';
 import { SpeechSpeedBar } from '../components/SpeechSpeedBar.jsx';
+import { JapaneseKeyboardHelp } from '../components/JapaneseKeyboardHelp.jsx';
+import { kanaToRomaji } from '../lib/romaji.js';
 
 const ALL_KATA_PAIRS = KATAKANA_4DAYS.flatMap((g) => g.pairs);
 
@@ -50,6 +55,14 @@ export function Bekal({ data, tts, onUpdateSettings, onSaveKatakanaBest }) {
   const [partIdx, setPartIdx] = useState(0);
   const [partPicked, setPartPicked] = useState(null);
   const [partScore, setPartScore] = useState(0);
+
+  // Adjective interactive quiz
+  const [adjQuizOpen, setAdjQuizOpen] = useState(false);
+  const [adjIdx, setAdjIdx] = useState(0);
+  const [adjPicked, setAdjPicked] = useState(null);
+  const [adjScore, setAdjScore] = useState(0);
+  const [hideAdjCols, setHideAdjCols] = useState({ neg: false, past: false, te: false });
+  const showRomaji = Boolean(data.settings?.showRomaji);
 
   // Verb table hide columns
   const [hideVerbCols, setHideVerbCols] = useState({ te: false, ta: false, nai: false });
@@ -98,6 +111,7 @@ export function Bekal({ data, tts, onUpdateSettings, onSaveKatakanaBest }) {
       { id: 'angka', label: 'Angka & Waktu' },
       { id: 'partikel', label: 'Partikel & Pola' },
       { id: 'katakerja', label: 'Kata Kerja て/た/ない' },
+      { id: 'katasifat', label: 'Kata Sifat い/な' },
       { id: 'sumber', label: 'Sumber Resmi' },
     ],
     []
@@ -137,6 +151,8 @@ export function Bekal({ data, tts, onUpdateSettings, onSaveKatakanaBest }) {
           rate={data.settings?.speechRate || 0.9}
           onChangeRate={(speechRate) => onUpdateSettings?.({ speechRate })}
           onTestSpeak={tts.speak}
+          showRomaji={showRomaji}
+          onToggleRomaji={(val) => onUpdateSettings?.({ showRomaji: val })}
         />
       </div>
 
@@ -774,7 +790,8 @@ export function Bekal({ data, tts, onUpdateSettings, onSaveKatakanaBest }) {
                     </div>
                   ))}
                 </div>
-                <div className="flex justify-end gap-2">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <JapaneseKeyboardHelp compact />
                   {!verbResult ? (
                     <button
                       type="button"
@@ -841,6 +858,225 @@ export function Bekal({ data, tts, onUpdateSettings, onSaveKatakanaBest }) {
                 </table>
               </div>
             )}
+          </section>
+        </div>
+      )}
+
+      {/* ==================== TAB KATA SIFAT い/な ==================== */}
+      {tab === 'katasifat' && (
+        <div className="space-y-4">
+          <div className="rounded-2xl bg-pine-50 dark:bg-pine-950/35 border border-pine-200 dark:border-pine-800 p-4 flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <div className="text-sm font-extrabold text-pine-900 dark:text-pine-100">
+                Step Belajar Kata Sifat い &amp; な
+              </div>
+              <p className="text-xs text-pine-800/80 dark:text-pine-200/80">
+                1. Pahami aturan い vs な → 2. Latih tabel 12 kata (tutup kolom) → 3. Kuis perubahan (10 soal).
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => {
+                setAdjQuizOpen((o) => !o);
+                setAdjIdx(0);
+                setAdjPicked(null);
+                setAdjScore(0);
+              }}
+              className="px-3.5 py-2 rounded-xl bg-pine-600 hover:bg-pine-700 text-white text-xs font-bold"
+            >
+              {adjQuizOpen ? 'Tutup Kuis' : 'Step 3: Kuis Kata Sifat (10 Soal)'}
+            </button>
+          </div>
+
+          {adjQuizOpen && (
+            <div className="rounded-2xl bg-navy-900 text-white p-5 space-y-3 shadow-soft-dark">
+              {adjIdx < ADJECTIVE_QUIZ.length ? (
+                <>
+                  <div className="flex items-center justify-between text-xs font-bold text-pine-300">
+                    <span>Soal {adjIdx + 1} / {ADJECTIVE_QUIZ.length}</span>
+                    <span>Skor: {adjScore}</span>
+                  </div>
+                  <p className="jp text-base sm:text-lg font-extrabold text-center py-1">
+                    {ADJECTIVE_QUIZ[adjIdx].prompt}
+                  </p>
+                  <div className="grid sm:grid-cols-3 gap-2">
+                    {ADJECTIVE_QUIZ[adjIdx].choices.map((ch) => {
+                      const isAns = ch === ADJECTIVE_QUIZ[adjIdx].answer;
+                      const done = adjPicked !== null;
+                      return (
+                        <button
+                          key={ch}
+                          type="button"
+                          disabled={done}
+                          onClick={() => {
+                            setAdjPicked(ch);
+                            if (isAns) setAdjScore((s) => s + 1);
+                          }}
+                          className={`jp py-2.5 px-3 rounded-xl text-sm font-extrabold border transition-colors ${
+                            done && isAns
+                              ? 'bg-emerald-600 border-emerald-500 text-white'
+                              : done && adjPicked === ch
+                              ? 'bg-rose-600 border-rose-500 text-white'
+                              : 'bg-white/10 border-white/20 text-white hover:bg-white/20'
+                          }`}
+                        >
+                          {ch}
+                        </button>
+                      );
+                    })}
+                  </div>
+                  {adjPicked !== null && (
+                    <div className="rounded-lg bg-white/10 p-3 flex flex-wrap items-center justify-between gap-2 text-xs">
+                      <span className="jp">
+                        <strong>{ADJECTIVE_QUIZ[adjIdx].answer}:</strong> {ADJECTIVE_QUIZ[adjIdx].note}
+                      </span>
+                      <div className="flex gap-1.5">
+                        <button
+                          type="button"
+                          onClick={() => tts.speak(ADJECTIVE_QUIZ[adjIdx].answer, 0.55)}
+                          className="px-2.5 py-1.5 rounded-lg bg-white/15 font-bold inline-flex items-center gap-1"
+                        >
+                          <Volume2 className="w-3.5 h-3.5" /> Pelan
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setAdjIdx((i) => i + 1);
+                            setAdjPicked(null);
+                          }}
+                          className="px-3 py-1.5 rounded-lg bg-pine-500 font-bold"
+                        >
+                          Lanjut →
+                        </button>
+                      </div>
+                    </div>
+                  )}
+                </>
+              ) : (
+                <div className="text-center space-y-2 py-2">
+                  <div className="text-xl font-extrabold">Skor Akhir: {adjScore} / {ADJECTIVE_QUIZ.length}</div>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setAdjIdx(0);
+                      setAdjPicked(null);
+                      setAdjScore(0);
+                    }}
+                    className="px-4 py-2 rounded-xl bg-pine-500 text-xs font-bold"
+                  >
+                    Ulangi Kuis
+                  </button>
+                </div>
+              )}
+            </div>
+          )}
+
+          <div className="grid gap-3 md:grid-cols-2">
+            {ADJECTIVE_RULES.map((gr) => (
+              <div
+                key={gr.type}
+                className="rounded-2xl bg-white dark:bg-paper-darkCard border border-slate-200 dark:border-slate-800 p-4 shadow-soft space-y-2.5"
+              >
+                <div className="text-sm font-extrabold text-pine-700 dark:text-pine-300">{gr.type}</div>
+                <div className="space-y-1.5 text-xs">
+                  {gr.items.map((it) => (
+                    <div key={it.label} className="rounded-lg bg-slate-50 dark:bg-paper-darkElev p-2.5">
+                      <div className="font-extrabold text-sumi dark:text-slate-100">
+                        {it.label}: <span className="jp text-pine-700 dark:text-pine-300">{it.rule}</span>
+                      </div>
+                      <div className="jp text-slate-600 dark:text-slate-300 mt-0.5">{it.ex}</div>
+                    </div>
+                  ))}
+                </div>
+                <p className="text-[11px] font-semibold text-amberwarm-700 dark:text-amber-300">{gr.note}</p>
+              </div>
+            ))}
+          </div>
+
+          <section className="rounded-2xl bg-white dark:bg-paper-darkCard border border-slate-200 dark:border-slate-800 p-5 shadow-soft space-y-4">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h2 className="text-base font-extrabold">Step 2: Tabel 12 Kata Sifat Inti JFT</h2>
+              <div className="flex flex-wrap gap-1.5">
+                {[
+                  { key: 'neg', label: 'Negatif' },
+                  { key: 'past', label: 'Lampau' },
+                  { key: 'te', label: 'Sambung て/で' },
+                ].map((col) => (
+                  <button
+                    key={col.key}
+                    type="button"
+                    onClick={() => setHideAdjCols((p) => ({ ...p, [col.key]: !p[col.key] }))}
+                    className={`px-2.5 py-1.5 rounded-lg text-[11px] font-bold border ${
+                      hideAdjCols[col.key]
+                        ? 'bg-pine-600 text-white border-pine-600'
+                        : 'bg-slate-50 dark:bg-paper-darkElev border-slate-200 dark:border-slate-700'
+                    }`}
+                  >
+                    {hideAdjCols[col.key] ? `Buka ${col.label}` : `Tutup ${col.label}`}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div className="overflow-x-auto thin-scroll">
+              <table className="w-full min-w-[560px] text-sm">
+                <thead>
+                  <tr className="text-left text-xs font-bold uppercase text-slate-500 border-b border-slate-200 dark:border-slate-700">
+                    <th className="py-2 px-2">Dasar</th>
+                    <th className="py-2 px-2">Jenis</th>
+                    <th className="py-2 px-2">Negatif</th>
+                    <th className="py-2 px-2">Lampau</th>
+                    <th className="py-2 px-2">Sambung て/で</th>
+                  </tr>
+                </thead>
+                <tbody className="jp divide-y divide-slate-100 dark:divide-slate-800">
+                  {ADJECTIVE_TABLE.map((a) => (
+                    <tr key={a.base} className="hover:bg-slate-50 dark:hover:bg-paper-darkElev">
+                      <td className="py-2.5 px-2">
+                        <button
+                          type="button"
+                          onClick={() => tts.speak(a.reading)}
+                          className="text-left hover:text-pine-700"
+                        >
+                          <div className="font-extrabold">
+                            {a.base}{' '}
+                            <span className="font-normal text-xs text-pine-700 dark:text-pine-300">
+                              ({a.reading})
+                            </span>
+                          </div>
+                          {showRomaji && (
+                            <div className="font-sans text-[10.5px] italic text-amberwarm-700 dark:text-amber-300">
+                              {kanaToRomaji(a.reading)}
+                            </div>
+                          )}
+                          <div className="font-sans text-[11px] text-slate-400">{a.meaning}</div>
+                        </button>
+                      </td>
+                      <td className="py-2.5 px-2">
+                        <span
+                          className={`px-2 py-0.5 rounded text-xs font-extrabold ${
+                            a.type === 'い'
+                              ? 'bg-sky-50 text-sky-700 dark:bg-sky-950/60 dark:text-sky-300'
+                              : 'bg-amberwarm-100 text-amberwarm-700 dark:bg-amber-950/60 dark:text-amber-300'
+                          }`}
+                        >
+                          {a.type}
+                        </span>
+                      </td>
+                      <td className="py-2.5 px-2 font-semibold text-rose-700 dark:text-rose-300">
+                        {hideAdjCols.neg ? '••••' : a.neg}
+                      </td>
+                      <td className="py-2.5 px-2 font-semibold text-sky-700 dark:text-sky-300">
+                        {hideAdjCols.past ? '••••' : a.past}
+                      </td>
+                      <td className="py-2.5 px-2 font-semibold text-pine-700 dark:text-pine-300">
+                        {hideAdjCols.te ? '••••' : a.te}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           </section>
         </div>
       )}

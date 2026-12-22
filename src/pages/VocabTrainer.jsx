@@ -13,6 +13,8 @@ import { ALL_VOCAB } from '../data/curriculum.js';
 import { getTodayKey, isVocabDue, isVocabMastered, checkSpeechOrTypedAnswer } from '../lib/srs.js';
 import { SpeakAndCheck } from '../components/SpeakAndCheck.jsx';
 import { SpeechSpeedBar } from '../components/SpeechSpeedBar.jsx';
+import { JapaneseKeyboardHelp } from '../components/JapaneseKeyboardHelp.jsx';
+import { kanaToRomaji } from '../lib/romaji.js';
 import { playDing, playWrongTone } from '../lib/soundEffects.js';
 
 export function VocabTrainer({ data, tts, onUpdateSettings, onReviewVocab, onRecordVoice }) {
@@ -30,6 +32,7 @@ export function VocabTrainer({ data, tts, onUpdateSettings, onReviewVocab, onRec
   const [quizFeedback, setQuizFeedback] = useState(null);
 
   const today = getTodayKey();
+  const showRomaji = Boolean(data.settings?.showRomaji);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -177,6 +180,8 @@ export function VocabTrainer({ data, tts, onUpdateSettings, onReviewVocab, onRec
           rate={data.settings?.speechRate || 0.9}
           onChangeRate={(speechRate) => onUpdateSettings?.({ speechRate })}
           onTestSpeak={tts.speak}
+          showRomaji={showRomaji}
+          onToggleRomaji={(val) => onUpdateSettings?.({ showRomaji: val })}
         />
       </div>
 
@@ -223,6 +228,11 @@ export function VocabTrainer({ data, tts, onUpdateSettings, onReviewVocab, onRec
                     )}
                   </div>
                   <div className="text-xs text-slate-600 dark:text-slate-300 mt-0.5">{v.meaning}</div>
+                  {showRomaji && (
+                    <div className="text-[11px] font-semibold text-amberwarm-700 dark:text-amber-300 italic mt-0.5">
+                      {kanaToRomaji(v.reading || v.jp)}
+                    </div>
+                  )}
                 </div>
                 <button
                   type="button"
@@ -267,6 +277,11 @@ export function VocabTrainer({ data, tts, onUpdateSettings, onReviewVocab, onRec
                 <div className="text-base sm:text-lg font-semibold text-slate-700 dark:text-slate-200">
                   {activeCard.meaning}
                 </div>
+                {showRomaji && (
+                  <div className="text-xs font-semibold text-amberwarm-700 dark:text-amber-300 italic">
+                    {kanaToRomaji(activeCard.reading || activeCard.jp)}
+                  </div>
+                )}
               </div>
             ) : (
               <div className="mt-5 inline-flex items-center gap-1.5 text-xs font-bold text-slate-400">
@@ -317,9 +332,7 @@ export function VocabTrainer({ data, tts, onUpdateSettings, onReviewVocab, onRec
             <span>
               Soal {safeIdx + 1} / {filtered.length}
             </span>
-            <span>
-              {activeCard.levelLabel} • Hari {activeCard.day}
-            </span>
+            <JapaneseKeyboardHelp compact />
           </div>
 
           <div className="text-center py-3">

@@ -24,12 +24,15 @@ import {
   getNextIncompleteDay,
 } from '../data/curriculum.js';
 import { SCHEDULE_WEEKS } from '../data/bekal.js';
-import { getTodayKey, isVocabDue, isVocabMastered } from '../lib/srs.js';
+import { getTodayKey, getStudyDateForDay, getWeekRangeLabel, isVocabDue, isVocabMastered } from '../lib/srs.js';
+import { OnboardingBanner } from '../components/OnboardingBanner.jsx';
 
-export function Home({ data }) {
+export function Home({ data, onUpdateSettings }) {
   const navigate = useNavigate();
   const [patternTab, setPatternTab] = useState('pemula');
   const today = getTodayKey();
+  const startDate = data.settings?.startDate || '';
+  const showOnboarding = !data.settings?.onboardingDone;
 
   const completedCount = Object.keys(data.completedDays || {}).length;
   const pctDone = Math.round((completedCount / 65) * 100);
@@ -69,6 +72,15 @@ export function Home({ data }) {
 
   return (
     <div className="mx-auto max-w-6xl space-y-6">
+      {showOnboarding && (
+        <OnboardingBanner
+          settings={data.settings}
+          completedCount={completedCount}
+          nextDay={nextDay}
+          onSave={(patch) => onUpdateSettings?.(patch)}
+        />
+      )}
+
       {/* Hero Banner */}
       <section className="rounded-2xl overflow-hidden bg-navy-900 text-white shadow-soft-dark border border-navy-800">
         <div className="p-5 sm:p-7 grid gap-6 lg:grid-cols-[1.4fr_1fr] items-center">
@@ -319,16 +331,33 @@ export function Home({ data }) {
               Hari Ini Buka yang Mana? (13 Pekan • 65 Hari)
             </h2>
             <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5">
-              Senin–Kamis berisi materi (atau ulasan pada Pekan 13), Jumat berisi tes &amp; simulasi.
+              Senin–Kamis materi/ulasan, Jumat tes &amp; simulasi.{' '}
+              <strong className="text-pine-700 dark:text-pine-300">
+                Sabtu &amp; Minggu libur aman (streak tidak putus).
+              </strong>
             </p>
           </div>
-          <Link
-            to="/tes"
-            className="inline-flex items-center gap-1.5 text-xs font-bold text-vermilion-600 dark:text-vermilion-300 hover:underline"
-          >
-            <ClipboardCheck className="w-4 h-4" />
-            Lihat semua 13 tes &amp; simulasi →
-          </Link>
+          <div className="flex flex-wrap items-center gap-3">
+            <label className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-slate-50 dark:bg-paper-darkElev border border-slate-200 dark:border-slate-700 text-[11px] font-bold text-slate-600 dark:text-slate-300">
+              <span>Mulai:</span>
+              <input
+                id="calendar-start-date"
+                name="calendar-start-date"
+                type="date"
+                value={startDate}
+                onChange={(e) => onUpdateSettings?.({ startDate: e.target.value, onboardingDone: true })}
+                className="bg-transparent font-extrabold text-pine-700 dark:text-pine-300 outline-none"
+                title="Mengubah tanggal mulai tidak menghapus progres"
+              />
+            </label>
+            <Link
+              to="/tes"
+              className="inline-flex items-center gap-1.5 text-xs font-bold text-vermilion-600 dark:text-vermilion-300 hover:underline"
+            >
+              <ClipboardCheck className="w-4 h-4" />
+              Lihat semua 13 tes &amp; simulasi →
+            </Link>
+          </div>
         </div>
 
         <div className="mt-4 overflow-x-auto thin-scroll">
@@ -351,7 +380,7 @@ export function Home({ data }) {
                       Pekan {String(w.week).padStart(2, '0')}
                     </span>
                     <span className="ml-2 text-[11px] font-medium text-slate-500 dark:text-slate-400">
-                      {w.dateRange}
+                      {getWeekRangeLabel(startDate, w.week) || w.dateRange}
                     </span>
                     <span
                       className={`ml-2 inline-block px-1.5 py-0.5 rounded text-[10px] font-bold ${
@@ -379,12 +408,16 @@ export function Home({ data }) {
                       <td key={d} className="text-center">
                         <Link
                           to={target}
-                          title={
+                          title={`${
+                            getStudyDateForDay(startDate, d)?.fullLabel
+                              ? `${getStudyDateForDay(startDate, d).fullLabel} — `
+                              : ''
+                          }${
                             LESSON_BY_DAY.get(d)?.title ||
                             testObj?.title ||
                             REVIEW_BY_DAY.get(d)?.title ||
                             `Hari ${d}`
-                          }
+                          }`}
                           className={`relative flex flex-col items-center justify-center h-11 rounded-xl text-xs font-extrabold transition-all border ${
                             done || testScore
                               ? isFriday

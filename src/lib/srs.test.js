@@ -10,8 +10,12 @@ import {
 import {
   checkSpeechOrTypedAnswer,
   formatTimer,
+  getStudyDateForDay,
+  getWeekRangeLabel,
+  updateDailyStreak,
   updateVocabSrs,
 } from './srs.js';
+import { kanaToRomaji } from './romaji.js';
 
 import {
   SSW_VOCAB_AGRI,
@@ -19,7 +23,7 @@ import {
   SSW_WORK_PHRASES,
   SSW_OFFICIAL_LINKS,
 } from '../data/ssw.js';
-import { PARTICLE_QUIZ, NUMBER_QUIZ } from '../data/bekal.js';
+import { PARTICLE_QUIZ, NUMBER_QUIZ, ADJECTIVE_TABLE, ADJECTIVE_QUIZ } from '../data/bekal.js';
 
 describe('zuna JFT curriculum integrity', () => {
   it('contains all 48 lessons, 13 tests/simulations, and 4 week-13 reviews (65 days total)', () => {
@@ -104,5 +108,32 @@ describe('SRS & answer helpers', () => {
       expect(q.choices).toContain(q.answer);
       expect(q.reading).toBeTruthy();
     }
+    expect(ADJECTIVE_TABLE).toHaveLength(12);
+    expect(ADJECTIVE_QUIZ).toHaveLength(10);
+    for (const q of ADJECTIVE_QUIZ) {
+      expect(q.choices).toContain(q.answer);
+    }
+  });
+
+  it('converts hiragana and katakana to readable romaji', () => {
+    expect(kanaToRomaji('おはよう')).toBe('ohayou');
+    expect(kanaToRomaji('こんにちは')).toBe('konnichiwa');
+    expect(kanaToRomaji('コーヒー')).toBe('koohii');
+    expect(kanaToRomaji('チケット')).toBe('chiketto');
+    expect(kanaToRomaji('まってください')).toBe('mattekudasai');
+  });
+
+  it('preserves streak across Saturday and Sunday and shifts calendar dates skipping weekends', () => {
+    // 2026-12-25 = Friday, 2026-12-28 = Monday -> NO missed weekday!
+    const friStreak = { current: 5, best: 5, lastDate: '2026-12-25' };
+    expect(updateDailyStreak(friStreak, '2026-12-28').current).toBe(6);
+
+    // 2026-12-24 = Thursday, 2026-12-28 = Monday -> missed Friday -> resets to 1
+    const thuStreak = { current: 5, best: 5, lastDate: '2026-12-24' };
+    expect(updateDailyStreak(thuStreak, '2026-12-28').current).toBe(1);
+
+    // Start date Mon 2026-12-21 -> Day 6 is Mon 2026-12-28 (skips Sat/Sun)
+    expect(getStudyDateForDay('2026-12-21', 6).shortLabel).toBe('28 Des');
+    expect(getWeekRangeLabel('2026-12-21', 1)).toBe('21 Des–25 Des');
   });
 });

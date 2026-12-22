@@ -23,7 +23,8 @@ import {
   TEST_BY_DAY,
   getDayEntry,
 } from '../data/curriculum.js';
-import { makeVocabKey, getTodayKey, isVocabDue } from '../lib/srs.js';
+import { makeVocabKey, getTodayKey, getStudyDateForDay, isVocabDue } from '../lib/srs.js';
+import { kanaToRomaji } from '../lib/romaji.js';
 import { StudyTimer } from '../components/StudyTimer.jsx';
 import { SpeechSpeedBar } from '../components/SpeechSpeedBar.jsx';
 import { SpeakAndCheck } from '../components/SpeakAndCheck.jsx';
@@ -250,6 +251,8 @@ export function LessonDay({
   const draft = data.dayDrafts?.[lesson.day] || {};
   const isCompleted = Boolean(data.completedDays?.[lesson.day]);
   const showReadingDefault = data.settings?.showReading !== false;
+  const showRomaji = Boolean(data.settings?.showRomaji);
+  const dynamicDate = getStudyDateForDay(data.settings?.startDate, lesson.day);
   const dueSrsCount = useMemo(() => {
     const today = getTodayKey();
     return ALL_VOCAB.filter((v) => v.day < lesson.day && isVocabDue(data.vocabStats?.[v.id], today)).length;
@@ -270,7 +273,7 @@ export function LessonDay({
               {lesson.levelLabel} ({lesson.cefr}) • Bab {lesson.chapterLabel}
             </span>
             <span className="text-slate-300">
-              Hari {lesson.day} • {lesson.dayName}, {lesson.dateLabel}
+              Hari {lesson.day} • {dynamicDate ? dynamicDate.fullLabel : `${lesson.dayName}, ${lesson.dateLabel}`}
             </span>
           </div>
           {isCompleted && (
@@ -325,6 +328,8 @@ export function LessonDay({
           rate={data.settings?.speechRate || 0.9}
           onChangeRate={(speechRate) => onUpdateSettings?.({ speechRate })}
           onTestSpeak={tts.speak}
+          showRomaji={showRomaji}
+          onToggleRomaji={(val) => onUpdateSettings?.({ showRomaji: val })}
         />
       </div>
 
@@ -458,6 +463,11 @@ export function LessonDay({
                       <div className="text-xs font-medium text-slate-600 dark:text-slate-300 mt-0.5">
                         {hideMeaning ? 'Ketuk untuk lihat arti' : v.meaning}
                       </div>
+                      {showRomaji && !hideJp && !hideMeaning && (
+                        <div className="text-[11px] font-semibold text-amberwarm-700 dark:text-amber-300 mt-0.5 italic">
+                          {kanaToRomaji(v.reading || v.jp)}
+                        </div>
+                      )}
                     </div>
 
                     <div className="flex items-center gap-1 shrink-0">
@@ -593,6 +603,14 @@ export function LessonDay({
                     className="px-2.5 py-1 rounded-lg bg-white dark:bg-paper-darkCard border border-amberwarm-200 dark:border-amber-800 font-bold text-amberwarm-700 dark:text-amber-300 hover:bg-amberwarm-100"
                   >
                     Step Kata Kerja て/た/ない →
+                  </Link>
+                )}
+                {lesson.day >= 23 && (
+                  <Link
+                    to="/bekal?tab=katasifat"
+                    className="px-2.5 py-1 rounded-lg bg-white dark:bg-paper-darkCard border border-amberwarm-200 dark:border-amber-800 font-bold text-amberwarm-700 dark:text-amber-300 hover:bg-amberwarm-100"
+                  >
+                    Step Kata Sifat い/な →
                   </Link>
                 )}
               </div>
@@ -857,6 +875,11 @@ export function LessonDay({
               <div className="jp text-xl sm:text-2xl font-bold tracking-wide">
                 {lesson.writing.sentenceJp}
               </div>
+              {showRomaji && (
+                <div className="text-xs font-semibold text-amber-200 italic">
+                  {kanaToRomaji(lesson.writing.sentenceJp)}
+                </div>
+              )}
               <SpeakAndCheck
                 targetJp={lesson.writing.sentenceJp}
                 targetReading={lesson.writing.sentenceJp}

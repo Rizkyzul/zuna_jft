@@ -107,7 +107,28 @@ export function SettingsPanel({ open, settings, onUpdate, onClose, onTestSpeak }
           </button>
         </div>
 
-        {/* Toggle Furigana / Bacaan & Efek Suara */}
+        {/* Tanggal Mulai Belajar */}
+        <div className="space-y-1.5">
+          <label
+            htmlFor="settings-start-date"
+            className="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400"
+          >
+            Tanggal Mulai Belajar
+          </label>
+          <input
+            id="settings-start-date"
+            name="settings-start-date"
+            type="date"
+            value={settings.startDate || ''}
+            onChange={(e) => onUpdate({ startDate: e.target.value, onboardingDone: true })}
+            className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-paper-darkElev text-sm font-bold"
+          />
+          <p className="text-[11px] text-slate-500 dark:text-slate-400">
+            Mengubah tanggal mulai hanya menyesuaikan label kalender — <strong>progresmu tidak dihapus</strong>.
+          </p>
+        </div>
+
+        {/* Toggle Furigana / Bacaan, Romaji & Efek Suara */}
         <div className="space-y-2.5 pt-1">
           <label className="flex items-center justify-between p-3 rounded-xl bg-slate-50 dark:bg-paper-darkElev cursor-pointer">
             <span>
@@ -119,9 +140,30 @@ export function SettingsPanel({ open, settings, onUpdate, onClose, onTestSpeak }
               </span>
             </span>
             <input
+              id="settings-show-reading"
+              name="settings-show-reading"
               type="checkbox"
               checked={settings.showReading !== false}
               onChange={(e) => onUpdate({ showReading: e.target.checked })}
+              className="w-5 h-5 accent-pine-600"
+            />
+          </label>
+
+          <label className="flex items-center justify-between p-3 rounded-xl bg-slate-50 dark:bg-paper-darkElev cursor-pointer">
+            <span>
+              <span className="block text-sm font-bold text-sumi dark:text-slate-100">
+                Tampilkan Romaji Sementara
+              </span>
+              <span className="block text-xs text-slate-500 dark:text-slate-400">
+                Bantuan baca latin untuk pemula (matikan bila sudah lancar)
+              </span>
+            </span>
+            <input
+              id="settings-show-romaji"
+              name="settings-show-romaji"
+              type="checkbox"
+              checked={Boolean(settings.showRomaji)}
+              onChange={(e) => onUpdate({ showRomaji: e.target.checked })}
               className="w-5 h-5 accent-pine-600"
             />
           </label>
@@ -136,6 +178,8 @@ export function SettingsPanel({ open, settings, onUpdate, onClose, onTestSpeak }
               </span>
             </span>
             <input
+              id="settings-sound-enabled"
+              name="settings-sound-enabled"
               type="checkbox"
               checked={settings.soundEnabled !== false}
               onChange={(e) => onUpdate({ soundEnabled: e.target.checked })}

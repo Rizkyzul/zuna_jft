@@ -7,7 +7,14 @@ export const SPEED_PRESETS = [
   { rate: 1.0, label: '1.0×', title: 'Normal' },
 ];
 
-export function SpeechSpeedBar({ rate = 0.9, onChangeRate, onTestSpeak, compact = false }) {
+export function SpeechSpeedBar({
+  rate = 0.9,
+  onChangeRate,
+  onTestSpeak,
+  showRomaji,
+  onToggleRomaji,
+  compact = false,
+}) {
   const current = Number(rate) || 0.9;
 
   return (
@@ -59,6 +66,21 @@ export function SpeechSpeedBar({ rate = 0.9, onChangeRate, onTestSpeak, compact 
           aria-label="Atur kecepatan suara Jepang"
           className="w-20 sm:w-24 accent-pine-600"
         />
+
+        {onToggleRomaji && (
+          <button
+            type="button"
+            onClick={() => onToggleRomaji(!showRomaji)}
+            className={`px-2.5 py-1 rounded-lg text-[11px] font-bold border transition-colors ${
+              showRomaji
+                ? 'bg-amberwarm-600 text-white border-amberwarm-600'
+                : 'bg-slate-50 dark:bg-paper-darkElev text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700'
+            }`}
+            title="Tampilkan atau sembunyikan panduan baca Latin (Romaji)"
+          >
+            Romaji: {showRomaji ? 'ON' : 'OFF'}
+          </button>
+        )}
 
         {onTestSpeak && (
           <button

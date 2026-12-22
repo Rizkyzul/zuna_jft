@@ -7,10 +7,13 @@ export function getDefaultData() {
     version: 1,
     settings: {
       theme: 'system', // 'light' | 'dark' | 'system'
-      speechRate: 0.9,
+      speechRate: 0.85,
       speechLang: 'ja-JP',
       showReading: true,
+      showRomaji: false,
       soundEnabled: true,
+      startDate: '', // YYYY-MM-DD — mengubah tanggal ini TIDAK menghapus progres!
+      onboardingDone: false,
     },
     completedDays: {}, // { [dayNum]: { completedAt, quickTestScore, quickTestTotal } }
     dayChecks: {}, // { [dayNum]: { step1: bool, step2: bool, step3: bool, step4: bool, step5: bool, step6: bool, review1: bool, review2: bool } }
