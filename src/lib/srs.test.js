@@ -191,5 +191,71 @@ describe('SRS & answer helpers', () => {
         rawKey: 'Ini roti. これ artinya ini.',
       }).status
     ).toBe('correct');
+
+    // Regression: mixed JP + Indonesian keys (Hari 3 C screenshot case & others!)
+    expect(
+      evaluateEssayAnswer({
+        keyLetter: 'C',
+        userInput: 'rina dari thailand',
+        rawKey: 'リナ berasal dari タイ, yaitu Thailand.',
+      }).status
+    ).toBe('correct');
+
+    expect(
+      evaluateEssayAnswer({
+        keyLetter: 'C',
+        userInput: 'kakak laki-laki',
+        rawKey: 'Kakak laki-laki penutur, あに.',
+      }).status
+    ).toBe('correct');
+
+    expect(
+      evaluateEssayAnswer({
+        keyLetter: 'C',
+        userInput: 'ani',
+        rawKey: 'Kakak laki-laki penutur, あに.',
+      }).status
+    ).toBe('correct');
+
+    expect(
+      evaluateEssayAnswer({
+        keyLetter: 'C',
+        userInput: '1500 yen',
+        rawKey: '1.500 yen. ２まいで menunjukkan harga untuk dua potong.',
+      }).status
+    ).toBe('correct');
+
+    expect(
+      evaluateEssayAnswer({
+        keyLetter: 'C',
+        userInput: 'pintu utara',
+        rawKey: 'Pintu utara, 北口. Pintu selatan adalah pintu keluar.',
+      }).status
+    ).toBe('correct');
+
+    expect(
+      evaluateEssayAnswer({
+        keyLetter: 'C',
+        userInput: 'b',
+        rawKey: 'B. Ringan dan mudah dibawa, 軽くて持ち運びやすい.',
+      }).status
+    ).toBe('correct');
+
+    expect(
+      evaluateEssayAnswer({
+        keyLetter: 'C',
+        userInput: 'bulan depan',
+        rawKey: 'Bulan depan, 来月. Minggu depan ia ingin bersantai di rumah.',
+      }).status
+    ).toBe('correct');
+
+    // Still catches wrong answer on Hari 3 C
+    expect(
+      evaluateEssayAnswer({
+        keyLetter: 'C',
+        userInput: 'ali dari indonesia',
+        rawKey: 'リナ berasal dari タイ, yaitu Thailand.',
+      }).status
+    ).toBe('wrong');
   });
 });

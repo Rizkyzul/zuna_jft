@@ -1,24 +1,49 @@
 import { kanaToRomaji } from './romaji.js';
 
 const hasJp = (s = '') => /[\u3040-\u30ff\u3400-\u4dbf\u4e00-\u9fff]/.test(s);
+const hasLatin = (s = '') => /[a-zA-Z]{2,}/.test(s);
+
+const ID_STOPWORDS = new Set([
+  'atau', 'dan', 'yang', 'di', 'ke', 'dari', 'pada', 'saat', 'dengan', 'untuk',
+  'adalah', 'ialah', 'yaitu', 'bisa', 'sudah', 'akan', 'juga', 'lagi', 'nya',
+  'tolong', 'beri', 'saya', 'kamu', 'dia', 'ia', 'mereka', 'dalam', 'sebagai',
+  'sedang', 'masih', 'lebih', 'itu', 'ini', 'bila', 'jika', 'berasal', 'penutur',
+  'menjadi', 'oleh', 'karena', 'bahwa', 'tersebut', 'nya', 'saja', 'secara',
+]);
+
+function normalizeNumbers(str = '') {
+  return String(str).replace(/(\d)[.,](\d{3})\b/g, '$1$2');
+}
 
 function cleanCore(str = '') {
-  return String(str)
+  return normalizeNumbers(str)
     .toLowerCase()
     .replace(/[\s\u3000。、！？!?・….,'"「」『』（）()〜~ー\-]/g, '')
     .trim();
 }
 
-function tokenizeId(str = '') {
-  const stop = new Set(['atau', 'dan', 'yang', 'di', 'ke', 'dari', 'pada', 'saat', 'dengan', 'untuk', 'adalah', 'ialah', 'yaitu', 'bisa', 'sudah', 'akan', 'juga', 'lagi', 'nya', 'tolong', 'beri', 'saya', 'kamu', 'dia', 'ia', 'mereka', 'dalam', 'sebagai', 'sedang', 'masih', 'lebih', 'itu', 'ini', 'bila', 'jika']);
-  const tokens = String(str)
+function expandTokenVariants(token = '') {
+  const clean = normalizeNumbers(token).toLowerCase().trim();
+  if (!clean) return [];
+  const variants = new Set([clean]);
+  if (hasJp(clean)) {
+    const rom = cleanCore(kanaToRomaji(clean));
+    if (rom) variants.add(rom);
+  }
+  return Array.from(variants);
+}
+
+function tokenizeMixed(str = '', keepStopwordsIfEmpty = true) {
+  const raw = normalizeNumbers(str)
     .toLowerCase()
     .replace(/[^a-z0-9\u3040-\u30ff\u3400-\u4dbf\u4e00-\u9fff\s]/g, ' ')
     .split(/\s+/)
     .map((t) => t.trim())
-    .filter((t) => t.length >= 2);
-  const meaningful = tokens.filter((t) => !stop.has(t));
-  return meaningful.length > 0 ? meaningful : tokens;
+    .filter((t) => t.length >= 1 && (t.length >= 2 || /\d/.test(t) || hasJp(t)));
+
+  const filtered = raw.filter((t) => !ID_STOPWORDS.has(t));
+  if (filtered.length > 0) return filtered;
+  return keepStopwordsIfEmpty ? raw : [];
 }
 
 /**
@@ -34,29 +59,38 @@ export function splitAnswerAndReason(rawKey = '') {
   const text = String(rawKey || '').trim();
   if (!text) return { coreAnswer: '', reason: '' };
 
-  // Jika ada kalimat Jepang di awal diikuti kalimat penjelasan berbahasa Indonesia:
-  // Cari titik Jepang/Latin terakhir sebelum kata penjelasan huruf Latin muncul.
-  const sentences = text.match(/[^。.!?]+[。.!?…]*|.+$/g)?.map((s) => s.trim()).filter(Boolean) || [text];
+  // Jangan memotong angka ribuan (1.500) atau jam (14.15)
+  const sentences =
+    text
+      .split(/(?<=[。.!?…])\s+(?=[A-Z0-9\uFF10-\uFF19\u3040-\u30ff\u3400-\u4dbf\u4e00-\u9fff])|(?<=。)(?=[\u3040-\u30ff\u3400-\u4dbf\u4e00-\u9fff])/)
+      .map((s) => s.trim())
+      .filter(Boolean);
 
   if (sentences.length <= 1) {
     return { coreAnswer: text, reason: '' };
   }
 
-  // Untuk kunci yang dimulai dengan kalimat Jepang (Soal A/B dan sebagian C):
-  // Gabungkan semua kalimat Jepang berturut-turut sebagai jawaban inti,
-  // lalu sisanya sebagai alasan.
-  if (hasJp(sentences[0]) && !/^[A-Za-z]/.test(sentences[0])) {
-    // Cek kasus "たまご atau telur. たべません adalah bentuk negatif."
-    if (/\s+atau\s+/i.test(sentences[0])) {
-      return {
-        coreAnswer: sentences[0],
-        reason: sentences.slice(1).join(' '),
-      };
-    }
+  // Kasus khusus: "たまご atau telur. たべません adalah bentuk negatif."
+  if (hasJp(sentences[0]) && /\s+atau\s+/i.test(sentences[0])) {
+    return {
+      coreAnswer: sentences[0],
+      reason: sentences.slice(1).join(' '),
+    };
+  }
+
+  // Jika kalimat pertama adalah pilihan huruf tunggal seperti "B. Ringan dan mudah dibawa, ..."
+  if (/^[ABC]\.$/.test(sentences[0]) && sentences.length >= 2) {
+    return {
+      coreAnswer: `${sentences[0]} ${sentences[1]}`,
+      reason: sentences.slice(2).join(' '),
+    };
+  }
+
+  // Kunci yang dimulai dengan kalimat Jepang murni (Soal A/B)
+  if (hasJp(sentences[0]) && !hasLatin(sentences[0])) {
     let splitIdx = 1;
     while (splitIdx < sentences.length) {
       const s = sentences[splitIdx];
-      // Kalimat dianggap bagian dari jawaban inti jika dominan Jepang & tidak ada kata Indonesia panjang
       const latinWords = s.match(/[a-zA-Z]{4,}/g) || [];
       if (hasJp(s) && latinWords.length === 0) {
         splitIdx += 1;
@@ -70,7 +104,7 @@ export function splitAnswerAndReason(rawKey = '') {
     };
   }
 
-  // Kunci berbahasa Indonesia (umumnya Soal C & D):
+  // Kunci berbahasa Indonesia atau campuran JP+ID (umumnya Soal C & D)
   return {
     coreAnswer: sentences[0],
     reason: sentences.slice(1).join(' '),
@@ -109,6 +143,54 @@ function extractBlankTargets(questionText = '', coreAnswer = '') {
   return [];
 }
 
+/**
+ * Ubah kunci campuran seperti:
+ *   "リナ berasal dari タイ, yaitu Thailand."
+ * menjadi grup konsep (setiap grup cukup dipenuhi oleh salah satu aliasnya!):
+ *   [ ["リナ", "rina"], ["タイ", "tai", "thailand"] ]
+ *
+ * Dan kasus gloss seperti:
+ *   "Pintu utara, 北口." -> salah satu bagian sudah dianggap benar!
+ */
+function buildRequiredGroups(coreAnswer = '') {
+  const text = coreAnswer.replace(/[。.!?]+$/g, '').trim();
+
+  // Kasus "X, yaitu Y" -> gabungkan token JP sebelum ", yaitu" dengan padanan ID setelahnya
+  const yaituMatch = text.match(/^(.*?)(\S+)\s*,\s*yaitu\s+(.+)$/i);
+  if (yaituMatch) {
+    const beforePart = yaituMatch[1].trim();
+    const jpWord = yaituMatch[2].trim();
+    const idWord = yaituMatch[3].trim();
+    const groups = [];
+    for (const tok of tokenizeMixed(beforePart, false)) {
+      groups.push(expandTokenVariants(tok));
+    }
+    const aliasGroup = new Set([
+      ...expandTokenVariants(jpWord),
+      ...tokenizeMixed(idWord, true).flatMap((t) => expandTokenVariants(t)),
+    ]);
+    if (aliasGroup.size > 0) groups.push(Array.from(aliasGroup));
+    return groups;
+  }
+
+  // Kasus "Indonesia, 日本語" (koma yang diikuti gloss Jepang) -> cukup penuhi sisi Indonesianya
+  const commaGloss = text.match(/^([^,]+),\s*([\u3040-\u30ff\u3400-\u4dbf\u4e00-\u9fff\s]+)$/);
+  if (commaGloss && hasLatin(commaGloss[1])) {
+    return tokenizeMixed(commaGloss[1], true).map((t) => expandTokenVariants(t));
+  }
+
+  // Default: setiap token bermakna menjadi satu grup varian (JP + romaji)
+  return tokenizeMixed(text, true).map((t) => expandTokenVariants(t));
+}
+
+function tokenMatchesVariant(userVariants = [], variant = '') {
+  return userVariants.some(
+    (uv) =>
+      uv === variant ||
+      (uv.length >= 3 && variant.length >= 3 && (uv.includes(variant) || variant.includes(uv)))
+  );
+}
+
 export function evaluateEssayAnswer({ keyLetter = 'A', userInput = '', rawKey = '', questionText = '' }) {
   const trimmed = String(userInput || '').trim();
   const { coreAnswer, reason } = splitAnswerAndReason(rawKey);
@@ -133,12 +215,23 @@ export function evaluateEssayAnswer({ keyLetter = 'A', userInput = '', rawKey = 
   const ansNorm = cleanCore(coreAnswer);
   const ansRomaji = cleanCore(kanaToRomaji(coreAnswer));
 
-  // Pecah alternatif bila mengandung "atau" (contoh: "たまご atau telur" / "森さん atau Mori")
+  // Pecah alternatif eksplisit bila mengandung "atau", koma gloss, atau "/"
   const altParts = coreAnswer
     .replace(/[。.!?]+$/g, '')
     .split(/\s+atau\s+|,\s*|\s*\/\s*/i)
     .map((p) => p.trim())
     .filter(Boolean);
+
+  // Untuk kunci seperti "B. Ringan dan mudah dibawa, 軽くて持ち運びやすい." -> huruf pilihan di depan juga diterima
+  const choiceLetterMatch = coreAnswer.match(/^([ABC])\.\s+/);
+  if (choiceLetterMatch && userNorm === choiceLetterMatch[1].toLowerCase()) {
+    return {
+      status: 'correct',
+      coreAnswer,
+      reason: fallbackReason,
+      feedback: 'Benar! Pilihanmu tepat.',
+    };
+  }
 
   // 1. Cek kecocokan penuh (JP / Latin / Romaji)
   const exactMatch =
@@ -147,7 +240,10 @@ export function evaluateEssayAnswer({ keyLetter = 'A', userInput = '', rawKey = 
     altParts.some((p) => {
       const pNorm = cleanCore(p);
       const pRom = cleanCore(kanaToRomaji(p));
-      return userNorm === pNorm || (pRom && userNorm === pRom);
+      return (
+        (pNorm.length >= 2 && userNorm === pNorm) ||
+        (pRom.length >= 2 && userNorm === pRom)
+      );
     });
 
   if (exactMatch) {
@@ -175,12 +271,21 @@ export function evaluateEssayAnswer({ keyLetter = 'A', userInput = '', rawKey = 
     };
   }
 
-  // 3. Cek kecocokan substring yang cukup kuat (untuk JP pendek / salah satu alternatif)
+  // 3. Cek kecocokan substring yang kuat (untuk JP pendek / salah satu alternatif)
   if (
-    (ansNorm.length >= 2 && userNorm.length >= 2 && (userNorm.includes(ansNorm) || (ansNorm.includes(userNorm) && userNorm.length >= Math.max(2, Math.floor(ansNorm.length * 0.7))))) ||
+    (ansNorm.length >= 2 &&
+      userNorm.length >= 2 &&
+      (userNorm.includes(ansNorm) ||
+        (ansNorm.includes(userNorm) && userNorm.length >= Math.max(2, Math.floor(ansNorm.length * 0.7))))) ||
     altParts.some((p) => {
       const pNorm = cleanCore(p);
-      return pNorm.length >= 2 && (userNorm.includes(pNorm) || (pNorm.includes(userNorm) && userNorm.length >= Math.max(3, Math.floor(pNorm.length * 0.7))));
+      const pRom = cleanCore(kanaToRomaji(p));
+      return (
+        (pNorm.length >= 2 &&
+          (userNorm.includes(pNorm) ||
+            (pNorm.includes(userNorm) && userNorm.length >= Math.max(3, Math.floor(pNorm.length * 0.7))))) ||
+        (pRom.length >= 3 && userNorm.includes(pRom) && userNorm.length >= pRom.length)
+      );
     })
   ) {
     return {
@@ -191,23 +296,24 @@ export function evaluateEssayAnswer({ keyLetter = 'A', userInput = '', rawKey = 
     };
   }
 
-  // 4. Cek kesamaan kata kunci bahasa Indonesia (Soal C & D)
-  const expectedTokens = tokenizeId(coreAnswer);
-  const userTokens = tokenizeId(trimmed);
-  if (expectedTokens.length > 0 && userTokens.length > 0 && !hasJp(coreAnswer)) {
+  // 4. Cek kesamaan konsep campuran JP + Romaji + Indonesia (memperbaiki bug "rina dari thailand"!)
+  const requiredGroups = buildRequiredGroups(coreAnswer);
+  const userTokens = tokenizeMixed(trimmed, true);
+  const userVariants = userTokens.flatMap((t) => expandTokenVariants(t));
+  if (requiredGroups.length > 0 && userVariants.length > 0) {
     let matched = 0;
-    for (const et of expectedTokens) {
-      if (userTokens.some((ut) => ut === et || ut.includes(et) || (ut.length >= 4 && et.includes(ut)))) {
+    for (const group of requiredGroups) {
+      if (group.some((variant) => tokenMatchesVariant(userVariants, variant))) {
         matched += 1;
       }
     }
-    const ratio = matched / expectedTokens.length;
+    const ratio = matched / requiredGroups.length;
     if (ratio >= 0.75) {
       return {
         status: 'correct',
         coreAnswer,
         reason: fallbackReason,
-        feedback: 'Benar! Arti jawabanmu sudah sesuai.',
+        feedback: 'Benar! Inti jawabanmu sudah tepat.',
       };
     }
     if (ratio >= 0.4) {
@@ -220,11 +326,9 @@ export function evaluateEssayAnswer({ keyLetter = 'A', userInput = '', rawKey = 
     }
   }
 
-  // 5. Jika mirip secara romaji (mis. beda 1-2 karakter atau ada spasi/partikel beda)
+  // 5. Fallback kemiripan romaji
   if (ansRomaji.length >= 4 && userNorm.length >= 3) {
-    const overlap =
-      ansRomaji.includes(userNorm) || userNorm.includes(ansRomaji);
-    if (overlap) {
+    if (ansRomaji.includes(userNorm) || userNorm.includes(ansRomaji)) {
       return {
         status: 'partial',
         coreAnswer,
