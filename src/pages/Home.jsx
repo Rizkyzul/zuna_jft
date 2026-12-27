@@ -45,6 +45,7 @@ export function Home({ data, onUpdateSettings }) {
   const navigate = useNavigate();
   const [patternTab, setPatternTab] = useState('pemula');
   const [mood, setMood] = useState(() => (data.settings?.theme === 'light' ? 'sunrise' : 'night'));
+  const enable3D = data.settings?.enable3D !== false;
   const today = getTodayKey();
   const startDate = data.settings?.startDate || '';
   const showOnboarding = !data.settings?.onboardingDone;
@@ -99,9 +100,21 @@ export function Home({ data, onUpdateSettings }) {
       {/* 3D Mount Fuji Hero Banner */}
       <section className="relative rounded-3xl overflow-hidden text-white shadow-2xl border border-white/15 bg-[#0b1228]">
         <div className="absolute inset-0 z-0">
-          <Suspense fallback={<div className="w-full h-full bg-gradient-to-b from-[#070b1a] via-[#1b2449] to-[#d9695a]" />}>
-            <FujiScene3D mood={mood} />
-          </Suspense>
+          {enable3D ? (
+            <Suspense fallback={<div className="w-full h-full bg-gradient-to-b from-[#070b1a] via-[#1b2449] to-[#d9695a]" />}>
+              <FujiScene3D mood={mood} />
+            </Suspense>
+          ) : (
+            <div
+              className={`w-full h-full ${
+                mood === 'sunrise'
+                  ? 'bg-gradient-to-b from-[#4a88c7] via-[#8ec2eb] to-[#ffd5de]'
+                  : mood === 'sunset'
+                  ? 'bg-gradient-to-b from-[#1f1130] via-[#7d2a49] to-[#f29559]'
+                  : 'bg-gradient-to-b from-[#070b1a] via-[#131d3d] to-[#2a2d5a]'
+              }`}
+            />
+          )}
         </div>
         <div
           className="absolute inset-0 z-10 pointer-events-none"
@@ -115,22 +128,36 @@ export function Home({ data, onUpdateSettings }) {
         <div className="relative z-20 px-5 sm:px-7 pt-4 flex flex-wrap items-center justify-between gap-2 pointer-events-none">
           <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full glass-fuji bg-black/35 border border-white/20 text-[10.5px] font-bold">
             <Move className="w-3 h-3 text-amber-300" />
-            Geser Fuji 3D
+            {enable3D ? 'Geser Fuji 3D' : 'Mode Hemat 2D'}
           </span>
-          <div className="inline-flex p-0.5 rounded-full glass-fuji bg-black/35 border border-white/20 gap-0.5 pointer-events-auto">
-            {FUJI_MOODS.map(({ id, label, icon: Icon }) => (
-              <button
-                key={id}
-                type="button"
-                onClick={() => setMood(id)}
-                className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10.5px] font-bold transition-all ${
-                  mood === id ? 'bg-white text-slate-900' : 'text-white/85 hover:text-white'
-                }`}
-              >
-                <Icon className="w-3 h-3" />
-                {label}
-              </button>
-            ))}
+          <div className="flex items-center gap-1.5 pointer-events-auto">
+            <button
+              type="button"
+              onClick={() => onUpdateSettings?.({ enable3D: !enable3D })}
+              className={`px-2.5 py-1 rounded-full glass-fuji border text-[10.5px] font-bold ${
+                enable3D
+                  ? 'bg-black/35 border-white/25 text-amber-200'
+                  : 'bg-white/20 border-white/30 text-white'
+              }`}
+              title="Matikan 3D untuk hemat baterai"
+            >
+              3D: {enable3D ? 'ON' : 'OFF'}
+            </button>
+            <div className="inline-flex p-0.5 rounded-full glass-fuji bg-black/35 border border-white/20 gap-0.5">
+              {FUJI_MOODS.map(({ id, label, icon: Icon }) => (
+                <button
+                  key={id}
+                  type="button"
+                  onClick={() => setMood(id)}
+                  className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10.5px] font-bold transition-all ${
+                    mood === id ? 'bg-white text-slate-900' : 'text-white/85 hover:text-white'
+                  }`}
+                >
+                  <Icon className="w-3 h-3" />
+                  {label}
+                </button>
+              ))}
+            </div>
           </div>
         </div>
 

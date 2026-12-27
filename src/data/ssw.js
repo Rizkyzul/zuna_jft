@@ -184,6 +184,57 @@ export const SSW_WORK_PHRASES = [
   },
 ];
 
+export const SSW_VOCAB_EXTRA_SECTORS = [
+  {
+    id: 'kaigo',
+    label: 'Perawat Lansia (Kaigo / 介護)',
+    items: [
+      { jp: '介護', reading: 'かいご', meaning: 'perawatan lansia' },
+      { jp: '利用者', reading: 'りようしゃ', meaning: 'penghuni / pasien panti' },
+      { jp: '車いす', reading: 'くるまいす', meaning: 'kursi roda' },
+      { jp: '入浴', reading: 'にゅうよく', meaning: 'mandi (bantuan mandi)' },
+      { jp: '食事介助', reading: 'しょくじかいじょ', meaning: 'bantuan makan' },
+      { jp: 'おむつ交換', reading: 'おむつこうかん', meaning: 'ganti popok' },
+      { jp: '血圧', reading: 'けつあつ', meaning: 'tekanan darah' },
+      { jp: '転倒', reading: 'てんとう', meaning: 'terjatuh' },
+      { jp: '夜勤', reading: 'やきん', meaning: 'shift malam' },
+      { jp: '声かけ', reading: 'こえかけ', meaning: 'menyapa sebelum membantu' },
+    ],
+  },
+  {
+    id: 'restoran',
+    label: 'Restoran (Gaishoku / 外食)',
+    items: [
+      { jp: '接客', reading: 'せっきゃく', meaning: 'melayani tamu' },
+      { jp: '注文', reading: 'ちゅうもん', meaning: 'pesanan' },
+      { jp: 'お会計', reading: 'おかいけい', meaning: 'pembayaran / bill' },
+      { jp: '予約', reading: 'よやく', meaning: 'reservasi' },
+      { jp: '満席', reading: 'まんせき', meaning: 'tempat duduk penuh' },
+      { jp: 'アレルギー', reading: 'あれるぎー', meaning: 'alergi makanan' },
+      { jp: 'お冷や', reading: 'おひや', meaning: 'air putih dingin' },
+      { jp: '持ち帰り', reading: 'もちかえり', meaning: 'bungkus / takeaway' },
+      { jp: '厨房', reading: 'ちゅうぼう', meaning: 'dapur restoran' },
+      { jp: '片付け', reading: 'かたづけ', meaning: 'membereskan meja' },
+    ],
+  },
+  {
+    id: 'hotel',
+    label: 'Perhotelan (Shukuhaku / 宿泊)',
+    items: [
+      { jp: '客室', reading: 'きゃくしつ', meaning: 'kamar tamu' },
+      { jp: 'フロント', reading: 'ふろんと', meaning: 'resepsionis' },
+      { jp: 'ベッドメイキング', reading: 'べっどめいきんぐ', meaning: 'merapikan tempat tidur' },
+      { jp: 'アメニティ', reading: 'あめにてぃ', meaning: 'perlengkapan kamar' },
+      { jp: 'タオル', reading: 'たおる', meaning: 'handuk' },
+      { jp: '忘れ物', reading: 'わすれもの', meaning: 'barang tertinggal' },
+      { jp: 'チェックイン', reading: 'ちぇっくいん', meaning: 'check-in' },
+      { jp: 'チェックアウト', reading: 'ちぇっくあうと', meaning: 'check-out' },
+      { jp: '領収書', reading: 'りょうしゅうしょ', meaning: 'kuitansi resmi' },
+      { jp: 'ご案内', reading: 'ごあんない', meaning: 'mengantar / memandu tamu' },
+    ],
+  },
+];
+
 export const SSW_OFFICIAL_LINKS = [
   {
     badge: 'Pengolahan Makanan • ID',

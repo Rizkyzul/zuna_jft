@@ -19,6 +19,7 @@ import {
   SSW_CHECKLIST_GROUPS,
   SSW_VOCAB_AGRI,
   SSW_VOCAB_FOOD,
+  SSW_VOCAB_EXTRA_SECTORS,
   SSW_WORK_PHRASES,
   SSW_OFFICIAL_LINKS,
 } from '../data/ssw.js';
@@ -76,7 +77,7 @@ export function SswReadiness({ data, tts, onUpdateSettings, onUpdateSsw, onToggl
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
-          20 istilah inti kerja lapangan &amp; ujian. Ketuk ikon suara untuk mendengar pelafalan.
+          {items.length} istilah inti kerja lapangan &amp; ujian. Ketuk ikon suara untuk mendengar pelafalan.
         </p>
         <button
           type="button"
@@ -218,7 +219,8 @@ export function SswReadiness({ data, tts, onUpdateSettings, onUpdateSsw, onToggl
         {[
           { id: 'checklist', label: 'Roadmap & Checklist', icon: CheckCircle2 },
           { id: 'agri', label: 'Kosakata Pertanian (20)', icon: Sprout },
-          { id: 'food', label: 'Kosakata Makanan (20)', icon: UtensilsCrossed },
+          { id: 'food', label: 'Makanan (20)', icon: UtensilsCrossed },
+          { id: 'extra', label: 'Kaigo/Hotel/Resto (30)', icon: Briefcase },
           { id: 'phrases', label: 'Hou-Ren-So & Wawancara', icon: MessageSquareQuote },
           { id: 'links', label: 'Buku Teks Resmi', icon: ExternalLink },
         ].map(({ id, label, icon: Icon }) => (
@@ -327,6 +329,16 @@ export function SswReadiness({ data, tts, onUpdateSettings, onUpdateSsw, onToggl
       )}
       {tab === 'agri' && renderVocabGrid(SSW_VOCAB_AGRI, 'agri')}
       {tab === 'food' && renderVocabGrid(SSW_VOCAB_FOOD, 'food')}
+      {tab === 'extra' && (
+        <div className="space-y-5">
+          {SSW_VOCAB_EXTRA_SECTORS.map((sec) => (
+            <section key={sec.id} className="space-y-3">
+              <h2 className="text-base font-extrabold text-sumi dark:text-slate-100">{sec.label}</h2>
+              {renderVocabGrid(sec.items, sec.id)}
+            </section>
+          ))}
+        </div>
+      )}
 
       {/* ==================== TAB 4: HOU-REN-SO & WAWANCARA ==================== */}
       {tab === 'phrases' && (
