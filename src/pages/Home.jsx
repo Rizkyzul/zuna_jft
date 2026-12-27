@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { lazy, Suspense, useMemo, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import {
   ArrowRight,
@@ -13,6 +13,10 @@ import {
   Target,
   Award,
   Volume2,
+  Moon,
+  Sunset,
+  Sunrise,
+  Move,
 } from 'lucide-react';
 import {
   ALL_VOCAB,
@@ -27,9 +31,20 @@ import { SCHEDULE_WEEKS } from '../data/bekal.js';
 import { getTodayKey, getStudyDateForDay, getWeekRangeLabel, isVocabDue, isVocabMastered } from '../lib/srs.js';
 import { OnboardingBanner } from '../components/OnboardingBanner.jsx';
 
+const FujiScene3D = lazy(() =>
+  import('../components/FujiScene3D.jsx').then((m) => ({ default: m.FujiScene3D }))
+);
+
+const FUJI_MOODS = [
+  { id: 'night', label: 'Malam', icon: Moon },
+  { id: 'sunset', label: 'Senja', icon: Sunset },
+  { id: 'sunrise', label: 'Pagi', icon: Sunrise },
+];
+
 export function Home({ data, onUpdateSettings }) {
   const navigate = useNavigate();
   const [patternTab, setPatternTab] = useState('pemula');
+  const [mood, setMood] = useState(() => (data.settings?.theme === 'light' ? 'sunrise' : 'night'));
   const today = getTodayKey();
   const startDate = data.settings?.startDate || '';
   const showOnboarding = !data.settings?.onboardingDone;
@@ -81,35 +96,72 @@ export function Home({ data, onUpdateSettings }) {
         />
       )}
 
-      {/* Hero Banner */}
-      <section className="rounded-2xl overflow-hidden bg-navy-900 text-white shadow-soft-dark border border-navy-800">
-        <div className="p-5 sm:p-7 grid gap-6 lg:grid-cols-[1.4fr_1fr] items-center">
-          <div className="space-y-4">
+      {/* 3D Mount Fuji Hero Banner */}
+      <section className="relative rounded-3xl overflow-hidden text-white shadow-2xl border border-white/15 bg-[#0b1228]">
+        <div className="absolute inset-0 z-0">
+          <Suspense fallback={<div className="w-full h-full bg-gradient-to-b from-[#070b1a] via-[#1b2449] to-[#d9695a]" />}>
+            <FujiScene3D mood={mood} />
+          </Suspense>
+        </div>
+        <div
+          className="absolute inset-0 z-10 pointer-events-none"
+          style={{
+            background:
+              'linear-gradient(100deg, rgba(8,12,26,0.86) 0%, rgba(8,12,26,0.52) 55%, rgba(8,12,26,0.28) 100%)',
+          }}
+        />
+
+        {/* Top bar */}
+        <div className="relative z-20 px-5 sm:px-7 pt-4 flex flex-wrap items-center justify-between gap-2 pointer-events-none">
+          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full glass-fuji bg-black/35 border border-white/20 text-[10.5px] font-bold">
+            <Move className="w-3 h-3 text-amber-300" />
+            Geser Fuji 3D
+          </span>
+          <div className="inline-flex p-0.5 rounded-full glass-fuji bg-black/35 border border-white/20 gap-0.5 pointer-events-auto">
+            {FUJI_MOODS.map(({ id, label, icon: Icon }) => (
+              <button
+                key={id}
+                type="button"
+                onClick={() => setMood(id)}
+                className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10.5px] font-bold transition-all ${
+                  mood === id ? 'bg-white text-slate-900' : 'text-white/85 hover:text-white'
+                }`}
+              >
+                <Icon className="w-3 h-3" />
+                {label}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div className="relative z-20 p-5 sm:p-7 grid gap-6 lg:grid-cols-[1.4fr_1fr] items-center pointer-events-none">
+          <div className="space-y-4 pointer-events-auto">
             <div className="flex flex-wrap items-center gap-2 text-xs font-bold">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-pine-600/30 border border-pine-400/30 text-pine-200">
-                <Sparkles className="w-3.5 h-3.5" />
+              <span className="hanko-seal px-2 py-0.5 rounded text-[10px] font-bold">実戦</span>
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full glass-fuji bg-black/30 border border-white/20 text-rose-100">
+                <Sparkles className="w-3.5 h-3.5 text-amber-300" />
                 13 Pekan • 65 Hari • A1 → JFT-Basic A2
               </span>
-              <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white/10 text-amber-200">
-                <Flame className="w-3.5 h-3.5 text-vermilion-400" />
+              <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full glass-fuji bg-black/30 border border-white/20 text-amber-200">
+                <Flame className="w-3.5 h-3.5 text-rose-400" />
                 {data.streak?.current || 0} hari streak
               </span>
             </div>
 
             <div>
-              <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight leading-tight">
+              <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight leading-tight drop-shadow">
                 Lanjutkan dari HiraKata hingga{' '}
-                <span className="text-pine-300">Siap JFT-Basic A2</span>
+                <span className="text-amber-300">Siap JFT-Basic A2</span>
               </h1>
-              <p className="mt-2 text-sm text-slate-300 leading-relaxed max-w-xl">
+              <p className="mt-2 text-sm text-white/85 leading-relaxed max-w-xl drop-shadow">
                 Rencana mandiri terstruktur berbasis kurikulum IRODORI: Pemula (A1), Dasar 1 (A2),
                 Dasar 2 (A2), ditambah Pekan 13 ulasan &amp; 2 simulasi penuh 48 soal.
               </p>
             </div>
 
-            <div className="rounded-xl bg-white/5 border border-white/10 p-3.5 flex flex-wrap items-center justify-between gap-3">
+            <div className="rounded-xl glass-fuji bg-black/35 border border-white/20 p-3.5 flex flex-wrap items-center justify-between gap-3">
               <div className="min-w-0">
-                <div className="text-[11px] font-bold uppercase tracking-wider text-pine-300">
+                <div className="text-[11px] font-bold uppercase tracking-wider text-amber-300">
                   Target Berikutnya • Hari {nextDay}
                 </div>
                 <div className="text-sm font-bold text-white truncate mt-0.5">{nextLabel}</div>
@@ -117,7 +169,7 @@ export function Home({ data, onUpdateSettings }) {
               <button
                 type="button"
                 onClick={() => navigate(nextTest ? `/tes/${nextTest.id}` : `/hari/${nextDay}`)}
-                className="shrink-0 inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-pine-500 hover:bg-pine-400 text-white font-bold text-sm transition-colors"
+                className="shrink-0 inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#C9352B] hover:bg-[#dc3f34] text-white font-bold text-sm transition-colors shadow-lg"
               >
                 <span>{nextTest ? `Mulai ${nextTest.title}` : `Buka Hari ${nextDay}`}</span>
                 <ArrowRight className="w-4 h-4" />
@@ -126,8 +178,8 @@ export function Home({ data, onUpdateSettings }) {
           </div>
 
           {/* Right Summary Metrics */}
-          <div className="grid grid-cols-2 gap-3">
-            <div className="rounded-xl bg-white/5 border border-white/10 p-4">
+          <div className="grid grid-cols-2 gap-3 pointer-events-auto">
+            <div className="rounded-xl glass-fuji bg-black/35 border border-white/20 p-4">
               <div className="text-xs font-semibold text-slate-300 flex items-center gap-1.5">
                 <CheckCircle2 className="w-4 h-4 text-pine-300" />
                 Progres 65 Hari
@@ -144,8 +196,8 @@ export function Home({ data, onUpdateSettings }) {
               </div>
             </div>
 
-            <div className="rounded-xl bg-white/5 border border-white/10 p-4">
-              <div className="text-xs font-semibold text-slate-300 flex items-center gap-1.5">
+            <div className="rounded-xl glass-fuji bg-black/35 border border-white/20 p-4">
+              <div className="text-xs font-semibold text-slate-200 flex items-center gap-1.5">
                 <Layers className="w-4 h-4 text-amber-300" />
                 Kosakata SRS
               </div>
@@ -161,8 +213,8 @@ export function Home({ data, onUpdateSettings }) {
               </Link>
             </div>
 
-            <div className="rounded-xl bg-white/5 border border-white/10 p-4">
-              <div className="text-xs font-semibold text-slate-300 flex items-center gap-1.5">
+            <div className="rounded-xl glass-fuji bg-black/35 border border-white/20 p-4">
+              <div className="text-xs font-semibold text-slate-200 flex items-center gap-1.5">
                 <Volume2 className="w-4 h-4 text-sky-300" />
                 Katakana 4 Hari
               </div>
@@ -178,9 +230,9 @@ export function Home({ data, onUpdateSettings }) {
               </Link>
             </div>
 
-            <div className="rounded-xl bg-white/5 border border-white/10 p-4">
-              <div className="text-xs font-semibold text-slate-300 flex items-center gap-1.5">
-                <Award className="w-4 h-4 text-vermilion-400" />
+            <div className="rounded-xl glass-fuji bg-black/35 border border-white/20 p-4">
+              <div className="text-xs font-semibold text-slate-200 flex items-center gap-1.5">
+                <Award className="w-4 h-4 text-rose-300" />
                 Simulasi Akhir
               </div>
               <div className="mt-2 text-lg font-extrabold tabular-nums leading-tight">
@@ -285,6 +337,14 @@ export function Home({ data, onUpdateSettings }) {
               className="px-3.5 py-2 rounded-xl bg-vermilion-500 hover:bg-vermilion-600 text-white text-xs font-bold transition-colors"
             >
               Ulang Kana di zuna HiraKata ↗
+            </a>
+            <a
+              href="https://zuna-jlpt.vercel.app/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="px-3.5 py-2 rounded-xl bg-[#C9352B] hover:bg-[#dc3f34] text-white text-xs font-bold transition-colors"
+            >
+              Lanjut N5–N1 di zuna JLPT ↗
             </a>
           </div>
         </div>

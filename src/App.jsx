@@ -27,7 +27,7 @@ export default function App() {
 
   return (
     <BrowserRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
-      <div className="min-h-[100dvh] flex flex-col bg-paper-light dark:bg-paper-dark text-sumi dark:text-slate-100">
+      <div className="min-h-[100dvh] flex flex-col text-sumi dark:text-[#F4F1EC]">
         <a
           href="#main-content"
           className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:px-4 focus:py-2 focus:rounded-xl focus:bg-pine-600 focus:text-white focus:font-bold"
@@ -134,15 +134,24 @@ export default function App() {
           </Routes>
         </main>
 
-        <footer className="py-4 px-4 text-center text-[11px] font-medium text-slate-400 dark:text-slate-500 border-t border-slate-200/70 dark:border-slate-800/70">
-          zuna JFT · Kurikulum 13 Pekan (65 Hari) A1 → JFT-Basic A2 ·{' '}
+        <footer className="py-4 px-4 text-center text-[11px] font-medium text-slate-500 dark:text-[#A6B0CE] border-t border-slate-200/70 dark:border-[#27345A]">
+          zuna JFT · Tema Gunung Fuji · A1 → JFT-Basic A2 &amp; SSW ·{' '}
           <a
             href="https://zuna-hirakata.vercel.app/"
             target="_blank"
             rel="noopener noreferrer"
-            className="font-bold text-vermilion-500 hover:underline"
+            className="font-bold text-rose-500 dark:text-rose-300 hover:underline"
           >
             zuna HiraKata ↗
+          </a>{' '}
+          ·{' '}
+          <a
+            href="https://zuna-jlpt.vercel.app/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-bold text-amber-600 dark:text-amber-300 hover:underline"
+          >
+            zuna JLPT (N5–N1) ↗
           </a>
         </footer>
 

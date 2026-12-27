@@ -14,6 +14,7 @@ import { getTodayKey, isVocabDue, isVocabMastered, checkSpeechOrTypedAnswer } fr
 import { SpeakAndCheck } from '../components/SpeakAndCheck.jsx';
 import { SpeechSpeedBar } from '../components/SpeechSpeedBar.jsx';
 import { JapaneseKeyboardHelp } from '../components/JapaneseKeyboardHelp.jsx';
+import { JftCustomVocabQuiz } from '../components/JftCustomVocabQuiz.jsx';
 import { kanaToRomaji } from '../lib/romaji.js';
 import { playDing, playWrongTone } from '../lib/soundEffects.js';
 
@@ -95,6 +96,7 @@ export function VocabTrainer({ data, tts, onUpdateSettings, onReviewVocab, onRec
             {[
               { id: 'list', label: 'Daftar' },
               { id: 'flashcard', label: 'Flashcard' },
+              { id: 'mcq', label: 'Kuis Bebas' },
               { id: 'quiz', label: 'Uji Ketik & Suara' },
             ].map((t) => (
               <button
@@ -323,6 +325,17 @@ export function VocabTrainer({ data, tts, onUpdateSettings, onReviewVocab, onRec
             </div>
           )}
         </div>
+      )}
+
+      {/* MCQ CUSTOM QUIZ VIEW */}
+      {tab === 'mcq' && (
+        <JftCustomVocabQuiz
+          pool={filtered}
+          allPool={ALL_VOCAB}
+          soundEnabled={data.settings?.soundEnabled}
+          tts={tts}
+          onReviewVocab={onReviewVocab}
+        />
       )}
 
       {/* VOICE & TYPE QUIZ VIEW */}

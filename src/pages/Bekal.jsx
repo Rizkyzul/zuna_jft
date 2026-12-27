@@ -6,6 +6,7 @@ import { ParticlesTab } from '../components/bekal/ParticlesTab.jsx';
 import { VerbsTab } from '../components/bekal/VerbsTab.jsx';
 import { AdjectivesTab } from '../components/bekal/AdjectivesTab.jsx';
 import { SourcesTab } from '../components/bekal/SourcesTab.jsx';
+import { DailyPhrasesTab } from '../components/bekal/DailyPhrasesTab.jsx';
 
 const TABS = [
   { id: 'katakana', label: 'Katakana (4 Hari)' },
@@ -13,6 +14,7 @@ const TABS = [
   { id: 'partikel', label: 'Partikel & Pola' },
   { id: 'katakerja', label: 'Kata Kerja て/た/ない' },
   { id: 'katasifat', label: 'Kata Sifat い/な' },
+  { id: 'frasa', label: 'Frasa Harian & Darurat' },
   { id: 'sumber', label: 'Sumber Resmi' },
 ];
 
@@ -71,6 +73,7 @@ export function Bekal({ data, tts, onUpdateSettings, onSaveKatakanaBest }) {
       {tab === 'partikel' && <ParticlesTab tts={tts} />}
       {tab === 'katakerja' && <VerbsTab tts={tts} />}
       {tab === 'katasifat' && <AdjectivesTab showRomaji={showRomaji} tts={tts} />}
+      {tab === 'frasa' && <DailyPhrasesTab showRomaji={showRomaji} tts={tts} />}
       {tab === 'sumber' && <SourcesTab />}
     </div>
   );

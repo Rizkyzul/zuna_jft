@@ -5,7 +5,7 @@ export function SettingsPanel({ open, settings, onUpdate, onClose, onTestSpeak }
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-slate-900/50 backdrop-blur-xs p-0 sm:p-4"
+      className="fixed inset-0 z-50 flex justify-end bg-black/50 glass-fuji"
       role="dialog"
       aria-modal="true"
       aria-labelledby="settings-title"
@@ -13,11 +13,18 @@ export function SettingsPanel({ open, settings, onUpdate, onClose, onTestSpeak }
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="w-full sm:max-w-md rounded-t-3xl sm:rounded-2xl bg-white dark:bg-paper-darkCard border border-slate-200 dark:border-slate-800 shadow-2xl p-5 space-y-5 animate-slide-up">
+      <div className="w-full max-w-sm h-full flex flex-col bg-white dark:bg-[#11182D] border-l border-slate-200 dark:border-[#27345A] shadow-2xl overflow-y-auto">
+        <div className="h-1.5 bg-gradient-to-r from-[#8f1f18] via-[#d93e32] to-[#f48f58] shrink-0" />
+        <div className="p-5 space-y-5">
         <div className="flex items-center justify-between">
-          <h2 id="settings-title" className="text-lg font-extrabold text-sumi dark:text-slate-50">
-            Pengaturan Belajar
-          </h2>
+          <div className="flex items-center gap-2.5">
+            <span className="hanko-seal w-8 h-8 rounded-lg text-sm font-bold inline-flex items-center justify-center">
+              設
+            </span>
+            <h2 id="settings-title" className="text-base font-extrabold text-sumi dark:text-slate-50">
+              Pengaturan Meja Fuji
+            </h2>
+          </div>
           <button
             type="button"
             onClick={onClose}
@@ -191,10 +198,11 @@ export function SettingsPanel({ open, settings, onUpdate, onClose, onTestSpeak }
         <button
           type="button"
           onClick={onClose}
-          className="w-full py-3 rounded-xl bg-pine-600 hover:bg-pine-700 text-white font-bold text-sm transition-colors"
+          className="w-full py-3 rounded-xl bg-[#C9352B] hover:bg-[#dc3f34] text-white font-bold text-sm transition-colors"
         >
-          Selesai
+          Simpan &amp; Tutup
         </button>
+        </div>
       </div>
     </div>
   );
