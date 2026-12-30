@@ -121,7 +121,7 @@ export function useAppStore() {
     setData((prev) => ({
       ...prev,
       ssw: {
-        ...(prev.ssw || { track: 'both', checks: {}, targetJftDate: '', targetSkillDate: '' }),
+        ...(prev.ssw || { track: 'agriculture', checks: {}, targetJftDate: '', targetSkillDate: '' }),
         ...(typeof patch === 'function' ? patch(prev.ssw || {}) : patch),
       },
     }));
@@ -129,7 +129,7 @@ export function useAppStore() {
 
   const toggleSswCheck = useCallback((itemId) => {
     setData((prev) => {
-      const cur = prev.ssw || { track: 'both', checks: {}, targetJftDate: '', targetSkillDate: '' };
+      const cur = prev.ssw || { track: 'agriculture', checks: {}, targetJftDate: '', targetSkillDate: '' };
       return markActivity({
         ...prev,
         ssw: {

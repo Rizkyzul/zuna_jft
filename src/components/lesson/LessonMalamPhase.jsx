@@ -264,7 +264,7 @@ export function LessonMalamPhase({
               if (e.key === 'Enter') onCheckEssay('d');
             }}
             placeholder="Arti kalimat D menurutmu…"
-            className="flex-1 min-w-[200px] rounded-xl bg-slate-50 dark:bg-paper-darkElev border border-slate-200 dark:border-slate-700 px-3 py-2 text-sm"
+            className="w-full sm:flex-1 sm:min-w-[200px] rounded-xl bg-slate-50 dark:bg-paper-darkElev border border-slate-200 dark:border-slate-700 px-3 py-2 text-sm"
           />
           <button
             type="button"

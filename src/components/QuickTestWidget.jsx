@@ -230,7 +230,7 @@ export function QuickTestWidget({
                     disabled={result !== undefined}
                     onChange={(e) => setTypedMap((p) => ({ ...p, [idx]: e.target.value }))}
                     placeholder="Ketik kanji atau hiragana…"
-                    className="jp flex-1 min-w-[160px] px-3 py-1.5 rounded-lg text-sm bg-white dark:bg-paper-darkCard border border-slate-200 dark:border-slate-700"
+                    className="jp w-full sm:flex-1 sm:min-w-[160px] px-3 py-1.5 rounded-lg text-sm bg-white dark:bg-paper-darkCard border border-slate-200 dark:border-slate-700"
                     onKeyDown={(e) => {
                       if (e.key === 'Enter' && result === undefined) {
                         const ok = checkSpeechOrTypedAnswer(typedMap[idx] || '', [item.jp, item.reading]);

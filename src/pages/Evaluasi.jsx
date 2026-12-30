@@ -155,7 +155,10 @@ export function Evaluasi({
           </p>
         </div>
 
-        <div className="overflow-x-auto thin-scroll">
+        <div className="flex items-center justify-between text-[11px] font-bold text-slate-400 sm:hidden">
+          <span>Geser tabel ke kanan/kiri ↔</span>
+        </div>
+        <div className="overflow-x-auto max-w-full thin-scroll">
           <table className="w-full min-w-[600px] text-sm">
             <thead>
               <tr className="text-xs font-bold uppercase text-slate-500 border-b border-slate-200 dark:border-slate-700 text-left">

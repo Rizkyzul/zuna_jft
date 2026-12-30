@@ -6,6 +6,7 @@ export function TestResultView({ test, activeResult, submittedResult, computedSu
   const [weakFilter, setWeakFilter] = useState('all');
   const ansUsed = activeResult?.answers || {};
   const flagUsed = activeResult?.flagged || {};
+  const weakNums = test.questions.filter((q) => ansUsed[q.num] !== q.answer).map((q) => q.num).slice(0, 3);
   const filteredQs = test.questions.filter((q) => {
     if (weakFilter === 'wrong') return ansUsed[q.num] !== q.answer;
     if (weakFilter === 'flagged') return Boolean(flagUsed[q.num]);
@@ -43,6 +44,22 @@ export function TestResultView({ test, activeResult, submittedResult, computedSu
             );
           })}
         </div>
+
+        {weakNums.length > 0 && (
+          <div className="rounded-xl bg-white/10 border border-white/15 px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+            <div className="flex flex-wrap items-center gap-1.5">
+              <span className="font-extrabold text-amber-300">3 Soal Terlemah untuk Diulang:</span>
+              {weakNums.map((num) => (
+                <span key={num} className="px-2 py-0.5 rounded-md bg-rose-500/30 border border-rose-300/40 font-extrabold text-white tabular-nums">
+                  No. {String(num).padStart(2, '0')}
+                </span>
+              ))}
+            </div>
+            <button type="button" onClick={() => setWeakFilter('wrong')} className="text-[11px] font-bold underline text-pine-200 hover:text-white">
+              Fokus Lihat yang Salah
+            </button>
+          </div>
+        )}
       </section>
 
       <div className="flex flex-wrap items-center justify-between gap-2">

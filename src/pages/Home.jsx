@@ -49,7 +49,7 @@ export function Home({ data, onUpdateSettings }) {
   const sim2Best = data.testResults?.['simulasi-2']?.best ?? null;
 
   return (
-    <div className="mx-auto max-w-6xl space-y-6">
+    <div className="mx-auto max-w-6xl space-y-6 animate-fade-up">
       {showOnboarding && <OnboardingBanner settings={data.settings} completedCount={completedCount} nextDay={nextDay} onSave={(patch) => onUpdateSettings?.(patch)} />}
 
       <section className="relative rounded-3xl overflow-hidden text-white shadow-2xl border border-white/15 bg-[#0b1228]">
@@ -78,10 +78,10 @@ export function Home({ data, onUpdateSettings }) {
           </div>
         </div>
 
-        <div className="relative z-20 p-5 sm:p-7 grid gap-6 lg:grid-cols-[1.4fr_1fr] items-center pointer-events-none">
-          <div className="space-y-4 pointer-events-auto">
+        <div className="relative z-20 p-4 sm:p-7 grid gap-6 lg:grid-cols-[1.4fr_1fr] items-center pointer-events-none">
+          <div className="space-y-4 pointer-events-auto min-w-0">
             <div className="flex flex-wrap items-center gap-2 text-xs font-bold">
-              <span className="hanko-seal px-2 py-0.5 rounded text-[10px] font-bold">実戦</span>
+              <span className="hanko-seal px-2 py-0.5 rounded text-[10px] font-bold animate-float-cheer">実戦</span>
               <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full glass-fuji bg-black/30 border border-white/20 text-rose-100"><Sparkles className="w-3.5 h-3.5 text-amber-300" /> 13 Pekan • 65 Hari • A1 → JFT-Basic A2</span>
               <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full glass-fuji bg-black/30 border border-white/20 text-amber-200"><Flame className="w-3.5 h-3.5 text-rose-400" /> {data.streak?.current || 0} hari streak</span>
             </div>
@@ -90,9 +90,9 @@ export function Home({ data, onUpdateSettings }) {
               <p className="mt-2 text-sm text-white/85 leading-relaxed max-w-xl drop-shadow">Rencana mandiri berbasis IRODORI: Pemula (A1), Dasar 1 &amp; 2 (A2), ulasan Pekan 13 &amp; 2 simulasi penuh 48 soal.</p>
             </div>
             <div className="rounded-xl glass-fuji bg-black/35 border border-white/20 p-3.5 flex flex-wrap items-center justify-between gap-3">
-              <div className="min-w-0">
+              <div className="min-w-0 flex-1">
                 <div className="text-[11px] font-bold uppercase tracking-wider text-amber-300">Target Berikutnya • Hari {nextDay}</div>
-                <div className="text-sm font-bold text-white truncate mt-0.5">{nextLabel}</div>
+                <div className="text-sm font-bold text-white mt-0.5 leading-snug">{nextLabel}</div>
               </div>
               <button type="button" onClick={() => navigate(nextTest ? `/tes/${nextTest.id}` : `/hari/${nextDay}`)} className="shrink-0 inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#C9352B] hover:bg-[#dc3f34] text-white font-bold text-sm shadow-lg">
                 <span>{nextTest ? `Mulai ${nextTest.title}` : `Buka Hari ${nextDay}`}</span><ArrowRight className="w-4 h-4" />
@@ -100,7 +100,7 @@ export function Home({ data, onUpdateSettings }) {
             </div>
           </div>
 
-          <div className="grid grid-cols-2 gap-3 pointer-events-auto">
+          <div className="grid grid-cols-2 gap-3 pointer-events-auto min-w-0">
             <div className="rounded-xl glass-fuji bg-black/35 border border-white/20 p-4">
               <div className="text-xs font-semibold text-slate-200 flex items-center gap-1.5"><CheckCircle2 className="w-4 h-4 text-pine-300" /> Progres 65 Hari</div>
               <div className="mt-2 text-2xl font-extrabold tabular-nums">{completedCount}<span className="text-sm font-semibold text-slate-400"> / 65</span></div>

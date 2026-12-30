@@ -30,7 +30,7 @@ function getDefaultData() {
     weakReview: {}, // { ["tes-1"]: [qNum, ...] }
     katakanaBest: { score: 0, total: 46, date: null },
     ssw: {
-      track: 'both', // 'both' | 'agriculture' | 'food'
+      track: 'agriculture', // salah satu dari 16 id di ALL_16_SSW_SECTORS
       checks: {}, // { [itemId]: bool }
       targetJftDate: '',
       targetSkillDate: '',

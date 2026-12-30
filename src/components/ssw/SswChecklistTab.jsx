@@ -29,8 +29,12 @@ export function SswChecklistTab({ visibleGroups, checks, autoStatus, onToggleChe
                   <button
                     key={item.id}
                     type="button"
-                    onClick={() => onToggleCheck(item.id)}
+                    disabled={isAutoDone}
+                    title={isAutoDone ? 'Otomatis tercentang setelah target tercapai' : undefined}
+                    onClick={() => { if (!isAutoDone) onToggleCheck(item.id); }}
                     className={`w-full rounded-xl border p-3 flex items-center justify-between gap-3 text-left transition-colors ${
+                      isAutoDone ? 'cursor-default ' : ''
+                    }${
                       checked ? 'bg-emerald-50/70 dark:bg-emerald-950/30 border-emerald-200 dark:border-emerald-800' : 'bg-slate-50/70 dark:bg-paper-darkElev border-slate-200/80 dark:border-slate-700 hover:border-pine-500'
                     }`}
                   >

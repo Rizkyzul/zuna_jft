@@ -136,7 +136,9 @@ export function VerbsTab({ tts }) {
             </div>
           </div>
         ) : (
-          <div className="overflow-x-auto thin-scroll">
+          <div>
+            <div className="text-[11px] font-bold text-slate-400 sm:hidden mb-1">Geser tabel ke kanan/kiri ↔</div>
+            <div className="overflow-x-auto max-w-full thin-scroll">
             <table className="w-full min-w-[520px] text-sm">
               <thead>
                 <tr className="text-left text-xs font-bold uppercase text-slate-500 border-b border-slate-200 dark:border-slate-700">
@@ -164,6 +166,7 @@ export function VerbsTab({ tts }) {
                 ))}
               </tbody>
             </table>
+          </div>
           </div>
         )}
       </section>

@@ -9,6 +9,7 @@ import {
 import { makeVocabKey } from '../../lib/srs.js';
 import { kanaToRomaji } from '../../lib/romaji.js';
 import { EssayFeedback } from '../EssayFeedback.jsx';
+import { VocabIllustration } from '../VocabIllustration.jsx';
 
 export function LessonSiangPhase({
   lesson,
@@ -132,7 +133,7 @@ export function LessonSiangPhase({
                 onClick={() => {
                   if (hideMode !== 'none') onToggleRevealVocab(idx);
                 }}
-                className={`rounded-xl border p-3 flex items-center justify-between gap-2 transition-colors ${
+                className={`rounded-xl border p-3 flex items-center justify-between gap-2.5 transition-colors ${
                   hideMode !== 'none' ? 'cursor-pointer' : ''
                 } ${
                   isHard
@@ -140,6 +141,7 @@ export function LessonSiangPhase({
                     : 'bg-slate-50/70 dark:bg-paper-darkElev/80 border-slate-200/80 dark:border-slate-700/80'
                 }`}
               >
+                <VocabIllustration item={v} size="sm" hideMotif={hideJp} />
                 <div className="min-w-0 flex-1">
                   <div className="flex items-baseline gap-2 flex-wrap">
                     <span className="jp text-base font-bold text-sumi dark:text-slate-50">

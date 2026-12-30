@@ -1,5 +1,6 @@
 import { Volume2 } from 'lucide-react';
 import { kanaToRomaji } from '../../lib/romaji.js';
+import { VocabIllustration } from '../VocabIllustration.jsx';
 
 export function VocabListView({ items, vocabStats, showRomaji, tts }) {
   return (
@@ -8,8 +9,9 @@ export function VocabListView({ items, vocabStats, showRomaji, tts }) {
         const st = vocabStats?.[v.id];
         const box = st?.box || 0;
         return (
-          <div key={v.id} className="rounded-xl bg-white dark:bg-paper-darkCard border border-slate-200/80 dark:border-slate-800 p-3.5 flex items-start justify-between gap-2 shadow-soft">
-            <div className="min-w-0">
+          <div key={v.id} className="rounded-xl bg-white dark:bg-paper-darkCard border border-slate-200/80 dark:border-slate-800 p-3.5 flex items-start justify-between gap-2.5 shadow-soft transition-all duration-200 hover:-translate-y-0.5 hover:border-pine-300">
+            <VocabIllustration item={v} size="sm" />
+            <div className="min-w-0 flex-1">
               <div className="flex items-center gap-1.5 text-[10px] font-bold text-slate-400">
                 <span>{v.levelLabel}</span><span>•</span><span>H{v.day}</span>
                 {box > 0 && <span className="px-1.5 py-0.2 rounded bg-pine-50 dark:bg-pine-950/60 text-pine-700 dark:text-pine-300">Box {box}/5</span>}

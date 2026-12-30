@@ -38,7 +38,7 @@ export function WeekCalendar({ data, startDate, nextDay, onUpdateSettings }) {
         </div>
       </div>
 
-      <div className="mt-4 overflow-x-auto thin-scroll">
+      <div className="mt-4 overflow-x-auto max-w-full thin-scroll">
         <table className="w-full min-w-[540px] border-separate border-spacing-y-1.5 border-spacing-x-1">
           <thead>
             <tr className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">

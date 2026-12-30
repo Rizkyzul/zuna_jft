@@ -75,7 +75,7 @@ export function SswReadiness({ data, tts, onUpdateSettings, onUpdateSsw, onToggl
               Pilih bidang kerjamu dari <strong>seluruh 16 sektor SSW resmi Jepang</strong> (180 istilah lapangan + checklist ujian keterampilan + <em>Hou-Ren-So</em>).
             </p>
           </div>
-          <div className="rounded-xl bg-white/10 border border-white/10 p-3.5 min-w-[160px] text-center">
+          <div className="rounded-xl bg-white/10 border border-white/10 p-3.5 w-full sm:w-auto sm:min-w-[160px] text-center">
             <div className="text-[11px] font-bold uppercase tracking-wider text-pine-200">Checklist {activeSector.name}</div>
             <div className="text-2xl font-extrabold tabular-nums mt-0.5">{doneCount} / {totalCount}</div>
             <div className="mt-2 h-1.5 rounded-full bg-white/15 overflow-hidden"><div className="h-full bg-pine-400 rounded-full" style={{ width: `${pct}%` }} /></div>
@@ -154,7 +154,7 @@ export function SswReadiness({ data, tts, onUpdateSettings, onUpdateSsw, onToggl
             <h2 className="text-base font-extrabold text-sumi dark:text-slate-100">
               {vocabSearch ? `Hasil Pencarian Semua Bidang (${sectorVocab.length})` : `Kosakata Bidang ${activeSector.name} (${activeSector.vocab.length})`}
             </h2>
-            <div className="relative min-w-[240px]">
+            <div className="relative w-full sm:w-auto sm:min-w-[240px]">
               <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
               <input id="ssw-vocab-search" name="ssw-vocab-search" type="text" value={vocabSearch} onChange={(e) => setVocabSearch(e.target.value)} placeholder="Cari di seluruh 180 istilah SSW…" className="w-full pl-8 pr-3 py-1.5 rounded-xl bg-white dark:bg-paper-darkCard border border-slate-200 dark:border-slate-700 text-xs" />
             </div>

@@ -27,6 +27,8 @@
 
   body {
     min-height: 100dvh;
+    font-size: 16px;
+    line-height: 1.55;
     overflow-x: clip;
     background-color: var(--bg);
     background-image:
@@ -36,6 +38,18 @@
     padding-left: env(safe-area-inset-left);
     padding-right: env(safe-area-inset-right);
     padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  img,
+  video {
+    max-width: 100%;
+    height: auto;
+    object-fit: contain;
+  }
+
+  svg,
+  canvas {
+    max-width: 100%;
   }
 
   :focus-visible {
@@ -61,10 +75,55 @@
 }
 
 .card-3d {
-  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.32s ease;
+  transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.34s ease, border-color 0.25s ease;
 }
-.card-3d:hover {
-  transform: translateY(-4px);
+.card-3d:active {
+  transform: scale(0.985);
+}
+@media (hover: hover) and (pointer: fine) {
+  .card-3d:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 18px 34px -14px rgba(15, 23, 42, 0.16);
+  }
+}
+
+@keyframes drawerIn {
+  0% { opacity: 0; transform: translateX(100%); }
+  100% { opacity: 1; transform: translateX(0); }
+}
+@keyframes backdropFade {
+  0% { opacity: 0; }
+  100% { opacity: 1; }
+}
+@keyframes fadeUpSoft {
+  0% { opacity: 0; transform: translateY(10px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+@keyframes floatCheer {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+.animate-drawer-in {
+  animation: drawerIn 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.animate-backdrop {
+  animation: backdropFade 0.22s ease-out forwards;
+}
+.animate-fade-up {
+  animation: fadeUpSoft 0.36s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.animate-float-cheer {
+  animation: floatCheer 3.4s ease-in-out infinite;
+}
+
+main button,
+[role="dialog"] button {
+  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.22s ease, opacity 0.2s ease;
+}
+main button:active:not(:disabled),
+[role="dialog"] button:active:not(:disabled) {
+  transform: scale(0.97);
 }
 
 .safe-top {
@@ -75,6 +134,9 @@
   padding-bottom: max(1rem, env(safe-area-inset-bottom));
 }
 
+.thin-scroll {
+  -webkit-overflow-scrolling: touch;
+}
 .thin-scroll::-webkit-scrollbar {
   height: 6px;
   width: 6px;
@@ -85,6 +147,44 @@
 }
 .thin-scroll::-webkit-scrollbar-track {
   background: transparent;
+}
+
+@media (max-width: 639px) {
+  body {
+    font-size: 16px;
+    line-height: 1.55;
+  }
+  main p:not([class*="text-[9"]):not([class*="text-[10"]):not([class*="text-[11"]),
+  [role="dialog"] p {
+    font-size: 1rem;
+    line-height: 1.55;
+  }
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+  select,
+  textarea {
+    font-size: 1rem;
+    min-height: 44px;
+  }
+}
+
+@media (max-width: 767px), (hover: none) and (pointer: coarse) {
+  header button,
+  header a,
+  nav a,
+  main button,
+  [role="dialog"] button {
+    min-height: 44px;
+    min-width: 44px;
+  }
+  main a:not(.inline),
+  footer a,
+  [role="dialog"] a {
+    min-height: 44px;
+    min-width: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

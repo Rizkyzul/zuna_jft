@@ -138,7 +138,7 @@
         "choices": {
           "A": "を",
           "B": "に",
-          "C": "から JFT-Basic A2 / Belajar mandiri 19 / 226"
+          "C": "から"
         },
         "answer": "B",
         "explanation": "に Tempat tinggal memakai に."
@@ -266,10 +266,10 @@
         "choices": {
           "A": "Ibu Mira",
           "B": "Mira",
-          "C": "Kakak laki-laki Mira JFT-Basic A2 / Belajar mandiri 20 / 226"
+          "C": "Kakak laki-laki Mira"
         },
         "answer": "C",
-        "explanation": "Kakak laki-laki Mira あに menjadi topik pada kalimat terakhir. JFT-Basic A2 / Belajar mandiri 21 / 226"
+        "explanation": "Kakak laki-laki Mira あに menjadi topik pada kalimat terakhir."
       }
     ]
   },
@@ -412,7 +412,7 @@
         "choices": {
           "A": "ふたつです",
           "B": "ごはんです",
-          "C": "しょくどうです JFT-Basic A2 / Belajar mandiri 35 / 226"
+          "C": "しょくどうです"
         },
         "answer": "C",
         "explanation": "しょくどうです しょくどう menyatakan tempat."
@@ -540,10 +540,10 @@
         "choices": {
           "A": "Kamar",
           "B": "Ruang rapat",
-          "C": "Kantin JFT-Basic A2 / Belajar mandiri 36 / 226"
+          "C": "Kantin"
         },
         "answer": "C",
-        "explanation": "Kantin しょくどう berarti kantin. JFT-Basic A2 / Belajar mandiri 37 / 226"
+        "explanation": "Kantin しょくどう berarti kantin."
       }
     ]
   },
@@ -686,7 +686,7 @@
         "choices": {
           "A": "が",
           "B": "で",
-          "C": "を JFT-Basic A2 / Belajar mandiri 51 / 226"
+          "C": "を"
         },
         "answer": "B",
         "explanation": "で Sarana perjalanan memakai で."
@@ -814,10 +814,10 @@
         "choices": {
           "A": "Rumah",
           "B": "Bioskop",
-          "C": "Stasiun JFT-Basic A2 / Belajar mandiri 52 / 226"
+          "C": "Stasiun"
         },
         "answer": "C",
-        "explanation": "Stasiun 駅 atau えき adalah stasiun. JFT-Basic A2 / Belajar mandiri 53 / 226"
+        "explanation": "Stasiun 駅 atau えき adalah stasiun."
       }
     ]
   },
@@ -960,7 +960,7 @@
         "choices": {
           "A": "はたらきたい",
           "B": "はたらきます",
-          "C": "はたらいて JFT-Basic A2 / Belajar mandiri 67 / 226"
+          "C": "はたらいて"
         },
         "answer": "A",
         "explanation": "はたらきたい はたらき＋たい menyatakan keinginan."
@@ -1088,10 +1088,10 @@
         "choices": {
           "A": "Bersantai di rumah",
           "B": "Ke Kyoto lagi",
-          "C": "Bekerja lembur JFT-Basic A2 / Belajar mandiri 68 / 226"
+          "C": "Bekerja lembur"
         },
         "answer": "A",
-        "explanation": "Bersantai di rumah うちで menunjukkan lokasi kegiatan yang diinginkan. JFT-Basic A2 / Belajar mandiri 69 / 226"
+        "explanation": "Bersantai di rumah うちで menunjukkan lokasi kegiatan yang diinginkan."
       }
     ]
   },
@@ -1234,7 +1234,7 @@
         "choices": {
           "A": "で",
           "B": "を",
-          "C": "くて JFT-Basic A2 / Belajar mandiri 83 / 226"
+          "C": "くて"
         },
         "answer": "A",
         "explanation": "で 静か ialah sifat な, sambung dengan で."
@@ -1362,10 +1362,10 @@
         "choices": {
           "A": "Tidak ada kereta",
           "B": "Toko sedikit",
-          "C": "Stasiun jauh JFT-Basic A2 / Belajar mandiri 84 / 226"
+          "C": "Stasiun jauh"
         },
         "answer": "B",
-        "explanation": "Toko sedikit Bagian sesudah が memuat kekurangannya. JFT-Basic A2 / Belajar mandiri 85 / 226"
+        "explanation": "Toko sedikit Bagian sesudah が memuat kekurangannya."
       }
     ]
   },
@@ -1508,7 +1508,7 @@
         "choices": {
           "A": "だれ",
           "B": "いくら",
-          "C": "どう JFT-Basic A2 / Belajar mandiri 99 / 226"
+          "C": "どう"
         },
         "answer": "C",
         "explanation": "どう どう berarti bagaimana."
@@ -1636,10 +1636,10 @@
         "choices": {
           "A": "Masuk lebih dulu",
           "B": "Menunggu di halte",
-          "C": "Batalkan janji JFT-Basic A2 / Belajar mandiri 100 / 226"
+          "C": "Batalkan janji"
         },
         "answer": "A",
-        "explanation": "Masuk lebih dulu 先に berarti lebih dulu. JFT-Basic A2 / Belajar mandiri 101 / 226"
+        "explanation": "Masuk lebih dulu 先に berarti lebih dulu."
       }
     ]
   },
@@ -1782,7 +1782,7 @@
         "choices": {
           "A": "帰る",
           "B": "帰り",
-          "C": "帰って JFT-Basic A2 / Belajar mandiri 115 / 226"
+          "C": "帰って"
         },
         "answer": "C",
         "explanation": "帰って Pola izinnya てもいいですか."
@@ -1910,10 +1910,10 @@
         "choices": {
           "A": "Tidak ada informasi",
           "B": "Waktu mulai",
-          "C": "Ruangan JFT-Basic A2 / Belajar mandiri 116 / 226"
+          "C": "Ruangan"
         },
         "answer": "C",
-        "explanation": "Ruangan 同じ berarti sama. JFT-Basic A2 / Belajar mandiri 117 / 226"
+        "explanation": "Ruangan 同じ berarti sama."
       }
     ]
   },
@@ -2056,7 +2056,7 @@
         "choices": {
           "A": "買いに",
           "B": "買ったら",
-          "C": "買うとき JFT-Basic A2 / Belajar mandiri 131 / 226"
+          "C": "買うとき"
         },
         "answer": "B",
         "explanation": "買ったら たらどうですか menawarkan pilihan."
@@ -2184,10 +2184,10 @@
         "choices": {
           "A": "Membeli bunga",
           "B": "Menyiapkan kartu",
-          "C": "Memesan ruangan JFT-Basic A2 / Belajar mandiri 132 / 226"
+          "C": "Memesan ruangan"
         },
         "answer": "B",
-        "explanation": "Menyiapkan kartu カード diikuti お願いします. JFT-Basic A2 / Belajar mandiri 133 / 226"
+        "explanation": "Menyiapkan kartu カード diikuti お願いします."
       }
     ]
   },
@@ -2330,7 +2330,7 @@
         "choices": {
           "A": "つけない",
           "B": "つけて",
-          "C": "つける JFT-Basic A2 / Belajar mandiri 147 / 226"
+          "C": "つける"
         },
         "answer": "A",
         "explanation": "つけない Pola ないで menyatakan tindakan yang dilewati."
@@ -2458,10 +2458,10 @@
         "choices": {
           "A": "Udang",
           "B": "Telur",
-          "C": "Susu JFT-Basic A2 / Belajar mandiri 148 / 226"
+          "C": "Susu"
         },
         "answer": "B",
-        "explanation": "Telur どちらにも menyatakan keduanya. JFT-Basic A2 / Belajar mandiri 149 / 226"
+        "explanation": "Telur どちらにも menyatakan keduanya."
       }
     ]
   },
@@ -2604,7 +2604,7 @@
         "choices": {
           "A": "で",
           "B": "か",
-          "C": "を JFT-Basic A2 / Belajar mandiri 163 / 226"
+          "C": "を"
         },
         "answer": "B",
         "explanation": "か か menutup pertanyaan tidak langsung."
@@ -2732,10 +2732,10 @@
         "choices": {
           "A": "Waktu mulai",
           "B": "Tempat",
-          "C": "Cara datang JFT-Basic A2 / Belajar mandiri 164 / 226"
+          "C": "Cara datang"
         },
         "answer": "A",
-        "explanation": "Waktu mulai どちらも mengacu pada kedua kondisi. JFT-Basic A2 / Belajar mandiri 165 / 226"
+        "explanation": "Waktu mulai どちらも mengacu pada kedua kondisi."
       }
     ]
   },
@@ -2878,7 +2878,7 @@
         "choices": {
           "A": "貼りに",
           "B": "貼って",
-          "C": "貼る JFT-Basic A2 / Belajar mandiri 179 / 226"
+          "C": "貼る"
         },
         "answer": "B",
         "explanation": "貼って てあります menyatakan hasil tindakan yang disengaja."
@@ -3006,10 +3006,10 @@
         "choices": {
           "A": "Meja petugas",
           "B": "Lantai dua",
-          "C": "Kotak samping pintu masuk JFT-Basic A2 / Belajar mandiri 180 / 226"
+          "C": "Kotak samping pintu masuk"
         },
         "answer": "C",
-        "explanation": "Kotak samping pintu masuk 入口の横 menyatakan letak kotak. JFT-Basic A2 / Belajar mandiri 181 / 226"
+        "explanation": "Kotak samping pintu masuk 入口の横 menyatakan letak kotak."
       }
     ]
   },
@@ -3159,7 +3159,7 @@
         "choices": {
           "A": "Menghemat listrik",
           "B": "Mencuci piring",
-          "C": "Memilah sampah JFT-Basic A2 / Belajar mandiri 195 / 226"
+          "C": "Memilah sampah"
         },
         "answer": "A",
         "explanation": "Menghemat listrik 節電 dibaca せつでん."
@@ -3287,10 +3287,10 @@
         "choices": {
           "A": "読みます",
           "B": "読んで",
-          "C": "読める JFT-Basic A2 / Belajar mandiri 196 / 226"
+          "C": "読める"
         },
         "answer": "C",
-        "explanation": "読める Gunakan potensial bentuk biasa sebelum ようになる. JFT-Basic A2 / Belajar mandiri 202 / 226"
+        "explanation": "読める Gunakan potensial bentuk biasa sebelum ようになる."
       },
       {
         "num": 17,
@@ -3415,7 +3415,7 @@
         "choices": {
           "A": "飲み",
           "B": "飲む",
-          "C": "飲んだ JFT-Basic A2 / Belajar mandiri 197 / 226"
+          "C": "飲んだ"
         },
         "answer": "A",
         "explanation": "飲み Pangkal ます ditambah ながら menyatakan dua kegiatan bersamaan."
@@ -3543,10 +3543,10 @@
         "choices": {
           "A": "20 menit",
           "B": "10 menit",
-          "C": "30 menit JFT-Basic A2 / Belajar mandiri 198 / 226"
+          "C": "30 menit"
         },
         "answer": "B",
-        "explanation": "10 menit あと menandai sisa waktu. JFT-Basic A2 / Belajar mandiri 203 / 226"
+        "explanation": "10 menit あと menandai sisa waktu."
       },
       {
         "num": 33,
@@ -3671,7 +3671,7 @@
         "choices": {
           "A": "Biarkan di tempatnya",
           "B": "Kembalikan ke tempat awal",
-          "C": "Bawa ke gudang JFT-Basic A2 / Belajar mandiri 199 / 226"
+          "C": "Bawa ke gudang"
         },
         "answer": "B",
         "explanation": "Kembalikan ke tempat awal 元の場所 adalah tempat semula."
@@ -3802,7 +3802,7 @@
           "C": "Datang ke kantor"
         },
         "answer": "A",
-        "explanation": "Hubungi pengirim 私に連絡 mengarahkan ke pengirim. JFT-Basic A2 / Belajar mandiri 204 / 226"
+        "explanation": "Hubungi pengirim 私に連絡 mengarahkan ke pengirim."
       }
     ]
   },
@@ -3952,7 +3952,7 @@
         "choices": {
           "A": "Hari gedung tutup",
           "B": "Jam istirahat",
-          "C": "Hari pendaftaran JFT-Basic A2 / Belajar mandiri 210 / 226"
+          "C": "Hari pendaftaran"
         },
         "answer": "A",
         "explanation": "Hari gedung tutup 休館日 dibaca きゅうかんび."
@@ -4080,10 +4080,10 @@
         "choices": {
           "A": "説明する",
           "B": "説明した",
-          "C": "説明して JFT-Basic A2 / Belajar mandiri 211 / 226"
+          "C": "説明して"
         },
         "answer": "C",
-        "explanation": "説明して てもらえませんか dipakai untuk meminta bantuan. JFT-Basic A2 / Belajar mandiri 217 / 226"
+        "explanation": "説明して てもらえませんか dipakai untuk meminta bantuan."
       },
       {
         "num": 17,
@@ -4208,7 +4208,7 @@
         "choices": {
           "A": "開いたら",
           "B": "開こう",
-          "C": "開けば JFT-Basic A2 / Belajar mandiri 212 / 226"
+          "C": "開けば"
         },
         "answer": "B",
         "explanation": "開こう 開く berubah menjadi 開こう untuk menyatakan niat."
@@ -4336,10 +4336,10 @@
         "choices": {
           "A": "Jual secara daring",
           "B": "Kirim ke pabrik",
-          "C": "Buang hari ini JFT-Basic A2 / Belajar mandiri 213 / 226"
+          "C": "Buang hari ini"
         },
         "answer": "A",
-        "explanation": "Jual secara daring フリマサイト adalah situs jual beli barang bekas. JFT-Basic A2 / Belajar mandiri 218 / 226"
+        "explanation": "Jual secara daring フリマサイト adalah situs jual beli barang bekas."
       },
       {
         "num": 33,
@@ -4464,7 +4464,7 @@
         "choices": {
           "A": "Mulai pekan depan",
           "B": "Satu bulan",
-          "C": "Minggu ini saja JFT-Basic A2 / Belajar mandiri 214 / 226"
+          "C": "Minggu ini saja"
         },
         "answer": "C",
         "explanation": "Minggu ini saja 今週だけ membatasi masa berlakunya."
@@ -4595,7 +4595,7 @@
           "C": "Kemas dan serahkan kepada kurir"
         },
         "answer": "C",
-        "explanation": "Kemas dan serahkan kepada kurir 箱 dan 配達の人 menunjukkan cara pengembalian. JFT-Basic A2 / Belajar mandiri 219 / 226"
+        "explanation": "Kemas dan serahkan kepada kurir 箱 dan 配達の人 menunjukkan cara pengembalian."
       }
     ]
   }

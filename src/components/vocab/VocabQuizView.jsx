@@ -1,6 +1,7 @@
 import { CheckCircle2 } from 'lucide-react';
 import { SpeakAndCheck } from '../SpeakAndCheck.jsx';
 import { JapaneseKeyboardHelp } from '../JapaneseKeyboardHelp.jsx';
+import { VocabIllustration } from '../VocabIllustration.jsx';
 
 export function VocabQuizView({
   activeCard, safeIdx, total, typedAns, setTypedAns, quizFeedback, speechRate, soundEnabled, tts,
@@ -14,6 +15,7 @@ export function VocabQuizView({
       </div>
 
       <div className="text-center py-3">
+        <VocabIllustration item={activeCard} size="lg" hideMotif={!quizFeedback} className="mx-auto mb-2.5" />
         <div className="text-xs font-bold uppercase tracking-wider text-pine-700 dark:text-pine-300">Ucapkan atau ketik bahasa Jepangnya:</div>
         <div className="mt-2 text-2xl sm:text-3xl font-extrabold text-sumi dark:text-slate-50">{activeCard.meaning}</div>
       </div>

@@ -19,7 +19,7 @@ export function JapaneseKeyboardHelp({ compact = false }) {
 
       {open && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-xs p-3 sm:p-4 overflow-y-auto"
           role="dialog"
           aria-modal="true"
           aria-labelledby="ime-help-title"
@@ -27,7 +27,7 @@ export function JapaneseKeyboardHelp({ compact = false }) {
             if (e.target === e.currentTarget) setOpen(false);
           }}
         >
-          <div className="w-full max-w-md rounded-2xl bg-white dark:bg-paper-darkCard border border-slate-200 dark:border-slate-800 shadow-2xl p-5 space-y-4 text-left animate-pop-in">
+          <div className="w-full max-w-md max-h-[92dvh] overflow-y-auto rounded-2xl bg-white dark:bg-paper-darkCard border border-slate-200 dark:border-slate-800 shadow-2xl p-4 sm:p-5 space-y-4 text-left animate-pop-in my-auto thin-scroll">
             <div className="flex items-center justify-between">
               <h2 id="ime-help-title" className="text-base font-extrabold text-sumi dark:text-slate-50 flex items-center gap-2">
                 <Keyboard className="w-4 h-4 text-pine-600" />

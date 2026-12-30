@@ -1,5 +1,6 @@
 import { Volume2, RotateCw } from 'lucide-react';
 import { kanaToRomaji } from '../../lib/romaji.js';
+import { VocabIllustration } from '../VocabIllustration.jsx';
 
 export function VocabFlashcardView({ activeCard, safeIdx, total, flipped, showRomaji, tts, onToggleFlip, onRate }) {
   return (
@@ -10,6 +11,7 @@ export function VocabFlashcardView({ activeCard, safeIdx, total, flipped, showRo
       </div>
 
       <div onClick={onToggleFlip} className="min-h-[260px] rounded-3xl bg-white dark:bg-paper-darkCard border border-slate-200 dark:border-slate-800 shadow-soft p-7 flex flex-col items-center justify-center text-center cursor-pointer select-none transition-all hover:border-pine-400">
+        <VocabIllustration item={activeCard} size="lg" showLabel className="mb-3" />
         <div className="jp text-4xl sm:text-5xl font-extrabold text-sumi dark:text-slate-50">{activeCard.jp}</div>
         {flipped ? (
           <div className="mt-5 space-y-2 animate-pop-in">

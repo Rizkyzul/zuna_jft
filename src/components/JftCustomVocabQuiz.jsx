@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Volume2, Play, RotateCcw, Trophy } from 'lucide-react';
 import { playDing, playWrongTone } from '../lib/soundEffects.js';
+import { VocabIllustration } from './VocabIllustration.jsx';
 
 function shuffle(arr) {
   const out = [...arr];
@@ -26,9 +27,14 @@ export function JftCustomVocabQuiz({ pool, allPool, soundEnabled, tts, onReviewV
     const count = Math.max(1, Math.min(100, Math.min(src.length, Number(targetCount) || 10)));
     const pickedItems = shuffle(src).slice(0, count);
     const qs = pickedItems.map((item) => {
-      const distractors = shuffle(allPool.filter((x) => x.id !== item.id && x.meaning !== item.meaning))
-        .slice(0, 3)
-        .map((x) => x.meaning);
+      const seen = new Set([item.meaning]);
+      const distractors = [];
+      for (const cand of shuffle(allPool)) {
+        if (cand.id === item.id || !cand.meaning || seen.has(cand.meaning)) continue;
+        seen.add(cand.meaning);
+        distractors.push(cand.meaning);
+        if (distractors.length >= 3) break;
+      }
       return {
         item,
         choices: shuffle([item.meaning, ...distractors]),
@@ -159,6 +165,7 @@ export function JftCustomVocabQuiz({ pool, allPool, soundEnabled, tts, onReviewV
       </div>
 
       <div className="text-center space-y-2 py-2">
+        <VocabIllustration item={current.item} size="lg" showLabel className="mx-auto mb-1" />
         <div className="jp text-4xl font-extrabold text-slate-900 dark:text-white">
           {current.item.jp}
         </div>

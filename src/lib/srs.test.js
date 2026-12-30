@@ -27,6 +27,7 @@ import {
 import { ALL_16_SSW_SECTORS } from '../data/sswAllSectors.js';
 import { buildStudySchedule } from './studySchedule.js';
 import { PARTICLE_QUIZ, NUMBER_QUIZ, ADJECTIVE_TABLE, ADJECTIVE_QUIZ } from '../data/bekal.js';
+import { resolveVocabTheme } from './vocabIllustrationMap.js';
 
 describe('zuna JFT curriculum integrity', () => {
   it('contains all 48 lessons, 13 tests/simulations, and 4 week-13 reviews (65 days total)', () => {
@@ -59,6 +60,7 @@ describe('zuna JFT curriculum integrity', () => {
         if (q.section === 'C') {
           expect(q.audioUrl).toMatch(/^https?:\/\//);
         }
+        expect(`${q.prompt} ${q.explanation} ${q.choices.A} ${q.choices.B} ${q.choices.C}`).not.toMatch(/Belajar mandiri\s+\d+/i);
       }
     }
   });
@@ -275,5 +277,39 @@ describe('SRS & answer helpers', () => {
         rawKey: 'リナ berasal dari タイ, yaitu Thailand.',
       }).status
     ).toBe('wrong');
+  });
+
+  it('resolves contextual illustration themes across vocab domains without false substrings', () => {
+    expect(resolveVocabTheme({ jp: '水', reading: 'みず', meaning: 'Air' }).id).toBe('water_drink');
+    expect(resolveVocabTheme({ jp: '電車', reading: 'でんしゃ', meaning: 'Kereta listrik' }).id).toBe('train_bus');
+    expect(resolveVocabTheme({ jp: '病院', reading: 'びょういん', meaning: 'Rumah sakit' }).id).toBe('medical_health');
+    expect(resolveVocabTheme({ jp: '食べる', reading: 'たべる', meaning: 'Makan' }).id).toBe('food_meal');
+    expect(resolveVocabTheme({ jp: '昼', reading: 'ひる', meaning: 'Siang' }).id).toBe('time_clock');
+    expect(resolveVocabTheme({ jp: '昼休み', reading: 'ひるやすみ', meaning: 'Istirahat siang' }).id).toBe('sleep_rest');
+    expect(resolveVocabTheme({ jp: 'とうきょう', meaning: 'Tokyo' }).id).toBe('home_building');
+    expect(resolveVocabTheme({ jp: 'おはよう', meaning: 'selamat pagi' }).id).toBe('speech_comm');
+    expect(resolveVocabTheme({ jp: 'こんにちは', meaning: 'halo / selamat siang' }).id).toBe('speech_comm');
+    expect(resolveVocabTheme({ jp: 'きょう', meaning: 'hari ini' }).id).toBe('time_clock');
+    expect(resolveVocabTheme({ jp: 'ヘルメット', reading: 'へるめっと', meaning: 'Helm keselamatan' }).id).toBe('safety_work');
+    expect(resolveVocabTheme({ jp: '雨', reading: 'あめ', meaning: 'Hujan' }).id).toBe('weather_sky');
+    expect(resolveVocabTheme({ jp: '車いす', reading: 'くるまいす', meaning: 'Kursi roda' }).id).toBe('medical_health');
+    expect(resolveVocabTheme({ jp: '洗剤', reading: 'せんざい', meaning: 'deterjen / cairan pembersih' }).id).toBe('clean_hygiene');
+    expect(resolveVocabTheme({ jp: '頭', reading: 'あたま', meaning: 'kepala' }).id).toBe('body_part');
+    expect(resolveVocabTheme({ jp: '名前', reading: 'なまえ', meaning: 'nama' }).id).toBe('person_social');
+    expect(resolveVocabTheme({ jp: '意味', reading: 'いみ', meaning: 'arti' }).id).toBe('school_book');
+    expect(resolveVocabTheme({ jp: '趣味', reading: 'しゅみ', meaning: 'hobi' }).id).toBe('music_art');
+    expect(resolveVocabTheme({ jp: '冬', reading: 'ふゆ', meaning: 'musim dingin' }).id).toBe('weather_sky');
+    expect(resolveVocabTheme({ jp: '降ります', reading: 'おります', meaning: 'turun kendaraan' }).id).toBe('direction_move');
+    expect(resolveVocabTheme({ jp: '空港', reading: 'くうこう', meaning: 'bandara' }).id).toBe('plane_travel');
+    expect(resolveVocabTheme({ jp: '電池', reading: 'でんち', meaning: 'baterai' }).id).toBe('factory_tech');
+    expect(resolveVocabTheme({ jp: '車', reading: 'くるま', meaning: 'mobil' }).id).toBe('car_bike');
+    expect(resolveVocabTheme({ jp: '鍵', reading: 'かぎ', meaning: 'kunci' }).id).toBe('daily_gear');
+    expect(resolveVocabTheme({ jp: '飲食料品製造', meaning: 'pengolahan makanan & minuman' }).id).toBe('food_meal');
+    expect(resolveVocabTheme({ jp: '魚', reading: 'さかな', meaning: 'Ikan' }).id).toBe('meat_fish');
+    expect(resolveVocabTheme({ jp: 'うし', reading: 'うし', meaning: 'sapi' }).id).toBe('animal_pet');
+    expect(resolveVocabTheme({ jp: '牛肉', reading: 'ぎゅうにく', meaning: 'daging sapi' }).id).toBe('meat_fish');
+    expect(resolveVocabTheme({ jp: 'あれ', reading: 'あれ', meaning: 'Itu' }).id).toBe('concept_seal');
+    expect(ALL_16_SSW_SECTORS).toHaveLength(16);
+    expect(ALL_16_SSW_SECTORS.reduce((n, s) => n + s.vocab.length, 0)).toBe(180);
   });
 });

@@ -83,7 +83,7 @@ export function VocabTrainer({ data, tts, onUpdateSettings, onReviewVocab, onRec
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          <div className="relative flex-1 min-w-[200px]">
+          <div className="relative w-full sm:flex-1 sm:min-w-[200px]">
             <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
             <input id="vocab-search" name="vocab-search" type="text" value={query} onChange={(e) => { setQuery(e.target.value); setCardIdx(0); }} placeholder="Cari kanji, kana, atau arti Indonesia…" className="w-full pl-9 pr-3 py-2 rounded-xl bg-slate-50 dark:bg-paper-darkElev border border-slate-200 dark:border-slate-700 text-sm" />
           </div>
