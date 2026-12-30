@@ -14,6 +14,13 @@ function getDefaultData() {
       soundEnabled: true,
       startDate: '', // YYYY-MM-DD — mengubah tanggal ini TIDAK menghapus progres!
       onboardingDone: false,
+      studySchedule: {
+        s1Start: '13:00',
+        s1Minutes: 120,
+        s2Start: '19:00',
+        s2Minutes: 120,
+        tz: 'WIB',
+      },
     },
     completedDays: {}, // { [dayNum]: { completedAt, quickTestScore, quickTestTotal } }
     dayChecks: {}, // { [dayNum]: { step1: bool, step2: bool, step3: bool, step4: bool, step5: bool, step6: bool, review1: bool, review2: bool } }
@@ -43,7 +50,11 @@ export function loadStorage() {
     return {
       ...base,
       ...parsed,
-      settings: { ...base.settings, ...(parsed.settings || {}) },
+      settings: {
+        ...base.settings,
+        ...(parsed.settings || {}),
+        studySchedule: { ...base.settings.studySchedule, ...(parsed.settings?.studySchedule || {}) },
+      },
       streak: { ...base.streak, ...(parsed.streak || {}) },
       katakanaBest: { ...base.katakanaBest, ...(parsed.katakanaBest || {}) },
       ssw: { ...base.ssw, ...(parsed.ssw || {}), checks: { ...(parsed.ssw?.checks || {}) } },

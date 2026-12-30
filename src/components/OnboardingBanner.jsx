@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { CalendarDays, Gauge, Languages, CheckCircle2, ShieldCheck, ArrowRight } from 'lucide-react';
 import { getTodayKey, getStudyDateForDay } from '../lib/srs.js';
+import { SCHEDULE_PRESETS, DEFAULT_STUDY_SCHEDULE } from '../lib/studySchedule.js';
 
 export function OnboardingBanner({
   settings,
@@ -11,6 +12,7 @@ export function OnboardingBanner({
   const [startDate, setStartDate] = useState(settings?.startDate || getTodayKey());
   const [speechRate, setSpeechRate] = useState(settings?.speechRate || 0.85);
   const [showRomaji, setShowRomaji] = useState(Boolean(settings?.showRomaji));
+  const [studySchedule, setStudySchedule] = useState(settings?.studySchedule || DEFAULT_STUDY_SCHEDULE);
 
   const finishDate = getStudyDateForDay(startDate, 65);
 
@@ -19,6 +21,7 @@ export function OnboardingBanner({
       startDate,
       speechRate,
       showRomaji,
+      studySchedule,
       onboardingDone: true,
     });
   };
@@ -127,6 +130,30 @@ export function OnboardingBanner({
               className="w-4 h-4 accent-pine-600"
             />
           </label>
+        </div>
+      </div>
+
+      {/* Preset Jam Belajar */}
+      <div className="rounded-xl bg-white dark:bg-paper-darkCard border border-pine-200/80 dark:border-pine-800 p-3.5 space-y-2">
+        <div className="text-xs font-extrabold text-sumi dark:text-slate-100">
+          4. Jam belajar harian (bisa disesuaikan di Pengaturan kapan saja)
+        </div>
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-1.5">
+          {SCHEDULE_PRESETS.map((p) => {
+            const active = studySchedule.s1Start === p.s1Start && studySchedule.s2Start === p.s2Start;
+            return (
+              <button
+                key={p.id}
+                type="button"
+                onClick={() => setStudySchedule((prev) => ({ ...prev, s1Start: p.s1Start, s1Minutes: p.s1Minutes, s2Start: p.s2Start, s2Minutes: p.s2Minutes }))}
+                className={`px-2.5 py-2 rounded-lg border text-left text-[11px] font-bold transition-colors ${
+                  active ? 'bg-pine-600 text-white border-pine-600' : 'bg-slate-50 dark:bg-paper-darkElev border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200'
+                }`}
+              >
+                {p.label}
+              </button>
+            );
+          })}
         </div>
       </div>
 

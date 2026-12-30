@@ -15,6 +15,7 @@ import { EssayFeedback } from '../EssayFeedback.jsx';
 
 export function LessonMalamPhase({
   lesson,
+  sched,
   checks,
   draft,
   settings,
@@ -44,7 +45,7 @@ export function LessonMalamPhase({
           )}
           <div>
             <span className="text-[11px] font-extrabold uppercase tracking-wider text-pine-700 dark:text-pine-300">
-              Langkah 4 • 19.00–19.45 WIB
+              Langkah 4 • {sched?.step4 || '19.00–19.45 WIB'}
             </span>
             <h2 className="text-base font-extrabold text-sumi dark:text-slate-100">
               Dengarkan &amp; Jawab (IRODORI)
@@ -145,7 +146,7 @@ export function LessonMalamPhase({
           )}
           <div>
             <span className="text-[11px] font-extrabold uppercase tracking-wider text-pine-700 dark:text-pine-300">
-              Langkah 5 • 19.55–20.30 WIB
+              Langkah 5 • {sched?.step5 || '19.55–20.30 WIB'}
             </span>
             <h2 className="text-base font-extrabold text-sumi dark:text-slate-100">
               Baca &amp; Tandai Buktinya (Soal C)
@@ -219,7 +220,7 @@ export function LessonMalamPhase({
           )}
           <div>
             <span className="text-[11px] font-extrabold uppercase tracking-wider text-pine-700 dark:text-pine-300">
-              Langkah 6 • 20.30–21.00 WIB
+              Langkah 6 • {sched?.step6 || '20.30–21.00 WIB'}
             </span>
             <h2 className="text-base font-extrabold text-sumi dark:text-slate-100">
               Tulis &amp; Rekam Suaramu (Soal D)
@@ -281,7 +282,7 @@ export function LessonMalamPhase({
             onClick={onPrevPhase}
             className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-bold"
           >
-            <ArrowLeft className="w-4 h-4" /> Sesi Siang
+            <ArrowLeft className="w-4 h-4" /> Sesi {sched?.s1Period || 'Siang'}
           </button>
           <button
             type="button"

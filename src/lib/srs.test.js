@@ -24,6 +24,8 @@ import {
   SSW_WORK_PHRASES,
   SSW_OFFICIAL_LINKS,
 } from '../data/ssw.js';
+import { ALL_16_SSW_SECTORS } from '../data/sswAllSectors.js';
+import { buildStudySchedule } from './studySchedule.js';
 import { PARTICLE_QUIZ, NUMBER_QUIZ, ADJECTIVE_TABLE, ADJECTIVE_QUIZ } from '../data/bekal.js';
 
 describe('zuna JFT curriculum integrity', () => {
@@ -96,6 +98,22 @@ describe('SRS & answer helpers', () => {
     for (const lk of SSW_OFFICIAL_LINKS) {
       expect(lk.url).toMatch(/^https?:\/\//);
     }
+
+    expect(ALL_16_SSW_SECTORS).toHaveLength(16);
+    for (const sec of ALL_16_SSW_SECTORS) {
+      expect(sec.vocab.length).toBeGreaterThanOrEqual(10);
+      expect(sec.checklist.length).toBeGreaterThanOrEqual(4);
+      expect(sec.url).toMatch(/^https?:\/\//);
+    }
+  });
+
+  it('builds dynamic study schedule blocks from user hours', () => {
+    const custom = buildStudySchedule({ s1Start: '07:00', s1Minutes: 120, s2Start: '20:00', s2Minutes: 120, tz: 'WITA' });
+    expect(custom.s1Period).toBe('Pagi');
+    expect(custom.s2Period).toBe('Malam');
+    expect(custom.s1Full).toBe('07.00–09.00 WITA');
+    expect(custom.step1).toBe('07.00–07.20 WITA');
+    expect(custom.step6).toBe('21.30–22.00 WITA');
   });
 
   it('includes valid particle and number/time guided quizzes', () => {

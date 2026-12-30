@@ -7,11 +7,13 @@ import {
   ExternalLink,
 } from 'lucide-react';
 import { TEST_BY_DAY } from '../../data/curriculum.js';
+import { buildStudySchedule } from '../../lib/studySchedule.js';
 import { StudyTimer } from '../StudyTimer.jsx';
 
 export function ReviewDayView({ review: r, data, onToggleCheck, onCompleteDay }) {
   const isDone = Boolean(data.completedDays?.[r.day]);
   const checks = data.dayChecks?.[r.day] || {};
+  const sched = buildStudySchedule(data.settings?.studySchedule);
   const nextTarget =
     r.day < 65
       ? TEST_BY_DAY.has(r.day + 1)
@@ -48,10 +50,10 @@ export function ReviewDayView({ review: r, data, onToggleCheck, onCompleteDay })
             )}
             <div>
               <div className="text-xs font-extrabold uppercase tracking-wider text-pine-700 dark:text-pine-300">
-                Sesi Siang • 13.00–15.00 WIB
+                Sesi {sched.s1Period} • {sched.s1Full}
               </div>
               <p className="mt-1 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
-                {r.sessionSiang}
+                {String(r.sessionSiang || '').replace(/14\.00–14\.10/g, sched.breakSiang)}
               </p>
             </div>
           </button>
@@ -70,10 +72,10 @@ export function ReviewDayView({ review: r, data, onToggleCheck, onCompleteDay })
             )}
             <div>
               <div className="text-xs font-extrabold uppercase tracking-wider text-pine-700 dark:text-pine-300">
-                Sesi Malam • 19.00–21.00 WIB
+                Sesi {sched.s2Period} • {sched.s2Full}
               </div>
               <p className="mt-1 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
-                {r.sessionMalam}
+                {String(r.sessionMalam || '').replace(/19\.45–19\.55/g, sched.breakMalam)}
               </p>
             </div>
           </button>

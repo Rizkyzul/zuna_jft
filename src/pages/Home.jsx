@@ -3,7 +3,9 @@ import { Link, useNavigate } from 'react-router-dom';
 import { ArrowRight, Flame, CheckCircle2, Clock, Layers, Sparkles, Target, Award, Volume2, Moon, Sunset, Sunrise, Move } from 'lucide-react';
 import { ALL_VOCAB, LESSON_BY_DAY, TEST_BY_DAY, REVIEW_BY_DAY, getLevelStats, getNextIncompleteDay } from '../data/curriculum.js';
 import { getTodayKey, isVocabDue, isVocabMastered } from '../lib/srs.js';
+import { buildStudySchedule } from '../lib/studySchedule.js';
 import { OnboardingBanner } from '../components/OnboardingBanner.jsx';
+import { StudyScheduleEditor } from '../components/StudyScheduleEditor.jsx';
 import { WeekCalendar } from '../components/home/WeekCalendar.jsx';
 import { PatternListCard } from '../components/home/PatternListCard.jsx';
 
@@ -17,7 +19,9 @@ const FUJI_MOODS = [
 export function Home({ data, onUpdateSettings }) {
   const navigate = useNavigate();
   const [mood, setMood] = useState(() => (data.settings?.theme === 'light' ? 'sunrise' : 'night'));
+  const [editSched, setEditSched] = useState(false);
   const enable3D = data.settings?.enable3D !== false;
+  const sched = useMemo(() => buildStudySchedule(data.settings?.studySchedule), [data.settings?.studySchedule]);
   const today = getTodayKey();
   const startDate = data.settings?.startDate || '';
   const showOnboarding = !data.settings?.onboardingDone;
@@ -122,24 +126,41 @@ export function Home({ data, onUpdateSettings }) {
       </section>
 
       <section className="grid gap-4 md:grid-cols-2">
-        <div className="rounded-2xl bg-white dark:bg-paper-darkCard border border-slate-200/80 dark:border-slate-800 shadow-soft p-5">
-          <div className="flex items-center gap-2 text-pine-700 dark:text-pine-300 font-extrabold text-sm"><Clock className="w-4 h-4" /><span>Satu Pelajaran, Tiga Langkah</span></div>
-          <ol className="mt-3 space-y-2.5 text-sm text-slate-700 dark:text-slate-300">
-            <li className="flex gap-2.5"><span className="shrink-0 w-6 h-6 rounded-full bg-pine-100 dark:bg-pine-900/60 text-pine-700 dark:text-pine-300 font-extrabold text-xs inline-flex items-center justify-center">1</span><span><strong>Siang:</strong> 10 kosakata + contoh pola, lalu jawab Soal A &amp; B.</span></li>
-            <li className="flex gap-2.5"><span className="shrink-0 w-6 h-6 rounded-full bg-pine-100 dark:bg-pine-900/60 text-pine-700 dark:text-pine-300 font-extrabold text-xs inline-flex items-center justify-center">2</span><span><strong>Malam:</strong> Simak audio IRODORI, baca &amp; tulis (Soal C &amp; D).</span></li>
+        <div className="rounded-2xl bg-white dark:bg-paper-darkCard border border-slate-200/80 dark:border-slate-800 shadow-soft p-5 space-y-3">
+          <div className="flex items-center justify-between gap-2">
+            <div className="flex items-center gap-2 text-pine-700 dark:text-pine-300 font-extrabold text-sm"><Clock className="w-4 h-4" /><span>Satu Pelajaran, Tiga Langkah</span></div>
+            <button
+              type="button"
+              onClick={() => setEditSched((v) => !v)}
+              className="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-paper-darkElev text-[11px] font-bold text-[#C9352B] hover:underline"
+            >
+              {editSched ? 'Tutup Jam' : 'Atur Jam'}
+            </button>
+          </div>
+          {editSched && (
+            <div className="rounded-xl bg-slate-50 dark:bg-paper-darkElev border border-slate-200 dark:border-slate-700 p-3">
+              <StudyScheduleEditor
+                schedule={data.settings?.studySchedule}
+                onChange={(studySchedule) => onUpdateSettings?.({ studySchedule })}
+              />
+            </div>
+          )}
+          <ol className="space-y-2.5 text-sm text-slate-700 dark:text-slate-300">
+            <li className="flex gap-2.5"><span className="shrink-0 w-6 h-6 rounded-full bg-pine-100 dark:bg-pine-900/60 text-pine-700 dark:text-pine-300 font-extrabold text-xs inline-flex items-center justify-center">1</span><span><strong>{sched.s1Period} ({sched.s1Full}):</strong> 10 kosakata + contoh pola, lalu jawab Soal A &amp; B.</span></li>
+            <li className="flex gap-2.5"><span className="shrink-0 w-6 h-6 rounded-full bg-pine-100 dark:bg-pine-900/60 text-pine-700 dark:text-pine-300 font-extrabold text-xs inline-flex items-center justify-center">2</span><span><strong>{sched.s2Period} ({sched.s2Full}):</strong> Simak audio IRODORI, baca &amp; tulis (Soal C &amp; D).</span></li>
             <li className="flex gap-2.5"><span className="shrink-0 w-6 h-6 rounded-full bg-amberwarm-100 dark:bg-amber-900/50 text-amberwarm-700 dark:text-amber-300 font-extrabold text-xs inline-flex items-center justify-center">3</span><span><strong>Koreksi:</strong> Cek kunci A–D &amp; tes 5 kata. Jumat khusus tes.</span></li>
           </ol>
         </div>
 
         <div className="rounded-2xl bg-amberwarm-50 dark:bg-amber-950/25 border border-amberwarm-200 dark:border-amber-900/60 shadow-soft p-5 flex flex-col justify-between gap-4">
           <div>
-            <div className="flex items-center gap-2 text-amberwarm-700 dark:text-amber-300 font-extrabold text-sm"><Target className="w-4 h-4" /><span>Pintasan Bekal &amp; Ekosistem zuna</span></div>
-            <p className="mt-2 text-sm text-amber-950/80 dark:text-amber-100/80 leading-relaxed">Mulai dari bekal cepat hingga bidang SSW (Pertanian, Makanan, Kaigo, Restoran, Perhotelan).</p>
+            <div className="flex items-center gap-2 text-amberwarm-700 dark:text-amber-300 font-extrabold text-sm"><Target className="w-4 h-4" /><span>Pintasan Bekal &amp; 16 Bidang SSW</span></div>
+            <p className="mt-2 text-sm text-amber-950/80 dark:text-amber-100/80 leading-relaxed">Bekal kilat hingga persiapan seluruh <strong>16 bidang resmi SSW 1</strong> (Pertanian, Makanan, Kaigo, Konstruksi, Otomotif, Hotel, Transportasi, dll).</p>
           </div>
           <div className="flex flex-wrap gap-2">
             <Link to="/bekal?tab=katakana" className="px-3.5 py-2 rounded-xl bg-amberwarm-600 text-white text-xs font-bold">Katakana</Link>
             <Link to="/bekal?tab=frasa" className="px-3.5 py-2 rounded-xl bg-white dark:bg-paper-darkCard border border-amberwarm-200 dark:border-amber-800 text-amberwarm-700 dark:text-amber-300 text-xs font-bold">Frasa Harian</Link>
-            <Link to="/ssw" className="px-3.5 py-2 rounded-xl bg-pine-600 text-white text-xs font-bold">Jalur SSW →</Link>
+            <Link to="/ssw" className="px-3.5 py-2 rounded-xl bg-pine-600 text-white text-xs font-bold">16 Bidang SSW →</Link>
             <a href="https://zuna-hirakata.vercel.app/" target="_blank" rel="noopener noreferrer" className="px-3.5 py-2 rounded-xl bg-vermilion-500 text-white text-xs font-bold">HiraKata ↗</a>
             <a href="https://zuna-jlpt.vercel.app/" target="_blank" rel="noopener noreferrer" className="px-3.5 py-2 rounded-xl bg-[#C9352B] text-white text-xs font-bold">JLPT N5–N1 ↗</a>
           </div>

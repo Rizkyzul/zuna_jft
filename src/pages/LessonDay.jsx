@@ -11,6 +11,7 @@ import {
 import { ALL_VOCAB, TEST_BY_DAY, getDayEntry } from '../data/curriculum.js';
 import { getTodayKey, getStudyDateForDay, isVocabDue } from '../lib/srs.js';
 import { evaluateEssayAnswer } from '../lib/essayValidator.js';
+import { buildStudySchedule } from '../lib/studySchedule.js';
 import { playDing, playWrongTone } from '../lib/soundEffects.js';
 import { StudyTimer } from '../components/StudyTimer.jsx';
 import { SpeechSpeedBar } from '../components/SpeechSpeedBar.jsx';
@@ -104,6 +105,7 @@ export function LessonDay({
   const isCompleted = Boolean(data.completedDays?.[lesson.day]);
   const showReadingDefault = data.settings?.showReading !== false;
   const showRomaji = Boolean(data.settings?.showRomaji);
+  const sched = useMemo(() => buildStudySchedule(data.settings?.studySchedule), [data.settings?.studySchedule]);
   const dynamicDate = getStudyDateForDay(data.settings?.startDate, lesson.day);
 
   const prevPath = lesson.day > 1 ? (TEST_BY_DAY.has(lesson.day - 1) ? `/tes/${TEST_BY_DAY.get(lesson.day - 1).id}` : `/hari/${lesson.day - 1}`) : '/';
@@ -175,8 +177,8 @@ export function LessonDay({
 
         <div className="mt-5 grid grid-cols-3 gap-1.5 p-1 rounded-xl bg-white/10">
           {[
-            { id: 'siang', label: '1. Siang', sub: '13.00–15.00', icon: Sun },
-            { id: 'malam', label: '2. Malam', sub: '19.00–21.00', icon: Moon },
+            { id: 'siang', label: `1. ${sched.s1Period}`, sub: sched.s1Short, icon: Sun },
+            { id: 'malam', label: `2. ${sched.s2Period}`, sub: sched.s2Short, icon: Moon },
             { id: 'koreksi', label: '3. Kunci & Tes', sub: '5 Kata SRS', icon: ClipboardCheck },
           ].map(({ id, label, sub, icon: Icon }) => {
             const active = phase === id;
@@ -215,6 +217,7 @@ export function LessonDay({
       {phase === 'siang' && (
         <LessonSiangPhase
           lesson={lesson}
+          sched={sched}
           checks={checks}
           draft={draft}
           vocabStats={data.vocabStats}
@@ -241,6 +244,7 @@ export function LessonDay({
       {phase === 'malam' && (
         <LessonMalamPhase
           lesson={lesson}
+          sched={sched}
           checks={checks}
           draft={draft}
           settings={data.settings}

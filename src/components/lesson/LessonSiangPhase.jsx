@@ -12,6 +12,7 @@ import { EssayFeedback } from '../EssayFeedback.jsx';
 
 export function LessonSiangPhase({
   lesson,
+  sched,
   checks,
   draft,
   vocabStats,
@@ -47,7 +48,7 @@ export function LessonSiangPhase({
             )}
             <div>
               <span className="text-[11px] font-extrabold uppercase tracking-wider text-pine-700 dark:text-pine-300">
-                Langkah 1 • 13.00–13.20 WIB
+                Langkah 1 • {sched?.step1 || '13.00–13.20 WIB'}
               </span>
               <h2 className="text-base font-extrabold text-sumi dark:text-slate-100">
                 Ulang dari Ingatan
@@ -84,7 +85,7 @@ export function LessonSiangPhase({
             )}
             <div>
               <span className="text-[11px] font-extrabold uppercase tracking-wider text-pine-700 dark:text-pine-300">
-                Langkah 2 • 13.20–14.00 WIB
+                Langkah 2 • {sched?.step2 || '13.20–14.00 WIB'}
               </span>
               <h2 className="text-base font-extrabold text-sumi dark:text-slate-100">
                 Hafalkan 10 Kata &amp; Ungkapan
@@ -195,7 +196,7 @@ export function LessonSiangPhase({
 
         <div className="flex flex-wrap justify-between items-center gap-2 text-xs pt-1">
           <span className="text-slate-500 dark:text-slate-400">
-            14.00–14.10 WIB: Istirahat sejenak sebelum masuk pola kalimat.
+            {sched?.breakSiang || '14.00–14.10 WIB'}: Istirahat sejenak sebelum masuk pola kalimat.
           </span>
           <Link
             to={`/kosakata?day=${lesson.day}`}
@@ -220,7 +221,7 @@ export function LessonSiangPhase({
           )}
           <div>
             <span className="text-[11px] font-extrabold uppercase tracking-wider text-pine-700 dark:text-pine-300">
-              Langkah 3 • 14.10–14.55 WIB
+              Langkah 3 • {sched?.step3 || '14.10–14.55 WIB'}
             </span>
             <h2 className="text-base font-extrabold text-sumi dark:text-slate-100 jp">
               {lesson.grammar.heading}
@@ -334,7 +335,7 @@ export function LessonSiangPhase({
             onClick={onNextPhase}
             className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-pine-600 hover:bg-pine-700 text-white font-bold text-sm"
           >
-            Lanjut Sesi Malam <ArrowRight className="w-4 h-4" />
+            <span>Lanjut Sesi {sched?.s2Period || 'Malam'} <ArrowRight className="w-4 h-4" /></span>
           </button>
         </div>
       </section>

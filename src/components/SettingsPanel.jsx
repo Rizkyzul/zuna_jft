@@ -1,4 +1,5 @@
 import { Volume2, X } from 'lucide-react';
+import { StudyScheduleEditor } from './StudyScheduleEditor.jsx';
 
 export function SettingsPanel({ open, settings, onUpdate, onClose, onTestSpeak }) {
   if (!open) return null;
@@ -134,6 +135,12 @@ export function SettingsPanel({ open, settings, onUpdate, onClose, onTestSpeak }
             Mengubah tanggal mulai hanya menyesuaikan label kalender — <strong>progresmu tidak dihapus</strong>.
           </p>
         </div>
+
+        {/* Jam Belajar Harian */}
+        <StudyScheduleEditor
+          schedule={settings.studySchedule}
+          onChange={(studySchedule) => onUpdate({ studySchedule })}
+        />
 
         {/* Toggle Furigana / Bacaan, Romaji & Efek Suara */}
         <div className="space-y-2.5 pt-1">

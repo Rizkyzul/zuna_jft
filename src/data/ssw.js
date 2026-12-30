@@ -1,11 +1,8 @@
-// Data Kesiapan Sertifikat JFT-Basic A2 & SSW (Tokutei Ginou)
-// Fokus bidang: Pertanian (農業 / ASAT-NCA) & Pengolahan Makanan (飲食料品製造業 / OTAFF)
+// Data Kesiapan Sertifikat JFT-Basic A2 & 16 Bidang SSW (Tokutei Ginou 1)
+import { SECTOR_BY_ID } from './sswAllSectors.js';
 
-export const SSW_TRACKS = [
-  { id: 'both', label: 'Pertanian & Makanan' },
-  { id: 'agriculture', label: 'Pertanian (ASAT)' },
-  { id: 'food', label: 'Pengolahan Makanan (OTAFF)' },
-];
+export const SSW_VOCAB_AGRI = SECTOR_BY_ID.agriculture.vocab;
+export const SSW_VOCAB_FOOD = SECTOR_BY_ID.food.vocab;
 
 export const SSW_ROADMAP = [
   {
@@ -22,8 +19,8 @@ export const SSW_ROADMAP = [
   },
   {
     step: 3,
-    title: 'Ujian Keterampilan SSW (Ginou Shiken)',
-    desc: 'Pelajari buku teks resmi ASAT (Pertanian) dan/atau OTAFF (Pengolahan Makanan), lalu lulus ujian CBT.',
+    title: 'Ujian Keterampilan SSW (16 Bidang)',
+    desc: 'Pilih bidang kerjamu dari 16 sektor resmi Tokutei Ginou 1, pelajari istilah lapangan & lulus ujian keterampilan.',
     target: 'Sertifikat Bidang',
   },
   {
@@ -51,30 +48,6 @@ export const SSW_CHECKLIST_GROUPS = [
     ],
   },
   {
-    id: 'agri',
-    track: 'agriculture',
-    title: 'B. Ujian Keterampilan Pertanian (農業 / ASAT — NCA)',
-    items: [
-      { id: 'agri-sub', label: 'Tentukan sub-bidang: Tanaman (耕種農業) atau Peternakan (畜産農業)' },
-      { id: 'agri-pdf', label: 'Pelajari buku teks resmi ASAT (Bahasa Indonesia & istilah Jepang)' },
-      { id: 'agri-audio', label: 'Dengarkan audio MP3 instruksi kerja kebun/ternak dari portal ASAT' },
-      { id: 'agri-safe', label: 'Pahami keselamatan alat pertanian, panas musim panas, dan pestisida' },
-      { id: 'agri-cbt', label: 'Daftar & lulus ujian CBT ASAT (±70 soal / 60 menit)' },
-    ],
-  },
-  {
-    id: 'food',
-    track: 'food',
-    title: 'C. Ujian Keterampilan Pengolahan Makanan (飲食料品製造業 — OTAFF)',
-    items: [
-      { id: 'food-id', label: 'Baca buku teks resmi OTAFF versi Bahasa Indonesia sampai selesai' },
-      { id: 'food-jp', label: 'Cocokkan istilah penting di buku teks OTAFF versi Bahasa Jepang' },
-      { id: 'food-haccp', label: 'Kuasai prinsip HACCP, higiene tangan, suhu penyimpanan & kontaminasi silang' },
-      { id: 'food-safe', label: 'Pahami keselamatan kerja pabrik makanan (mesin pemotong, licin, luka)' },
-      { id: 'food-exam', label: 'Daftar & lulus ujian keterampilan OTAFF Pengolahan Makanan' },
-    ],
-  },
-  {
     id: 'work',
     track: 'all',
     title: 'D. Bahasa Kerja (Hou-Ren-So) & Persiapan Wawancara SSW',
@@ -85,52 +58,6 @@ export const SSW_CHECKLIST_GROUPS = [
       { id: 'work-docs', label: 'Siapkan paspor, sertifikat JFT-Basic, sertifikat SSW, & dokumen MCU' },
     ],
   },
-];
-
-export const SSW_VOCAB_AGRI = [
-  { jp: '農業', reading: 'のうぎょう', meaning: 'pertanian' },
-  { jp: '耕種', reading: 'こうしゅ', meaning: 'budidaya tanaman' },
-  { jp: '畜産', reading: 'ちくさん', meaning: 'peternakan' },
-  { jp: '畑', reading: 'はたけ', meaning: 'ladang / kebun sayur' },
-  { jp: 'ビニールハウス', reading: 'びにーるはうす', meaning: 'rumah kaca plastik' },
-  { jp: '種', reading: 'たね', meaning: 'benih / biji' },
-  { jp: '苗', reading: 'なえ', meaning: 'bibit' },
-  { jp: '土', reading: 'つち', meaning: 'tanah' },
-  { jp: '肥料', reading: 'ひりょう', meaning: 'pupuk' },
-  { jp: '農薬', reading: 'のうやく', meaning: 'pestisida' },
-  { jp: '収穫', reading: 'しゅうかく', meaning: 'panen' },
-  { jp: '出荷', reading: 'しゅっか', meaning: 'pengiriman hasil panen' },
-  { jp: '選別', reading: 'せんべつ', meaning: 'penyortiran' },
-  { jp: '水やり', reading: 'みずやり', meaning: 'menyiram tanaman' },
-  { jp: '草取り', reading: 'くさとり', meaning: 'menyiangi rumput liar' },
-  { jp: '剪定', reading: 'せんてい', meaning: 'pemangkasan ranting' },
-  { jp: '長靴', reading: 'ながぐつ', meaning: 'sepatu bot' },
-  { jp: '熱中症', reading: 'ねっちゅうしょう', meaning: 'sengatan panas (heatstroke)' },
-  { jp: '飼料', reading: 'しりょう', meaning: 'pakan ternak' },
-  { jp: '消毒', reading: 'しょうどく', meaning: 'disinfeksi' },
-];
-
-export const SSW_VOCAB_FOOD = [
-  { jp: '飲食料品製造', reading: 'いんしょくりょうひんせいぞう', meaning: 'pengolahan makanan & minuman' },
-  { jp: '衛生管理', reading: 'えいせいかんり', meaning: 'manajemen kebersihan / higiene' },
-  { jp: '食中毒', reading: 'しょくちゅうどく', meaning: 'keracunan makanan' },
-  { jp: '手洗い', reading: 'てあらい', meaning: 'cuci tangan' },
-  { jp: '殺菌', reading: 'さっきん', meaning: 'sterilisasi / membunuh kuman' },
-  { jp: '加熱', reading: 'かねつ', meaning: 'pemanasan / memasak' },
-  { jp: '冷却', reading: 'れいきゃく', meaning: 'pendinginan' },
-  { jp: '冷凍', reading: 'れいとう', meaning: 'pembekuan' },
-  { jp: '冷蔵', reading: 'れいぞう', meaning: 'penyimpanan dingin (kulkas)' },
-  { jp: '異物混入', reading: 'いぶつこんにゅう', meaning: 'kontaminasi benda asing' },
-  { jp: '原材料', reading: 'げんざいりょう', meaning: 'bahan baku' },
-  { jp: '消費期限', reading: 'しょうひきげん', meaning: 'batas waktu konsumsi (use-by)' },
-  { jp: '賞味期限', reading: 'しょうみきげん', meaning: 'baik digunakan sebelum (best-before)' },
-  { jp: '作業服', reading: 'さぎょうふく', meaning: 'seragam kerja' },
-  { jp: '手袋', reading: 'てぶくろ', meaning: 'sarung tangan' },
-  { jp: '包装', reading: 'ほうそう', meaning: 'pengemasan / packing' },
-  { jp: '検品', reading: 'けんぴん', meaning: 'pemeriksaan produk / QC' },
-  { jp: '不良品', reading: 'ふりょうひん', meaning: 'produk cacat' },
-  { jp: '清掃', reading: 'せいそう', meaning: 'pembersihan menyeluruh' },
-  { jp: '労災', reading: 'ろうさい', meaning: 'kecelakaan kerja' },
 ];
 
 export const SSW_WORK_PHRASES = [
@@ -181,57 +108,6 @@ export const SSW_WORK_PHRASES = [
     jp: 'ルールと衛生を守って、真面目に働きたいです。',
     reading: 'るーるとえいせいをまもって、まじめにはたらきたいです。',
     meaning: 'Saya ingin mematuhi aturan dan kebersihan, serta bekerja dengan sungguh-sungguh.',
-  },
-];
-
-export const SSW_VOCAB_EXTRA_SECTORS = [
-  {
-    id: 'kaigo',
-    label: 'Perawat Lansia (Kaigo / 介護)',
-    items: [
-      { jp: '介護', reading: 'かいご', meaning: 'perawatan lansia' },
-      { jp: '利用者', reading: 'りようしゃ', meaning: 'penghuni / pasien panti' },
-      { jp: '車いす', reading: 'くるまいす', meaning: 'kursi roda' },
-      { jp: '入浴', reading: 'にゅうよく', meaning: 'mandi (bantuan mandi)' },
-      { jp: '食事介助', reading: 'しょくじかいじょ', meaning: 'bantuan makan' },
-      { jp: 'おむつ交換', reading: 'おむつこうかん', meaning: 'ganti popok' },
-      { jp: '血圧', reading: 'けつあつ', meaning: 'tekanan darah' },
-      { jp: '転倒', reading: 'てんとう', meaning: 'terjatuh' },
-      { jp: '夜勤', reading: 'やきん', meaning: 'shift malam' },
-      { jp: '声かけ', reading: 'こえかけ', meaning: 'menyapa sebelum membantu' },
-    ],
-  },
-  {
-    id: 'restoran',
-    label: 'Restoran (Gaishoku / 外食)',
-    items: [
-      { jp: '接客', reading: 'せっきゃく', meaning: 'melayani tamu' },
-      { jp: '注文', reading: 'ちゅうもん', meaning: 'pesanan' },
-      { jp: 'お会計', reading: 'おかいけい', meaning: 'pembayaran / bill' },
-      { jp: '予約', reading: 'よやく', meaning: 'reservasi' },
-      { jp: '満席', reading: 'まんせき', meaning: 'tempat duduk penuh' },
-      { jp: 'アレルギー', reading: 'あれるぎー', meaning: 'alergi makanan' },
-      { jp: 'お冷や', reading: 'おひや', meaning: 'air putih dingin' },
-      { jp: '持ち帰り', reading: 'もちかえり', meaning: 'bungkus / takeaway' },
-      { jp: '厨房', reading: 'ちゅうぼう', meaning: 'dapur restoran' },
-      { jp: '片付け', reading: 'かたづけ', meaning: 'membereskan meja' },
-    ],
-  },
-  {
-    id: 'hotel',
-    label: 'Perhotelan (Shukuhaku / 宿泊)',
-    items: [
-      { jp: '客室', reading: 'きゃくしつ', meaning: 'kamar tamu' },
-      { jp: 'フロント', reading: 'ふろんと', meaning: 'resepsionis' },
-      { jp: 'ベッドメイキング', reading: 'べっどめいきんぐ', meaning: 'merapikan tempat tidur' },
-      { jp: 'アメニティ', reading: 'あめにてぃ', meaning: 'perlengkapan kamar' },
-      { jp: 'タオル', reading: 'たおる', meaning: 'handuk' },
-      { jp: '忘れ物', reading: 'わすれもの', meaning: 'barang tertinggal' },
-      { jp: 'チェックイン', reading: 'ちぇっくいん', meaning: 'check-in' },
-      { jp: 'チェックアウト', reading: 'ちぇっくあうと', meaning: 'check-out' },
-      { jp: '領収書', reading: 'りょうしゅうしょ', meaning: 'kuitansi resmi' },
-      { jp: 'ご案内', reading: 'ごあんない', meaning: 'mengantar / memandu tamu' },
-    ],
   },
 ];
 
