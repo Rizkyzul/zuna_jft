@@ -117,7 +117,7 @@ export function ParticlesTab({ tts }) {
       </div>
 
       <section className="rounded-2xl bg-white dark:bg-paper-darkCard border border-slate-200 dark:border-slate-800 p-5 shadow-soft space-y-3">
-        <h2 className="text-base font-extrabold">Step 1–3: 13 Partikel Inti JFT-Basic</h2>
+        <h2 className="text-base font-extrabold">Step 1–3: {PARTICLES_DATA.length} Partikel &amp; Ungkapan Inti JFT-Basic</h2>
         <div className="grid gap-2 sm:grid-cols-2">
           {PARTICLES_DATA.map((p) => (
             <div
@@ -148,7 +148,7 @@ export function ParticlesTab({ tts }) {
       </section>
 
       <section className="rounded-2xl bg-white dark:bg-paper-darkCard border border-slate-200 dark:border-slate-800 p-5 shadow-soft space-y-3">
-        <h2 className="text-base font-extrabold">Step 5: 4 Pola Wajib Menjelang Simulasi</h2>
+        <h2 className="text-base font-extrabold">Step 5: {PRE_SIMULATION_PATTERNS.length} Pola Wajib Menjelang Simulasi &amp; Kerja</h2>
         <div className="grid gap-3 sm:grid-cols-2">
           {PRE_SIMULATION_PATTERNS.map((pat) => (
             <div

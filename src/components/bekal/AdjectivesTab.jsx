@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Volume2 } from 'lucide-react';
+import { Volume2, ArrowLeftRight } from 'lucide-react';
 import { ADJECTIVE_QUIZ, ADJECTIVE_RULES, ADJECTIVE_TABLE } from '../../data/bekal.js';
 import { kanaToRomaji } from '../../lib/romaji.js';
 
@@ -24,7 +24,7 @@ export function AdjectivesTab({ showRomaji, tts }) {
             Step Belajar Kata Sifat い &amp; な
           </div>
           <p className="text-xs text-pine-800/80 dark:text-pine-200/80">
-            1. Pahami aturan い vs な → 2. Latih tabel 12 kata (tutup kolom) → 3. Kuis perubahan (10 soal).
+            1. Pahami aturan い vs な → 2. Latih tabel {ADJECTIVE_TABLE.length} kata (tutup kolom) → 3. Kuis perubahan ({ADJECTIVE_QUIZ.length} soal).
           </p>
         </div>
         <button
@@ -35,7 +35,7 @@ export function AdjectivesTab({ showRomaji, tts }) {
           }}
           className="px-3.5 py-2 rounded-xl bg-pine-600 hover:bg-pine-700 text-white text-xs font-bold"
         >
-          {quizOpen ? 'Tutup Kuis' : 'Step 3: Kuis Kata Sifat (10 Soal)'}
+          {quizOpen ? 'Tutup Kuis' : `Step 3: Kuis Kata Sifat (${ADJECTIVE_QUIZ.length} Soal)`}
         </button>
       </div>
 
@@ -138,7 +138,7 @@ export function AdjectivesTab({ showRomaji, tts }) {
 
       <section className="rounded-2xl bg-white dark:bg-paper-darkCard border border-slate-200 dark:border-slate-800 p-5 shadow-soft space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <h2 className="text-base font-extrabold">Step 2: Tabel 12 Kata Sifat Inti JFT</h2>
+          <h2 className="text-base font-extrabold">Step 2: Tabel {ADJECTIVE_TABLE.length} Kata Sifat Inti JFT</h2>
           <div className="flex flex-wrap gap-1.5">
             {[
               { key: 'neg', label: 'Negatif' },
@@ -161,7 +161,10 @@ export function AdjectivesTab({ showRomaji, tts }) {
           </div>
         </div>
 
-        <div className="text-[11px] font-bold text-slate-400 sm:hidden mb-1">Geser tabel ke kanan/kiri ↔</div>
+        <div className="text-[11px] font-bold text-slate-400 sm:hidden mb-1 flex items-center gap-1">
+          <span>Geser tabel ke kanan/kiri</span>
+          <ArrowLeftRight className="w-3.5 h-3.5" aria-hidden="true" />
+        </div>
         <div className="overflow-x-auto max-w-full thin-scroll">
           <table className="w-full min-w-[560px] text-sm">
             <thead>

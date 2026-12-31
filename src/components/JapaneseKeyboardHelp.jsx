@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Keyboard, X } from 'lucide-react';
+import { Keyboard, X, Globe } from 'lucide-react';
 
 export function JapaneseKeyboardHelp({ compact = false }) {
   const [open, setOpen] = useState(false);
@@ -47,7 +47,7 @@ export function JapaneseKeyboardHelp({ compact = false }) {
               <div className="rounded-xl bg-slate-50 dark:bg-paper-darkElev p-3">
                 <div className="font-extrabold text-sumi dark:text-slate-100">Android (Gboard)</div>
                 <p className="mt-0.5">
-                  Pengaturan → Bahasa → Tambah keyboard → pilih <strong>Japanese (Romaji / 12-keys)</strong>. Saat mengetik, tekan ikon 🌐 di keyboard.
+                  Pengaturan → Bahasa → Tambah keyboard → pilih <strong>Japanese (Romaji / 12-keys)</strong>. Saat mengetik, tekan ikon <Globe className="inline w-3.5 h-3.5 mx-0.5 text-pine-600 align-text-bottom" aria-label="Bola dunia" /> di keyboard.
                 </p>
               </div>
               <div className="rounded-xl bg-slate-50 dark:bg-paper-darkElev p-3">

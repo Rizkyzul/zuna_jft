@@ -1,6 +1,6 @@
 import { useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { BarChart3, Download, Upload, Trash2, Edit3, Check, Flame, Award, Mic } from 'lucide-react';
+import { BarChart3, Download, Upload, Trash2, Edit3, Check, Flame, Award, Mic, ArrowLeftRight } from 'lucide-react';
 import { ALL_VOCAB, TESTS } from '../data/curriculum.js';
 import { isVocabMastered } from '../lib/srs.js';
 
@@ -155,8 +155,9 @@ export function Evaluasi({
           </p>
         </div>
 
-        <div className="flex items-center justify-between text-[11px] font-bold text-slate-400 sm:hidden">
-          <span>Geser tabel ke kanan/kiri ↔</span>
+        <div className="flex items-center gap-1 text-[11px] font-bold text-slate-400 sm:hidden">
+          <span>Geser tabel ke kanan/kiri</span>
+          <ArrowLeftRight className="w-3.5 h-3.5" aria-hidden="true" />
         </div>
         <div className="overflow-x-auto max-w-full thin-scroll">
           <table className="w-full min-w-[600px] text-sm">

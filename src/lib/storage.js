@@ -34,6 +34,7 @@ function getDefaultData() {
       checks: {}, // { [itemId]: bool }
       targetJftDate: '',
       targetSkillDate: '',
+      skillBest: {}, // { [scopeId]: { score, total, date } }
     },
     streak: { current: 0, best: 0, lastDate: null },
     voicePracticeCount: 0,
@@ -57,7 +58,12 @@ export function loadStorage() {
       },
       streak: { ...base.streak, ...(parsed.streak || {}) },
       katakanaBest: { ...base.katakanaBest, ...(parsed.katakanaBest || {}) },
-      ssw: { ...base.ssw, ...(parsed.ssw || {}), checks: { ...(parsed.ssw?.checks || {}) } },
+      ssw: {
+        ...base.ssw,
+        ...(parsed.ssw || {}),
+        checks: { ...(parsed.ssw?.checks || {}) },
+        skillBest: { ...(parsed.ssw?.skillBest || {}) },
+      },
     };
   } catch {
     return getDefaultData();

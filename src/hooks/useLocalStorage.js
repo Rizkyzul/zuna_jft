@@ -129,7 +129,7 @@ export function useAppStore() {
 
   const toggleSswCheck = useCallback((itemId) => {
     setData((prev) => {
-      const cur = prev.ssw || { track: 'agriculture', checks: {}, targetJftDate: '', targetSkillDate: '' };
+      const cur = prev.ssw || { track: 'agriculture', checks: {}, targetJftDate: '', targetSkillDate: '', skillBest: {} };
       return markActivity({
         ...prev,
         ssw: {
@@ -137,6 +137,24 @@ export function useAppStore() {
           checks: { ...(cur.checks || {}), [itemId]: !cur.checks?.[itemId] },
         },
       });
+    });
+  }, []);
+
+  const saveSswSkillBest = useCallback((scopeId, score, total) => {
+    setData((prev) => {
+      const cur = prev.ssw || { track: 'agriculture', checks: {}, targetJftDate: '', targetSkillDate: '', skillBest: {} };
+      const prevBest = cur.skillBest?.[scopeId]?.score || 0;
+      const nextBest = Math.max(prevBest, score);
+      return markActivity({
+        ...prev,
+        ssw: {
+          ...cur,
+          skillBest: {
+            ...(cur.skillBest || {}),
+            [scopeId]: { score: nextBest, total, lastScore: score, date: new Date().toISOString() },
+          },
+        },
+      }, 2);
     });
   }, []);
 
@@ -168,6 +186,7 @@ export function useAppStore() {
     saveManualScore,
     updateSsw,
     toggleSswCheck,
+    saveSswSkillBest,
     exportJson,
     importJson,
     resetAll,

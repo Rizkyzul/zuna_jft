@@ -14,7 +14,15 @@ function shuffle(arr) {
 
 const PRESETS = [5, 10, 20, 30, 50];
 
-export function JftCustomVocabQuiz({ pool, allPool, soundEnabled, tts, onReviewVocab }) {
+export function JftCustomVocabQuiz({
+  pool,
+  allPool,
+  soundEnabled,
+  tts,
+  onReviewVocab,
+  title = 'Kuis Pilihan Ganda Bebas',
+  completionNote = 'Semua jawaban otomatis memperbarui jadwal ulang SRS kosakatamu!',
+}) {
   const [targetCount, setTargetCount] = useState(10);
   const [stage, setStage] = useState('setup'); // setup | active | done
   const [questions, setQuestions] = useState([]);
@@ -74,7 +82,7 @@ export function JftCustomVocabQuiz({ pool, allPool, soundEnabled, tts, onReviewV
       <div className="mx-auto max-w-xl rounded-2xl bg-white dark:bg-[#11182D] border border-slate-200/80 dark:border-[#27345A] p-6 space-y-5 shadow-soft">
         <div>
           <h2 className="text-lg font-extrabold text-slate-900 dark:text-white">
-            Kuis Pilihan Ganda Bebas
+            {title}
           </h2>
           <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
             Tersedia <strong>{pool.length}</strong> kata dari filter saat ini. Pilih berapa soal yang ingin kamu kerjakan!
@@ -131,7 +139,7 @@ export function JftCustomVocabQuiz({ pool, allPool, soundEnabled, tts, onReviewV
           Skor Akhir: {score} / {questions.length} ({Math.round((score / Math.max(1, questions.length)) * 100)}%)
         </h2>
         <p className="text-xs text-slate-500 dark:text-slate-400">
-          Semua jawaban otomatis memperbarui jadwal ulang SRS kosakatamu!
+          {completionNote}
         </p>
         <div className="flex flex-wrap justify-center gap-2">
           <button

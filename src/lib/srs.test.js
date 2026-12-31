@@ -24,9 +24,15 @@ import {
   SSW_WORK_PHRASES,
   SSW_OFFICIAL_LINKS,
 } from '../data/ssw.js';
-import { ALL_16_SSW_SECTORS } from '../data/sswAllSectors.js';
+import { ALL_16_SSW_SECTORS, TOTAL_SSW_VOCAB } from '../data/sswAllSectors.js';
+import { GENERAL_SSW_QUIZZES } from '../data/ssw/generalSkillQuizzes.js';
+import { WORK_CONVERSATIONS } from '../data/ssw/workDialogs.js';
+import { INTERVIEW_QUESTIONS, buildJikoshoukai } from '../data/ssw/interviewData.js';
+import { SAFETY_SIGNS, PAYSLIP_TERMS, LIFE_SURVIVAL_GUIDES } from '../data/ssw/workGuide.js';
 import { buildStudySchedule } from './studySchedule.js';
-import { PARTICLE_QUIZ, NUMBER_QUIZ, ADJECTIVE_TABLE, ADJECTIVE_QUIZ } from '../data/bekal.js';
+import { PARTICLE_QUIZ, NUMBER_QUIZ, ADJECTIVE_TABLE, ADJECTIVE_QUIZ, VERB_TABLE } from '../data/bekal.js';
+import { JFT_CORE_KANJI, JFT_PUBLIC_SIGNS, JFT_KANJI_QUIZ } from '../data/bekal/kanji.js';
+import { DAILY_PHRASES_CATEGORIES } from '../data/bekal/phrases.js';
 import { resolveVocabTheme } from './vocabIllustrationMap.js';
 
 describe('zuna JFT curriculum integrity', () => {
@@ -92,21 +98,46 @@ describe('SRS & answer helpers', () => {
     expect(getNextIncompleteDay({ 1: {}, 2: {} })).toBe(3);
   });
 
-  it('includes complete SSW Pertanian & Pengolahan Makanan data and verified URLs', () => {
-    expect(SSW_VOCAB_AGRI).toHaveLength(20);
-    expect(SSW_VOCAB_FOOD).toHaveLength(20);
-    expect(SSW_WORK_PHRASES.length).toBeGreaterThanOrEqual(8);
+  it('includes complete SSW work-ready content across all 16 sectors and verified URLs', () => {
+    expect(SSW_VOCAB_AGRI.length).toBeGreaterThanOrEqual(25);
+    expect(SSW_VOCAB_FOOD.length).toBeGreaterThanOrEqual(25);
+    expect(SSW_WORK_PHRASES.length).toBeGreaterThanOrEqual(25);
+    expect(WORK_CONVERSATIONS).toHaveLength(4);
     expect(SSW_OFFICIAL_LINKS.length).toBeGreaterThanOrEqual(6);
     for (const lk of SSW_OFFICIAL_LINKS) {
       expect(lk.url).toMatch(/^https?:\/\//);
     }
 
     expect(ALL_16_SSW_SECTORS).toHaveLength(16);
+    expect(TOTAL_SSW_VOCAB).toBe(430);
     for (const sec of ALL_16_SSW_SECTORS) {
-      expect(sec.vocab.length).toBeGreaterThanOrEqual(10);
+      expect(sec.vocab.length).toBeGreaterThanOrEqual(25);
       expect(sec.checklist.length).toBeGreaterThanOrEqual(4);
+      expect(sec.workPhrases.length).toBeGreaterThanOrEqual(5);
+      expect(sec.skillQuiz).toHaveLength(4);
+      expect(new Set(sec.vocab.map((v) => v.jp)).size).toBe(sec.vocab.length);
+      for (const q of sec.skillQuiz) {
+        expect(q.choices).toContain(q.answer);
+        expect(q.note.length).toBeGreaterThan(10);
+      }
       expect(sec.url).toMatch(/^https?:\/\//);
     }
+
+    expect(GENERAL_SSW_QUIZZES).toHaveLength(20);
+    for (const gq of GENERAL_SSW_QUIZZES) {
+      expect(gq.choices).toContain(gq.answer);
+      expect(gq.note.length).toBeGreaterThan(10);
+    }
+
+    expect(INTERVIEW_QUESTIONS).toHaveLength(10);
+    const intro = buildJikoshoukai({ name: 'リズキ', age: 24, sector: ALL_16_SSW_SECTORS[0] });
+    expect(intro.jp).toContain('リズキ');
+    expect(intro.jp).toContain('24');
+    expect(intro.jp).toContain('農業');
+
+    expect(SAFETY_SIGNS).toHaveLength(12);
+    expect(PAYSLIP_TERMS).toHaveLength(12);
+    expect(LIFE_SURVIVAL_GUIDES).toHaveLength(4);
   });
 
   it('builds dynamic study schedule blocks from user hours', () => {
@@ -118,22 +149,31 @@ describe('SRS & answer helpers', () => {
     expect(custom.step6).toBe('21.30–22.00 WITA');
   });
 
-  it('includes valid particle and number/time guided quizzes', () => {
-    expect(PARTICLE_QUIZ).toHaveLength(10);
+  it('includes expanded JFT Bekal kanji, particle, verb, number, phrase, and adjective materials', () => {
+    expect(JFT_CORE_KANJI).toHaveLength(80);
+    expect(JFT_PUBLIC_SIGNS).toHaveLength(12);
+    expect(JFT_KANJI_QUIZ).toHaveLength(16);
+    for (const kq of JFT_KANJI_QUIZ) {
+      expect(kq.choices).toContain(kq.answer);
+    }
+
+    expect(PARTICLE_QUIZ).toHaveLength(20);
     for (const q of PARTICLE_QUIZ) {
       expect(q.choices).toContain(q.answer);
       expect(q.full).toBeTruthy();
     }
-    expect(NUMBER_QUIZ).toHaveLength(10);
+    expect(NUMBER_QUIZ).toHaveLength(18);
     for (const q of NUMBER_QUIZ) {
       expect(q.choices).toContain(q.answer);
       expect(q.reading).toBeTruthy();
     }
-    expect(ADJECTIVE_TABLE).toHaveLength(12);
-    expect(ADJECTIVE_QUIZ).toHaveLength(10);
+    expect(VERB_TABLE).toHaveLength(25);
+    expect(ADJECTIVE_TABLE).toHaveLength(20);
+    expect(ADJECTIVE_QUIZ).toHaveLength(16);
     for (const q of ADJECTIVE_QUIZ) {
       expect(q.choices).toContain(q.answer);
     }
+    expect(DAILY_PHRASES_CATEGORIES).toHaveLength(6);
   });
 
   it('converts hiragana and katakana to readable romaji', () => {
@@ -309,7 +349,13 @@ describe('SRS & answer helpers', () => {
     expect(resolveVocabTheme({ jp: 'うし', reading: 'うし', meaning: 'sapi' }).id).toBe('animal_pet');
     expect(resolveVocabTheme({ jp: '牛肉', reading: 'ぎゅうにく', meaning: 'daging sapi' }).id).toBe('meat_fish');
     expect(resolveVocabTheme({ jp: 'あれ', reading: 'あれ', meaning: 'Itu' }).id).toBe('concept_seal');
+    expect(resolveVocabTheme({ jp: 'パンタグラフ', reading: 'ぱんたぐらふ', meaning: 'pantograf pengambil listrik atas' }).id).toBe('train_bus');
+    expect(resolveVocabTheme({ jp: '領収書', reading: 'りょうしゅうしょ', meaning: 'kuitansi resmi' }).id).toBe('money_shop');
+    expect(resolveVocabTheme({ jp: '節', reading: 'ふし', meaning: 'mata kayu' }).id).toBe('nature_mountain');
+    expect(resolveVocabTheme({ jp: '頭上注意', reading: 'ずじょうちゅうい', meaning: 'awas benda jatuh dari atas' }).id).toBe('safety_work');
+    expect(resolveVocabTheme({ jp: '耳栓', reading: 'みみせん', meaning: 'penyumbat telinga anti-bising' }).id).toBe('safety_work');
+    expect(resolveVocabTheme({ jp: '冷却水', reading: 'れいきゃくすい', meaning: 'air radiator / coolant' }).id).toBe('car_bike');
     expect(ALL_16_SSW_SECTORS).toHaveLength(16);
-    expect(ALL_16_SSW_SECTORS.reduce((n, s) => n + s.vocab.length, 0)).toBe(180);
+    expect(ALL_16_SSW_SECTORS.reduce((n, s) => n + s.vocab.length, 0)).toBe(430);
   });
 });

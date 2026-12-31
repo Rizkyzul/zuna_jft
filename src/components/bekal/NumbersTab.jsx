@@ -192,6 +192,46 @@ export function NumbersTab({ tts }) {
           </section>
         </div>
       </div>
+
+      {/* Penghitung Benda (Counters) & Tanggal Khusus */}
+      <div className="grid gap-4 md:grid-cols-2">
+        <section className="rounded-2xl bg-white dark:bg-paper-darkCard border border-slate-200 dark:border-slate-800 p-5 shadow-soft space-y-3">
+          <h2 className="text-base font-extrabold">Satuan Penghitung Wajib JFT &amp; Kerja (Counters)</h2>
+          <div className="space-y-1.5 text-xs">
+            {NUMBERS_DATA.counters.map(([read, label, desc]) => (
+              <button
+                key={label}
+                type="button"
+                onClick={() => tts.speak(read.split('・')[0])}
+                className="w-full px-3 py-2 rounded-lg bg-slate-50 dark:bg-paper-darkElev text-left hover:bg-pine-50 flex flex-wrap items-center justify-between gap-2"
+              >
+                <div>
+                  <div className="jp font-extrabold text-sumi dark:text-slate-100">{label}</div>
+                  <div className="text-[11px] text-slate-500">{desc}</div>
+                </div>
+                <span className="jp font-bold text-pine-700 dark:text-pine-300">{read}</span>
+              </button>
+            ))}
+          </div>
+        </section>
+
+        <section className="rounded-2xl bg-white dark:bg-paper-darkCard border border-slate-200 dark:border-slate-800 p-5 shadow-soft space-y-3">
+          <h2 className="text-base font-extrabold">Tanggal Penting dalam Sebulan (1日–24日)</h2>
+          <div className="grid grid-cols-2 gap-1.5 text-xs">
+            {NUMBERS_DATA.monthDays.map(([jp, read, id]) => (
+              <button
+                key={jp}
+                type="button"
+                onClick={() => tts.speak(read)}
+                className="px-3 py-2 rounded-lg bg-slate-50 dark:bg-paper-darkElev text-left hover:bg-pine-50 flex items-center justify-between gap-1"
+              >
+                <span className="font-extrabold">{jp} <span className="text-slate-400 font-normal">({id.replace('Tanggal ', 'Tgl ')})</span></span>
+                <span className="jp font-bold text-pine-700 dark:text-pine-300">{read}</span>
+              </button>
+            ))}
+          </div>
+        </section>
+      </div>
     </div>
   );
 }

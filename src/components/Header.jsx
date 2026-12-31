@@ -11,6 +11,7 @@ import {
   Settings,
   Sun,
   Moon,
+  Coffee,
 } from 'lucide-react';
 
 const NAV_ITEMS = [
@@ -23,7 +24,7 @@ const NAV_ITEMS = [
   { to: '/ssw', label: 'SSW', icon: Briefcase },
 ];
 
-export function Header({ theme, onToggleTheme, onOpenSettings, nextDay = 1 }) {
+export function Header({ theme, onToggleTheme, onOpenSettings, onOpenCoffee, nextDay = 1 }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const { pathname } = useLocation();
 
@@ -96,6 +97,18 @@ export function Header({ theme, onToggleTheme, onOpenSettings, nextDay = 1 }) {
         </nav>
 
         <div className="flex items-center gap-1.5 shrink-0">
+          {onOpenCoffee && (
+            <button
+              type="button"
+              onClick={onOpenCoffee}
+              className="hidden sm:inline-flex min-h-[36px] h-9 items-center justify-center gap-1.5 px-3 rounded-xl bg-gradient-to-r from-amber-500 to-[#C9352B] text-white text-xs font-extrabold shadow-sm hover:brightness-110 active:scale-95 transition-all duration-200"
+              aria-label="Traktir kopi developer via QRIS"
+            >
+              <Coffee className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+              <span>Kopi</span>
+            </button>
+          )}
+
           <button
             type="button"
             onClick={onToggleTheme}
@@ -176,6 +189,24 @@ export function Header({ theme, onToggleTheme, onOpenSettings, nextDay = 1 }) {
                 <span>{label}</span>
               </NavLink>
             ))}
+            {onOpenCoffee && (
+              <button
+                type="button"
+                tabIndex={menuOpen ? 0 : -1}
+                onClick={(e) => {
+                  e.currentTarget?.blur();
+                  setMenuOpen(false);
+                  onOpenCoffee();
+                }}
+                style={{ transitionDelay: menuOpen ? `${items.length * 25}ms` : '0ms' }}
+                className={`sm:col-span-2 min-h-[44px] px-3.5 py-2.5 rounded-xl flex items-center justify-center gap-2 text-sm font-extrabold text-white bg-gradient-to-r from-amber-500 via-orange-500 to-[#C9352B] shadow-sm transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.98] ${
+                  menuOpen ? 'opacity-100 translate-y-0' : 'opacity-0 -translate-y-1'
+                }`}
+              >
+                <Coffee className="w-4 h-4 shrink-0" aria-hidden="true" />
+                <span>Traktir Kopi Developer (QRIS)</span>
+              </button>
+            )}
           </div>
         </nav>
       </div>

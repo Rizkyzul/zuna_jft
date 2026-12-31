@@ -1,0 +1,145 @@
+// 80 Kanji Inti & 12 Rambu Publik JFT-Basic A1-A2 + Kuis Baca Kanji
+
+export const JFT_KANJI_CATEGORIES = [
+  { id: 'all', label: 'Semua (80)' },
+  { id: 'angka', label: 'Angka & Uang' },
+  { id: 'waktu', label: 'Waktu & Hari' },
+  { id: 'arah', label: 'Arah & Posisi' },
+  { id: 'orang', label: 'Orang & Tempat' },
+  { id: 'kota', label: 'Stasiun & Kota' },
+  { id: 'aksi', label: 'Kata Kerja' },
+  { id: 'alam', label: 'Alam & Cuaca' },
+  { id: 'kerja', label: 'Rambu & Kerja' },
+];
+
+export const JFT_CORE_KANJI = [
+  // 1. Angka & Uang (14)
+  { cat: 'angka', kanji: '一', reading: 'いち・ひとつ', arti: 'satu', exJp: '一つください', exRead: 'ひとつください', exId: 'Minta satu' },
+  { cat: 'angka', kanji: '二', reading: 'に・ふたつ', arti: 'dua', exJp: '二人で来ます', exRead: 'ふたりできます', exId: 'Datang berdua' },
+  { cat: 'angka', kanji: '三', reading: 'さん・みっつ', arti: 'tiga', exJp: '三月三日', exRead: 'さんがつみっか', exId: 'Tanggal 3 Maret' },
+  { cat: 'angka', kanji: '四', reading: 'よん・し・よっつ', arti: 'empat', exJp: '四時に起きます', exRead: 'よじにおきます', exId: 'Bangun jam 4' },
+  { cat: 'angka', kanji: '五', reading: 'ご・いつつ', arti: 'lima', exJp: '五分待ちます', exRead: 'ごふんまちます', exId: 'Menunggu 5 menit' },
+  { cat: 'angka', kanji: '六', reading: 'ろく・むっつ', arti: 'enam', exJp: '六百円', exRead: 'ろっぴゃくえん', exId: '600 yen' },
+  { cat: 'angka', kanji: '七', reading: 'なな・しち・ななつ', arti: 'tujuh', exJp: '七時半', exRead: 'しちじはん', exId: 'Jam 7.30' },
+  { cat: 'angka', kanji: '八', reading: 'はち・やっつ', arti: 'delapan', exJp: '八千円', exRead: 'はっせんえん', exId: '8.000 yen' },
+  { cat: 'angka', kanji: '九', reading: 'きゅう・く・ここのつ', arti: 'sembilan', exJp: '九時に始まります', exRead: 'くじにはじまります', exId: 'Mulai jam 9' },
+  { cat: 'angka', kanji: '十', reading: 'じゅう・とお', arti: 'sepuluh', exJp: '十分休憩します', exRead: 'じゅっぷんきゅうけいします', exId: 'Istirahat 10 menit' },
+  { cat: 'angka', kanji: '百', reading: 'ひゃく', arti: 'ratus', exJp: '三百円です', exRead: 'さんびゃくえんです', exId: 'Harganya 300 yen' },
+  { cat: 'angka', kanji: '千', reading: 'せん', arti: 'ribu', exJp: '三千円払います', exRead: 'さんぜんえんはらいます', exId: 'Membayar 3.000 yen' },
+  { cat: 'angka', kanji: '万', reading: 'まん', arti: 'puluh ribu', exJp: '一万円札', exRead: 'いちまんえんさつ', exId: 'Uang kertas 10.000 yen' },
+  { cat: 'angka', kanji: '円', reading: 'えん', arti: 'yen (mata uang Jepang)', exJp: '五百円玉', exRead: 'ごひゃくえんだま', exId: 'Koin 500 yen' },
+
+  // 2. Waktu & Hari (12)
+  { cat: 'waktu', kanji: '日', reading: 'にち・ひ・か', arti: 'hari / matahari', exJp: '日曜日', exRead: 'にちようび', exId: 'Hari Minggu' },
+  { cat: 'waktu', kanji: '月', reading: 'がつ・げつ・つき', arti: 'bulan', exJp: '来月帰ります', exRead: 'らいげつかえります', exId: 'Pulang bulan depan' },
+  { cat: 'waktu', kanji: '年', reading: 'ねん・とし', arti: 'tahun', exJp: '今年日本へ来ます', exRead: 'ことしにほんへきます', exId: 'Tahun ini datang ke Jepang' },
+  { cat: 'waktu', kanji: '週', reading: 'しゅう', arti: 'pekan / minggu', exJp: '毎週水曜日', exRead: 'まいしゅうすいようび', exId: 'Setiap hari Rabu' },
+  { cat: 'waktu', kanji: '時', reading: 'じ・とき', arti: 'jam / waktu', exJp: '何時ですか', exRead: 'なんじですか', exId: 'Jam berapa?' },
+  { cat: 'waktu', kanji: '分', reading: 'ふん・ぷん・わかる', arti: 'menit / paham', exJp: 'よく分かります', exRead: 'よくわかります', exId: 'Mengerti dengan baik' },
+  { cat: 'waktu', kanji: '半', reading: 'はん', arti: 'setengah', exJp: '八時半から', exRead: 'はちじはんから', exId: 'Dari jam 8.30' },
+  { cat: 'waktu', kanji: '今', reading: 'いま・こん', arti: 'sekarang', exJp: '今日休みます', exRead: 'きょうやすみます', exId: 'Hari ini libur' },
+  { cat: 'waktu', kanji: '朝', reading: 'あさ', arti: 'pagi', exJp: '朝礼が始まります', exRead: 'ちょうれいがはじまります', exId: 'Briefing pagi dimulai' },
+  { cat: 'waktu', kanji: '昼', reading: 'ひる', arti: 'siang', exJp: '昼休みは一時まで', exRead: 'ひるやすみはいちじまで', exId: 'Istirahat siang sampai jam 1' },
+  { cat: 'waktu', kanji: '夜', reading: 'よる・や', arti: 'malam', exJp: '夜勤のシフト', exRead: 'やきんのしふと', exId: 'Shift kerja malam' },
+  { cat: 'waktu', kanji: '前', reading: 'まえ・ぜん', arti: 'sebelum / depan', exJp: '午前十時前', exRead: 'ごぜんじゅうじまえ', exId: 'Sebelum jam 10 pagi' },
+
+  // 3. Arah & Posisi (10)
+  { cat: 'arah', kanji: '後', reading: 'あと・うしろ・ご', arti: 'sesudah / belakang', exJp: '午後三時に会います', exRead: 'ごごさんじにあいます', exId: 'Bertemu jam 3 sore' },
+  { cat: 'arah', kanji: '上', reading: 'うえ・あ（げる）', arti: 'atas', exJp: '机の上', exRead: 'つくえのうえ', exId: 'Di atas meja' },
+  { cat: 'arah', kanji: '下', reading: 'した・さ（がる）', arti: 'bawah / turun', exJp: '靴下を履きます', exRead: 'くつしたをはきます', exId: 'Memakai kaus kaki' },
+  { cat: 'arah', kanji: '左', reading: 'ひだり', arti: 'kiri', exJp: '左に曲がります', exRead: 'ひだりにまがります', exId: 'Belok ke kiri' },
+  { cat: 'arah', kanji: '右', reading: 'みぎ', arti: 'kanan', exJp: '右側にあります', exRead: 'みぎがわにあります', exId: 'Ada di sebelah kanan' },
+  { cat: 'arah', kanji: '中', reading: 'なか・ちゅう', arti: 'dalam / sedang', exJp: '箱の中', exRead: 'はこのなか', exId: 'Di dalam kotak' },
+  { cat: 'arah', kanji: '外', reading: 'そと・がい', arti: 'luar', exJp: '外で待ちます', exRead: 'そとでまちます', exId: 'Menunggu di luar' },
+  { cat: 'arah', kanji: '東', reading: 'ひがし・とう', arti: 'timur', exJp: '駅の東口', exRead: 'えきのひがしぐち', exId: 'Pintu timur stasiun' },
+  { cat: 'arah', kanji: '西', reading: 'にし', arti: 'barat', exJp: '西口から出ます', exRead: 'にしぐちからでます', exId: 'Keluar dari pintu barat' },
+  { cat: 'arah', kanji: '北', reading: 'きた', arti: 'utara', exJp: '北口で待ち合わせ', exRead: 'きたぐちでまちあわせ', exId: 'Ketemuan di pintu utara' },
+
+  // 4. Orang & Tempat Harian (10)
+  { cat: 'orang', kanji: '人', reading: 'ひと・じん・にん', arti: 'orang', exJp: 'インドネシア人', exRead: 'いんどねしあじん', exId: 'Orang Indonesia' },
+  { cat: 'orang', kanji: '男', reading: 'おとこ・だん', arti: 'laki-laki', exJp: '男の人', exRead: 'おとこのひと', exId: 'Orang laki-laki' },
+  { cat: 'orang', kanji: '女', reading: 'おんな・じょ', arti: 'perempuan', exJp: '女の人', exRead: 'おんなのひと', exId: 'Orang perempuan' },
+  { cat: 'orang', kanji: '名', reading: 'な・めい', arti: 'nama', exJp: 'お名前は何ですか', exRead: 'おなまえはなんですか', exId: 'Siapa nama Anda?' },
+  { cat: 'orang', kanji: '語', reading: 'ご', arti: 'bahasa', exJp: '日本語を話します', exRead: 'にほんごをはなします', exId: 'Berbicara bahasa Jepang' },
+  { cat: 'orang', kanji: '国', reading: 'くに・こく', arti: 'negara', exJp: '外国から来ました', exRead: 'がいこくからきました', exId: 'Datang dari luar negeri' },
+  { cat: 'orang', kanji: '家', reading: 'いえ・うち・か', arti: 'rumah / keluarga', exJp: '家族と電話します', exRead: 'かぞくとでんわします', exId: 'Menelepon keluarga' },
+  { cat: 'orang', kanji: '会', reading: 'あ（う）・かい', arti: 'bertemu / perusahaan', exJp: '会社の寮', exRead: 'かいしゃのりょう', exId: 'Asrama perusahaan' },
+  { cat: 'orang', kanji: '社', reading: 'しゃ', arti: 'perusahaan', exJp: '社員食堂', exRead: 'しゃいんしょくどう', exId: 'Kantin karyawan' },
+  { cat: 'orang', kanji: '店', reading: 'みせ・てん', arti: 'toko / warung', exJp: 'コンビニの店員', exRead: 'こんびにのてんいん', exId: 'Pegawai minimarket' },
+
+  // 5. Stasiun, Kota & Sifat Dasar (10)
+  { cat: 'kota', kanji: '駅', reading: 'えき', arti: 'stasiun', exJp: '駅前で降ります', exRead: 'えきまえでおります', exId: 'Turun di depan stasiun' },
+  { cat: 'kota', kanji: '車', reading: 'くるま・しゃ', arti: 'mobil / kendaraan', exJp: '自転車で通います', exRead: 'じてんしゃでかよいます', exId: 'Berangkat naik sepeda' },
+  { cat: 'kota', kanji: '道', reading: 'みち・どう', arti: 'jalan', exJp: 'この道をまっすぐ', exRead: 'このみちをまっすぐ', exId: 'Lurus lewat jalan ini' },
+  { cat: 'kota', kanji: '病', reading: 'びょう', arti: 'sakit', exJp: '病院へ行きます', exRead: 'びょういんへいきます', exId: 'Pergi ke rumah sakit' },
+  { cat: 'kota', kanji: '買', reading: 'か（う）・ばい', arti: 'beli', exJp: 'スーパーで買います', exRead: 'すーぱーでかいます', exId: 'Beli di supermarket' },
+  { cat: 'kota', kanji: '安', reading: 'やす（い）・あん', arti: 'murah / aman', exJp: '安全第一', exRead: 'あんぜんだいいち', exId: 'Keselamatan nomor satu' },
+  { cat: 'kota', kanji: '高', reading: 'たか（い）・こう', arti: 'mahal / tinggi', exJp: '熱が高いです', exRead: 'ねつがたかいです', exId: 'Demamnya tinggi' },
+  { cat: 'kota', kanji: '新', reading: 'あたら（しい）・しん', arti: 'baru', exJp: '新しい仕事', exRead: 'あたらしいしごと', exId: 'Pekerjaan baru' },
+  { cat: 'kota', kanji: '大', reading: 'おお（きい）・だい', arti: 'besar', exJp: '大丈夫ですか', exRead: 'だいじょうぶですか', exId: 'Apakah tidak apa-apa?' },
+  { cat: 'kota', kanji: '小', reading: 'ちい（さい）・しょう', arti: 'kecil', exJp: '小さい箱に入れます', exRead: 'ちいさいはこにいれます', exId: 'Masukkan ke kotak kecil' },
+
+  // 6. Kata Kerja Inti JFT & Kerja (12)
+  { cat: 'aksi', kanji: '行', reading: 'い（く）・こう', arti: 'pergi', exJp: '工場へ行きます', exRead: 'こうじょうへいきます', exId: 'Pergi ke pabrik' },
+  { cat: 'aksi', kanji: '来', reading: 'く（る）・らい', arti: 'datang', exJp: '来週から始めます', exRead: 'らいしゅうからはじめます', exId: 'Mulai minggu depan' },
+  { cat: 'aksi', kanji: '見', reading: 'み（る）・けん', arti: 'melihat / cek', exJp: 'よく見てください', exRead: 'よくみてください', exId: 'Tolong lihat dengan teliti' },
+  { cat: 'aksi', kanji: '聞', reading: 'き（く）・ぶん', arti: 'mendengar / bertanya', exJp: '説明を聞きます', exRead: 'せつめいをききます', exId: 'Mendengar penjelasan' },
+  { cat: 'aksi', kanji: '食', reading: 'た（べる）・しょく', arti: 'makan', exJp: '食堂で食べます', exRead: 'しょくどうでたべます', exId: 'Makan di kantin' },
+  { cat: 'aksi', kanji: '飲', reading: 'の（む）・いん', arti: 'minum', exJp: '水を飲みます', exRead: 'みずをのみます', exId: 'Minum air' },
+  { cat: 'aksi', kanji: '書', reading: 'か（く）・しょ', arti: 'menulis', exJp: '書類を書きます', exRead: 'しょるいをかきます', exId: 'Menulis dokumen' },
+  { cat: 'aksi', kanji: '読', reading: 'よ（む）・どく', arti: 'membaca', exJp: 'マニュアルを読む', exRead: 'まにゅあるをよむ', exId: 'Membaca panduan SOP' },
+  { cat: 'aksi', kanji: '話', reading: 'はな（す）・わ', arti: 'berbicara', exJp: 'ゆっくり話して', exRead: 'ゆっくりはなして', exId: 'Tolong bicara pelan' },
+  { cat: 'aksi', kanji: '休', reading: 'やす（む）・きゅう', arti: 'istirahat / libur', exJp: '少し休みましょう', exRead: 'すこしやすみましょう', exId: 'Mari istirahat sebentar' },
+  { cat: 'aksi', kanji: '入', reading: 'はい（る）・い（れる）・にゅう', arti: 'masuk / memasukkan', exJp: '箱に入れます', exRead: 'はこにいれます', exId: 'Masukkan ke kotak' },
+  { cat: 'aksi', kanji: '出', reading: 'で（る）・だ（す）・しゅつ', arti: 'keluar / mengeluarkan', exJp: 'ゴミを出します', exRead: 'ごみをだします', exId: 'Membuang sampah' },
+
+  // 7. Alam & Cuaca (6)
+  { cat: 'alam', kanji: '火', reading: 'ひ・か', arti: 'api / Selasa', exJp: '火気厳禁', exRead: 'かきげんきん', exId: 'Dilarang menyalakan api' },
+  { cat: 'alam', kanji: '水', reading: 'みず・すい', arti: 'air / Rabu', exJp: '水で洗います', exRead: 'みずであらいます', exId: 'Cuci dengan air' },
+  { cat: 'alam', kanji: '木', reading: 'き・もく', arti: 'pohon / kayu / Kamis', exJp: '木材を運びます', exRead: 'もくざいをはこびます', exId: 'Mengangkut kayu' },
+  { cat: 'alam', kanji: '金', reading: 'かね・きん', arti: 'uang / logam / Jumat', exJp: '金曜日までです', exRead: 'きんようびまでです', exId: 'Batas hari Jumat' },
+  { cat: 'alam', kanji: '土', reading: 'つち・ど', arti: 'tanah / Sabtu', exJp: '土曜日は休み', exRead: 'どようびはやすみ', exId: 'Hari Sabtu libur' },
+  { cat: 'alam', kanji: '電', reading: 'でん', arti: 'listrik', exJp: '電源を切ります', exRead: 'でんげんをきります', exId: 'Mematikan daya listrik' },
+
+  // 8. Rambu & Kosakata Tempat Kerja (6)
+  { cat: 'kerja', kanji: '口', reading: 'くち・ぐち', arti: 'pintu / mulut', exJp: '非常口はあそこ', exRead: 'ひじょうぐちはあそこ', exId: 'Pintu darurat di sebelah sana' },
+  { cat: 'kerja', kanji: '止', reading: 'と（まる）・し', arti: 'berhenti', exJp: '機械を止めます', exRead: 'きかいをとめます', exId: 'Menghentikan mesin' },
+  { cat: 'kerja', kanji: '開', reading: 'あ（ける）・かい', arti: 'membuka', exJp: '窓を開けてください', exRead: 'まどをあけてください', exId: 'Tolong buka jendela' },
+  { cat: 'kerja', kanji: '閉', reading: 'し（める）・へい', arti: 'menutup', exJp: 'ドアを閉めます', exRead: 'どあをしめます', exId: 'Menutup pintu' },
+  { cat: 'kerja', kanji: '押', reading: 'お（す）', arti: 'tekan / dorong', exJp: 'このボタンを押す', exRead: 'このぼたんをおす', exId: 'Tekan tombol ini' },
+  { cat: 'kerja', kanji: '引', reading: 'ひ（く）', arti: 'tarik', exJp: 'ドアを引いて開ける', exRead: 'どあをひいてあける', exId: 'Tarik pintu untuk buka' },
+];
+
+export const JFT_PUBLIC_SIGNS = [
+  { kanji: '入口', reading: 'いりぐち', arti: 'Pintu Masuk' },
+  { kanji: '出口', reading: 'でぐち', arti: 'Pintu Keluar' },
+  { kanji: '非常口', reading: 'ひじょうぐち', arti: 'Pintu Darurat' },
+  { kanji: '押す', reading: 'おす', arti: 'Dorong (pada pintu)' },
+  { kanji: '引く', reading: 'ひく', arti: 'Tarik (pada pintu)' },
+  { kanji: '営業中', reading: 'えいぎょうちゅう', arti: 'Toko Sedang Buka' },
+  { kanji: '準備中', reading: 'じゅんびちゅう', arti: 'Sedang Persiapan (Tutup Sementara)' },
+  { kanji: '定休日', reading: 'ていきゅうび', arti: 'Hari Libur Rutin Toko' },
+  { kanji: '使用中', reading: 'しようちゅう', arti: 'Sedang Dipakai (Toilet/Alat)' },
+  { kanji: '故障中', reading: 'こしょうちゅう', arti: 'Sedang Rusak / Tidak Berfungsi' },
+  { kanji: '無料', reading: 'むりょう', arti: 'Gratis (¥0)' },
+  { kanji: '割引', reading: 'わりびき', arti: 'Diskon / Potongan Harga' },
+];
+
+export const JFT_KANJI_QUIZ = [
+  { prompt: 'Cara baca kanji 「駅」 adalah:', choices: ['えき (stasiun)', 'びょういん (rumah sakit)', 'みせ (toko)'], answer: 'えき (stasiun)', note: '駅 = えき (stasiun kereta).' },
+  { prompt: 'Arti papan pintu 「押す」 di minimarket/gedung adalah:', choices: ['Dorong', 'Tarik', 'Dilarang Masuk'], answer: 'Dorong', note: '押す (おす) = dorong; 引く (ひく) = tarik.' },
+  { prompt: 'Jika di pintu restoran tertulis 「準備中」, artinya:', choices: ['Sedang persiapan / belum buka', 'Sedang buka melayani tamu', 'Sedang diskon besar'], answer: 'Sedang persiapan / belum buka', note: '準備中 (じゅんびちゅう) = persiapan. Jika buka tertulis 営業中 (えいぎょうちゅう).' },
+  { prompt: 'Tanda di ATM/mesin bertuliskan 「故障中」 berarti:', choices: ['Sedang rusak / gangguan', 'Gratis tanpa biaya', 'Sedang ada promo'], answer: 'Sedang rusak / gangguan', note: '故障中 (こしょうちゅう) = sedang rusak; jangan digunakan dulu.' },
+  { prompt: 'Cara baca 「午前八時半」 adalah:', choices: ['ごぜんはちじはん (08.30 pagi)', 'ごごはちじ (20.00 malam)', 'ごぜんしちじはん (07.30 pagi)'], answer: 'ごぜんはちじはん (08.30 pagi)', note: '午前 = pagi AM, 八時半 = jam 8 lewat 30 menit.' },
+  { prompt: 'Arti tanda 「非常口」 di dinding gedung atau pabrik adalah:', choices: ['Pintu Keluar Darurat', 'Pintu Khusus Karyawan', 'Gudang Alat Kebersihan'], answer: 'Pintu Keluar Darurat', note: '非常口 (ひじょうぐち) wajib bebas dari barang penghalang setiap saat.' },
+  { prompt: 'Cara baca 「三百円」 pada label harga adalah:', choices: ['さんびゃくえん', 'さんひゃくえん', 'ろっぴゃくえん'], answer: 'さんびゃくえん', note: 'Perubahan bunyi khusus: 三 (さん) + 百 (ひゃく) → さんびゃく.' },
+  { prompt: 'Arti label stiker kuning 「３０％割引」 di supermarket adalah:', choices: ['Diskon / potongan harga 30%', 'Kenaikan harga 30%', 'Kadar gula 30%'], answer: 'Diskon / potongan harga 30%', note: '割引 (わりびき) = diskon potongan harga.' },
+  { prompt: 'Kata 「東口」 pada papan petunjuk stasiun dibaca:', choices: ['ひがしぐち (Pintu Timur)', 'にしぐち (Pintu Barat)', 'きたぐち (Pintu Utara)'], answer: 'ひがしぐち (Pintu Timur)', note: '東 = timur (ひがし), 口 = pintu/gerbang (ぐち).' },
+  { prompt: 'Arti tulisan 「木曜日」 pada jadwal shift kerja adalah:', choices: ['Hari Kamis', 'Hari Selasa', 'Hari Jumat'], answer: 'Hari Kamis', note: '月 Sen, 火 Sel, 水 Rab, 木 Kam, 金 Jum, 土 Sab, 日 Min.' },
+  { prompt: 'Kalimat 「電源を切ります」 artinya:', choices: ['Mematikan daya listrik mesin', 'Menyalakan lampu ruangan', 'Mengisi ulang baterai'], answer: 'Mematikan daya listrik mesin', note: '電源 (でんげん) = sumber listrik; 切る (きる) = memutus/mematikan.' },
+  { prompt: 'Tulisan 「入口」 di depan gedung dibaca:', choices: ['いりぐち (Pintu Masuk)', 'でぐち (Pintu Keluar)', 'いれぐち'], answer: 'いりぐち (Pintu Masuk)', note: '入口 dibaca いりぐち (bukan はいりぐち!). 出口 = でぐち.' },
+  { prompt: 'Di toilet umum tertulis 「使用中」. Artinya:', choices: ['Sedang digunakan / ada orang di dalam', 'Sedang kosong boleh masuk', 'Sedang dalam perbaikan'], answer: 'Sedang digunakan / ada orang di dalam', note: '使用中 (しようちゅう) = sedang dipakai.' },
+  { prompt: 'Papan harga bertuliskan 「無料」 berarti:', choices: ['Gratis tanpa bayar', 'Harga sangat mahal', 'Hanya bayar tunai'], answer: 'Gratis tanpa bayar', note: '無 (tidak ada) + 料 (biaya) = 無料 (むりょう / gratis).' },
+  { prompt: 'Cara baca 「来月」 (bulan depan) yang benar adalah:', choices: ['らいげつ', 'こんげつ', 'せんげつ'], answer: 'らいげつ', note: '先月 (bulan lalu), 今月 (bulan ini), 来月 (bulan depan).' },
+  { prompt: 'Jika di label barang tertulis 「右に回す」, instruksinya adalah:', choices: ['Putar ke kanan', 'Geser ke kiri', 'Angkat ke atas'], answer: 'Putar ke kanan', note: '右 = みぎ (kanan); 左 = ひだり (kiri).' },
+];

@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { ArrowLeftRight } from 'lucide-react';
 import { VERB_HOMOPHONE_NOTE, VERB_RULES, VERB_TABLE } from '../../data/bekal.js';
 import { checkSpeechOrTypedAnswer } from '../../lib/srs.js';
 import { JapaneseKeyboardHelp } from '../JapaneseKeyboardHelp.jsx';
@@ -48,7 +49,7 @@ export function VerbsTab({ tts }) {
 
       <section className="rounded-2xl bg-white dark:bg-paper-darkCard border border-slate-200 dark:border-slate-800 p-5 shadow-soft space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <h2 className="text-base font-extrabold">Tabel 13 Kata Kerja Inti</h2>
+          <h2 className="text-base font-extrabold">Tabel {VERB_TABLE.length} Kata Kerja Inti JFT &amp; Kerja</h2>
           <div className="flex flex-wrap gap-1.5">
             {!quizMode &&
               ['te', 'ta', 'nai'].map((col) => (
@@ -137,7 +138,10 @@ export function VerbsTab({ tts }) {
           </div>
         ) : (
           <div>
-            <div className="text-[11px] font-bold text-slate-400 sm:hidden mb-1">Geser tabel ke kanan/kiri ↔</div>
+            <div className="text-[11px] font-bold text-slate-400 sm:hidden mb-1 flex items-center gap-1">
+              <span>Geser tabel ke kanan/kiri</span>
+              <ArrowLeftRight className="w-3.5 h-3.5" aria-hidden="true" />
+            </div>
             <div className="overflow-x-auto max-w-full thin-scroll">
             <table className="w-full min-w-[520px] text-sm">
               <thead>

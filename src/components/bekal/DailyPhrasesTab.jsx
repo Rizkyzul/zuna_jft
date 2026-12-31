@@ -15,7 +15,7 @@ export function DailyPhrasesTab({ showRomaji, tts }) {
             Frasa Hidup &amp; Darurat di Jepang
           </h2>
           <p className="text-xs text-slate-500 dark:text-slate-400">
-            20 kalimat praktis paling sering dipakai sehari-hari &amp; di tempat kerja.
+            {DAILY_PHRASES_CATEGORIES.reduce((n, c) => n + c.items.length, 0)} kalimat praktis dalam {DAILY_PHRASES_CATEGORIES.length} situasi kehidupan, balai kota &amp; tempat kerja.
           </p>
         </div>
 

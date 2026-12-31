@@ -30,12 +30,20 @@ export const ADJECTIVE_TABLE = [
   { base: '寒い', reading: 'さむい', meaning: 'dingin (cuaca)', type: 'い', neg: '寒くない', past: '寒かった', te: '寒くて' },
   { base: '忙しい', reading: 'いそがしい', meaning: 'sibuk', type: 'い', neg: '忙しくない', past: '忙しかった', te: '忙しくて' },
   { base: '短い', reading: 'みじかい', meaning: 'pendek', type: 'い', neg: '短くない', past: '短かった', te: '短くて' },
+  { base: '新しい', reading: 'あたらしい', meaning: 'baru', type: 'い', neg: '新しくない', past: '新しかった', te: '新しくて' },
+  { base: '古い', reading: 'ふるい', meaning: 'lama / usang', type: 'い', neg: '古くない', past: '古かった', te: '古くて' },
+  { base: '難しい', reading: 'むずかしい', meaning: 'sulit', type: 'い', neg: '難しくない', past: '難しかった', te: '難しくて' },
+  { base: '重い', reading: 'おもい', meaning: 'berat', type: 'い', neg: '重くない', past: '重かった', te: '重くて' },
+  { base: '軽い', reading: 'かるい', meaning: 'ringan', type: 'い', neg: '軽くない', past: '軽かった', te: '軽くて' },
+  { base: '早い', reading: 'はやい', meaning: 'cepat / lebih awal', type: 'い', neg: '早くない', past: '早かった', te: '早くて' },
+  { base: '遅い', reading: 'おそい', meaning: 'lambat / terlambat', type: 'い', neg: '遅くない', past: '遅かった', te: '遅くて' },
   { base: 'いい', reading: 'いい', meaning: 'bagus / baik (khusus)', type: 'い', neg: 'よくない', past: 'よかった', te: 'よくて' },
   { base: '静か', reading: 'しずか', meaning: 'tenang / sepi', type: 'な', neg: '静かじゃない', past: '静かでした', te: '静かで' },
   { base: '便利', reading: 'べんり', meaning: 'praktis', type: 'な', neg: '便利じゃない', past: '便利でした', te: '便利で' },
   { base: 'きれい', reading: 'きれい', meaning: 'bersih / cantik (khusus な)', type: 'な', neg: 'きれいじゃない', past: 'きれいでした', te: 'きれいで' },
   { base: '有名', reading: 'ゆうめい', meaning: 'terkenal (khusus な)', type: 'な', neg: '有名じゃない', past: '有名でした', te: '有名で' },
-  { base: '暇', reading: 'ひま', meaning: 'senggang / luang', type: 'な', neg: '暇じゃない', past: '暇でした', te: '暇で' },
+  { base: '簡単', reading: 'かんたん', meaning: 'mudah / sederhana', type: 'な', neg: '簡単じゃない', past: '簡単でした', te: '簡単で' },
+  { base: '安全', reading: 'あんぜん', meaning: 'aman (selamat)', type: 'な', neg: '安全じゃない', past: '安全でした', te: '安全で' },
 ];
 
 export const ADJECTIVE_QUIZ = [
@@ -49,4 +57,10 @@ export const ADJECTIVE_QUIZ = [
   { prompt: 'Ubah 便利 (praktis) ke bentuk negatif:', choices: ['便利くない', '便利じゃない', '便利かった'], answer: '便利じゃない', note: 'Kata sifat な → tambah じゃない / じゃありません.' },
   { prompt: 'きのうは とても ＿＿ です。(sibuk - 忙しい)', choices: ['忙しかった', '忙しいでした', '忙しく'], answer: '忙しかった', note: 'きのう (kemarin) butuh bentuk lampau かった.' },
   { prompt: '部屋を ＿＿ してください。(bersihkan - きれい)', choices: ['きれく', 'きれいに', 'きれいで'], answer: 'きれいに', note: 'Kata sifat な memakai に sebelum してください.' },
+  { prompt: 'この機械の使い方は ＿＿ です。(mudah - 簡単)', choices: ['簡単', '簡単い', '簡単く'], answer: '簡単', note: 'Di akhir kalimat sopan + です, kata sifat な tidak memakai な.' },
+  { prompt: 'この箱は ＿＿ 持ちやすいです。(ringan - 軽い)', choices: ['軽くて', '軽いで', '軽いと'], answer: '軽くて', note: '軽い adalah kata sifat い → くて.' },
+  { prompt: '先週のテストは あまり ＿＿ です。(tidak sulit - 難しい)', choices: ['難しくなかった', '難しいじゃなかった', '難しかったない'], answer: '難しくなかった', note: 'Negatif lampau kata sifat い (minggu lalu) adalah くなかった.' },
+  { prompt: '＿＿ 作業を 心がけてください。(yang aman - 安全)', choices: ['安全な', '安全の', '安全く'], answer: '安全な', note: 'Sebelum kata benda 作業 (pekerjaan), kata sifat な memakai な.' },
+  { prompt: 'もう少し ＿＿ 来てください。(lebih awal - 早い)', choices: ['早く', '早いに', '早いで'], answer: '早く', note: 'Kata sifat い menjadi keterangan cara kerja memakai く (早く = lebih awal).' },
+  { prompt: 'きのうは 仕事が ＿＿ です。(senggang/sepi - 暇)', choices: ['暇でした', '暇かった', '暇くない'], answer: '暇でした', note: '暇 (ひま) adalah kata sifat な, jadi bentuk lampau sopannya adalah 暇でした.' },
 ];

@@ -1,6 +1,6 @@
 import { lazy, Suspense, useMemo, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { ArrowRight, Flame, CheckCircle2, Clock, Layers, Sparkles, Target, Award, Volume2, Moon, Sunset, Sunrise, Move } from 'lucide-react';
+import { ArrowRight, Flame, CheckCircle2, Clock, Layers, Sparkles, Target, Award, Volume2, Moon, Sunset, Sunrise, Move, ExternalLink } from 'lucide-react';
 import { ALL_VOCAB, LESSON_BY_DAY, TEST_BY_DAY, REVIEW_BY_DAY, getLevelStats, getNextIncompleteDay } from '../data/curriculum.js';
 import { getTodayKey, isVocabDue, isVocabMastered } from '../lib/srs.js';
 import { buildStudySchedule } from '../lib/studySchedule.js';
@@ -159,10 +159,12 @@ export function Home({ data, onUpdateSettings }) {
           </div>
           <div className="flex flex-wrap gap-2">
             <Link to="/bekal?tab=katakana" className="px-3.5 py-2 rounded-xl bg-amberwarm-600 text-white text-xs font-bold">Katakana</Link>
+            <Link to="/bekal?tab=kanji" className="px-3.5 py-2 rounded-xl bg-white dark:bg-paper-darkCard border border-amberwarm-200 dark:border-amber-800 text-amberwarm-700 dark:text-amber-300 text-xs font-bold">80 Kanji JFT</Link>
             <Link to="/bekal?tab=frasa" className="px-3.5 py-2 rounded-xl bg-white dark:bg-paper-darkCard border border-amberwarm-200 dark:border-amber-800 text-amberwarm-700 dark:text-amber-300 text-xs font-bold">Frasa Harian</Link>
             <Link to="/ssw" className="px-3.5 py-2 rounded-xl bg-pine-600 text-white text-xs font-bold">16 Bidang SSW →</Link>
-            <a href="https://zuna-hirakata.vercel.app/" target="_blank" rel="noopener noreferrer" className="px-3.5 py-2 rounded-xl bg-vermilion-500 text-white text-xs font-bold">HiraKata ↗</a>
-            <a href="https://zuna-jlpt.vercel.app/" target="_blank" rel="noopener noreferrer" className="px-3.5 py-2 rounded-xl bg-[#C9352B] text-white text-xs font-bold">JLPT N5–N1 ↗</a>
+            <Link to="/ssw?tab=skilltest" className="px-3.5 py-2 rounded-xl bg-pine-700 text-white text-xs font-bold">CBT SSW &amp; Wawancara →</Link>
+            <a href="https://zuna-hirakata.vercel.app/" target="_blank" rel="noopener noreferrer" className="px-3.5 py-2 rounded-xl bg-vermilion-500 text-white text-xs font-bold inline-flex items-center gap-1">HiraKata <ExternalLink className="w-3 h-3" aria-hidden="true" /></a>
+            <a href="https://zuna-jlpt.vercel.app/" target="_blank" rel="noopener noreferrer" className="px-3.5 py-2 rounded-xl bg-[#C9352B] text-white text-xs font-bold inline-flex items-center gap-1">JLPT N5–N1 <ExternalLink className="w-3 h-3" aria-hidden="true" /></a>
           </div>
         </div>
       </section>
